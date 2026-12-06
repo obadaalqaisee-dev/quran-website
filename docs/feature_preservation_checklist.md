@@ -69,7 +69,7 @@ The order, Arabic names and English names (`reciter_*` i18n keys) are kept.
 | Surahs `#surahs` | Resume-bookmark banner, filter box, 114 cards with number, Arabic/English names, ☆/⭐ favourite, 🎧 listen, 📖 read | ✅ (Arabic filter 🔧) |
 | Audio `#audio` | Title/subtitle, reciter select (16), audio controls, السابق / تكرار السورة 🔁 / التالي, auto-advance, fallback link resolution | ✅ |
 | Reading `#readingSection` (hidden until a surah is opened) | Ayah-loop checkbox + hint, surah label/number, surah name, basmala (hidden for 1 and 9; stripped from ayah 1 except surah 1), clickable ayahs ﴿n﴾, active-ayah highlight, details panel under the ayah (Tafsir al-Muyassar in Arabic UI, translation per language), 🔖 save as last read | ✅ |
-| Footer | Title, description, «Developed by Obada najeeb AL-Qaisee #عبادة ابوفردة #», Instagram + Facebook icons, © 2026 | ✅ |
+| Footer | Title, description, «Developed by Oba_Alqaisee», Instagram + Facebook icons, © 2026 | ✅ |
 
 ## D. Dialogs (modals)
 
