@@ -52,7 +52,7 @@ describe('page structure', () => {
       assert.equal(await page.locator(`#${id}`).count(), 1, id);
     }
     assert.equal(await page.locator('.stat-card').count(), 4);
-    assert.equal(await page.textContent('.site-footer .developer-name'), 'Developed by Obada najeeb AL-Qaisee #عبادة ابوفردة #');
+    assert.equal(await page.textContent('.site-footer .developer-name'), 'Developed by Oba_Alqaisee');
     assert.equal(await page.locator('.site-footer a[href="https://www.instagram.com/obaalqaisee/"]').count(), 1);
     assert.equal(await page.locator('.site-footer a[href="https://web.facebook.com/obada.alqaisse"]').count(), 1);
     await close(s);

@@ -12,8 +12,7 @@ tokens, light/dark theme, language selector and Content Security Policy. The CSP
 | Title | «من أنا» is the page's `h1` for screen readers and the browser tab; it is not shown on screen (at the site owner's request, 2026-11-27). The former header band (pointed-arch artwork with the visible title and Al-Isra 17:1) was removed. At the owner's request the page no longer shows a Quranic verse, and the code that loaded it was removed. |
 | Video | The site owner's own video of the Al-Aqsa courtyard and the Qibli Mosque, at the top of the page: silent, no controls, autoplaying in an endless loop (see §2). It replaced the aerial photograph on 2026-11-27. |
 | Nasheed | Plays automatically in the background; no player is shown (see §3). |
-| Developers | Two cards with exactly the information supplied: **عبادة أبو فردة**, طالب في جامعة الزيتونة الأردنية, التخصص: الذكاء الاصطناعي; **يونس أبو صعيلك**, طالب في الجامعة الهاشمية. Side by side from 721 px wide, stacked below. No other personal details were added. |
-| Dedication | «تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.» / بواسطة: / «عبادة أبو فردة ويونس أبو صعيلك.» |
+| Dedication | «تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.» / بواسطة: / «Oba_Alqaisee» |
 
 Files: `about.html`, `assets/js/about.js` (page script), `assets/js/data/about-media.js` (media configuration),
 and section 18 of `assets/css/main.css`. The service worker precaches the page, so it works offline after a first

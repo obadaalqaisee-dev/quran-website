@@ -885,17 +885,6 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
 .nasheed-status[data-state="blocked"], .nasheed-status[data-state="unavailable"] { color: var(--accent-text); font-weight: 700; }
 .nasheed-status[data-state="error"] { color: var(--danger); font-weight: 700; }
 
-.dev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 28px); max-width: 880px; margin: 0 auto; }
-.dev-card {
-  position: relative; text-align: center; display: grid; gap: 6px; align-content: start; justify-items: center;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: clamp(22px, 4vw, 34px) 18px; box-shadow: var(--shadow-sm); overflow: hidden;
-}
-.dev-card::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary)); }
-.dev-mark { color: var(--accent-text); font-size: 1.6rem; line-height: 1; }
-.dev-card h3 { font-family: var(--font-quran); font-size: clamp(1.6rem, 3vw, 2rem); color: var(--primary-strong); line-height: 1.5; }
-.dev-card p { font-size: 1.05rem; }
-.dev-label { font-weight: 700; color: var(--accent-text); }
 
 .dedication {
   position: relative; isolation: isolate; overflow: hidden; text-align: center; display: grid; justify-items: center; gap: 8px;
@@ -912,7 +901,6 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
 .dedication-names { font-family: var(--font-quran); font-size: clamp(1.3rem, 2.8vw, 1.7rem); }
 
 @media (max-width: 720px) {
-  .dev-grid { grid-template-columns: 1fr; }
   .nasheed-player { flex-wrap: wrap; }
   .nasheed-volume { width: 100%; }
   .lesson-content .prayer-step { flex-direction: column; align-items: center; text-align: center; }

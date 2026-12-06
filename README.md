@@ -141,4 +141,4 @@ Commit `index.html`. The script updates the API address and the Content Security
   dataset; hadith are cited by collection with a search link to check them. The site issues no fatwas and does not
   represent any scholar.
 
-Developed by Obada najeeb AL-Qaisee.
+Developed by Oba_Alqaisee.
