@@ -71,13 +71,14 @@ describe('«من أنا» page', () => {
     await close(s);
   });
 
-  test('developers and dedication are exact; RTL; no Quranic verse on this page', async () => {
+  test('Al-Aqsa section replaces the dedication; RTL; no Quranic verse on this page', async () => {
     const s = await open(allowAutoplay);
     const { page } = s;
     assert.equal(await page.locator('.developers, .dev-card').count(), 0, 'no developer cards');
-    assert.equal(await text(page, '.dedication-text'), 'تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.');
-    assert.equal(await text(page, '.dedication-by'), 'بواسطة:');
-    assert.equal(await text(page, '.dedication-names'), 'Oba_Alqaisee');
+    assert.equal(await page.locator('.dedication').count(), 0, 'no dedication block');
+    assert.equal(await text(page, '#aqsaInfoTitle'), 'المسجد الأقصى ومكانته في الإسلام');
+    assert.equal(await page.locator('.aqsa-info-list li').count(), 5);
+    assert.match(await text(page, '.aqsa-info'), /أولى القبلتين/);
     assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
     // No Quranic verse on the page (the former Al-Isra 17:1 header was removed).
     await page.waitForFunction(() => !document.getElementById('aqsaFigure').hidden);
@@ -87,7 +88,7 @@ describe('«من أنا» page', () => {
     assert.equal(await page.locator('.about-hero').count(), 0);
     assert.equal(await page.locator('h1').count(), 1);
     assert.ok(await page.locator('h1').evaluate((h) => h.classList.contains('visually-hidden') && h.getBoundingClientRect().width <= 1));
-    const [videoTop, devTop] = await page.locator('#aqsaFigure, .dedication').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+    const [videoTop, devTop] = await page.locator('#aqsaFigure, .aqsa-info').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
     assert.ok(videoTop < devTop && videoTop < 200, 'the video comes first, right under the site header');
     await close(s);
   });
@@ -184,7 +185,7 @@ describe('«من أنا» page', () => {
     // The muted video is allowed to autoplay even under this policy.
     await page.waitForFunction(() => { const v = document.getElementById('aboutVideo'); return !v.paused && v.currentTime > 0.3; });
     assert.equal(await page.locator('#nasheedStart, .nasheed-card, button:visible:has-text("▶")').count(), 0, 'no visible fallback player');
-    await page.locator('.dedication-text').click();
+    await page.locator('.aqsa-info-lead').click();
     await waitState(page, 'playing');
     const audio = await media(page, 'nasheedAudio');
     assert.deepEqual([audio.paused, audio.muted, audio.volume], [false, false, 1]);
@@ -244,8 +245,8 @@ describe('«من أنا» page', () => {
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.goto(`${site.url}about.html`);
-    await page.waitForSelector('.dedication');
-    assert.equal(await text(page, '.dedication-names'), 'Oba_Alqaisee');
+    await page.waitForSelector('.aqsa-info');
+    assert.equal(await text(page, '#aqsaInfoTitle'), 'المسجد الأقصى ومكانته في الإسلام');
     // The service worker never caches audio or video, so offline those files cannot load; those requests are the only allowed errors.
     s.errors.splice(0, s.errors.length, ...s.errors.filter((e) => !e.includes('net::ERR_INTERNET_DISCONNECTED')));
     await close(s);

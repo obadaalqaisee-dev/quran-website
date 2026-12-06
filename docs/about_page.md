@@ -12,7 +12,7 @@ tokens, light/dark theme, language selector and Content Security Policy. The CSP
 | Title | «من أنا» is the page's `h1` for screen readers and the browser tab; it is not shown on screen (at the site owner's request, 2026-11-27). The former header band (pointed-arch artwork with the visible title and Al-Isra 17:1) was removed. At the owner's request the page no longer shows a Quranic verse, and the code that loaded it was removed. |
 | Video | The site owner's own video of the Al-Aqsa courtyard and the Qibli Mosque, at the top of the page: silent, no controls, autoplaying in an endless loop (see §2). It replaced the aerial photograph on 2026-11-27. |
 | Nasheed | Plays automatically in the background; no player is shown (see §3). |
-| Dedication | «تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.» / بواسطة: / «Oba_Alqaisee» |
+| Al-Aqsa section | «المسجد الأقصى ومكانته في الإسلام»: what the mosque comprises, then five points (first qibla, second mosque on earth, the Night Journey, the three mosques travelled to, the blessed land) and a closing line. Replaced the dedication on 2026-12-06 at the owner's request. No Quranic verse is quoted. |
 
 Files: `about.html`, `assets/js/about.js` (page script), `assets/js/data/about-media.js` (media configuration),
 and section 18 of `assets/css/main.css`. The service worker precaches the page, so it works offline after a first
