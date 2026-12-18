@@ -9,10 +9,10 @@ tokens, light/dark theme, language selector and Content Security Policy. The CSP
 
 | Part | Content |
 |---|---|
-| Title | «من أنا» is the page's `h1` for screen readers and the browser tab; it is not shown on screen (at the site owner's request, 2026-11-27). The former header band (pointed-arch artwork with the visible title and Al-Isra 17:1) was removed. At the owner's request the page no longer shows a Quranic verse, and the code that loaded it was removed. |
+| Title | «من أنا» is the page's `h1` for screen readers and the browser tab; it is not shown on screen (at the site owner's request, 2026-11-27). The former header band (pointed-arch artwork with the visible title and Al-Isra 17:1) was removed. The code that loaded that verse was removed; Al-Isra 17:1 is now quoted only inside the Al-Aqsa facts list (2026-12-06). |
 | Video | The site owner's own video of the Al-Aqsa courtyard and the Qibli Mosque, at the top of the page: silent, no controls, autoplaying in an endless loop (see §2). It replaced the aerial photograph on 2026-11-27. |
 | Nasheed | Plays automatically in the background; no player is shown (see §3). |
-| Dedication | «تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.» / بواسطة: / «Oba_Alqaisee» |
+| Al-Aqsa section | Intro «المسجد الأقصى المبارك أحد أعظم المساجد في الإسلام…», the heading «من مكانته في الإسلام» and five facts (first qibla, second mosque on earth, one of the three mosques, the Night Journey, its area and landmarks). It replaced the developer credit on 2026-12-06; the credit «Developed by Oba_Alqaisee» stays in the footer. |
 
 Files: `about.html`, `assets/js/about.js` (page script), `assets/js/data/about-media.js` (media configuration),
 and section 18 of `assets/css/main.css`. The service worker precaches the page, so it works offline after a first

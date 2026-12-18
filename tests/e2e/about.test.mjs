@@ -71,18 +71,25 @@ describe('«من أنا» page', () => {
     await close(s);
   });
 
-  test('developers and dedication are exact; RTL; no Quranic verse on this page', async () => {
+  test('Al-Aqsa intro and facts are exact; RTL; no verse header above the video', async () => {
     const s = await open(allowAutoplay);
     const { page } = s;
-    assert.equal(await page.locator('.developers, .dev-card').count(), 0, 'no developer cards');
-    assert.equal(await text(page, '.dedication-text'), 'تم تطوير هذا الموقع لوجه الله تعالى، ابتغاء الأجر والثواب، وخدمةً لكتاب الله وسنة نبيه ﷺ.');
-    assert.equal(await text(page, '.dedication-by'), 'بواسطة:');
-    assert.equal(await text(page, '.dedication-names'), 'Oba_Alqaisee');
+    assert.equal(await page.locator('.developers, .dev-card, .dedication-names').count(), 0, 'no developer cards or credit');
+    assert.equal(await text(page, '.dedication-text'), 'المسجد الأقصى المبارك أحد أعظم المساجد في الإسلام، باركه الله وبارك ما حوله، وربط ذكره بالمسجد الحرام في كتابه، فهو أمانة في أعناق المسلمين.');
+    assert.equal(await text(page, '.dedication-by'), 'من مكانته في الإسلام');
+    const facts = await page.locator('.aqsa-facts li').allTextContents();
+    assert.equal(facts.length, 5);
+    assert.match(facts[0], /^أولى القبلتين/);
     assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
-    // No Quranic verse on the page (the former Al-Isra 17:1 header was removed).
+    // The former Al-Isra 17:1 header was removed: the only verse on the page is quoted inside the facts list.
     await page.waitForFunction(() => !document.getElementById('aqsaFigure').hidden);
     assert.equal(await page.locator('#aqsaVerse, .about-lead').count(), 0);
-    assert.doesNotMatch(await text(page, 'main'), /[﴿﴾]|الإسراء/);
+    const outsideFacts = await page.evaluate(() => {
+      const main = document.querySelector('main').cloneNode(true);
+      main.querySelector('.aqsa-facts')?.remove();
+      return main.textContent;
+    });
+    assert.doesNotMatch(outsideFacts, /[﴿﴾]|الإسراء/);
     // No visible header above the video: the title is for screen readers only, and the video opens the page.
     assert.equal(await page.locator('.about-hero').count(), 0);
     assert.equal(await page.locator('h1').count(), 1);
@@ -245,7 +252,7 @@ describe('«من أنا» page', () => {
     await context.setOffline(true);
     await page.goto(`${site.url}about.html`);
     await page.waitForSelector('.dedication');
-    assert.equal(await text(page, '.dedication-names'), 'Oba_Alqaisee');
+    assert.match(await text(page, '.dedication-text'), /^المسجد الأقصى المبارك/);
     // The service worker never caches audio or video, so offline those files cannot load; those requests are the only allowed errors.
     s.errors.splice(0, s.errors.length, ...s.errors.filter((e) => !e.includes('net::ERR_INTERNET_DISCONNECTED')));
     await close(s);

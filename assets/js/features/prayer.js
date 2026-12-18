@@ -12,7 +12,7 @@ import { toast } from '../core/toast.js';
 const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 const notifyBeforeMin = () => getSettings().notifyBefore; // default 10, as the original
 
-const state = { data: null, source: null, dateKey: null, timer: null, notified: new Set() };
+const state = { data: null, source: null, dateKey: null, timer: null, failed: false, notified: new Set() };
 const el = {};
 
 export const prayerLabel = (key) => t(`prayer_${key.toLowerCase()}`);
@@ -148,6 +148,7 @@ function getPosition() {
 
 async function load({ useLocation = true } = {}) {
   state.dateKey = localDateKey();
+  state.failed = false;
   let coords = null;
   if (useLocation) {
     try { coords = await getPosition(); } catch { coords = null; }
@@ -165,6 +166,8 @@ async function load({ useLocation = true } = {}) {
     el.grid.replaceChildren(h('div', { class: 'error-state' }, h('p', { text: t('prayer_error') }),
       h('button', { class: 'btn btn-soft btn-small', type: 'button', text: t('btn_retry'), on: { click: () => load() } })));
     el.nextName.textContent = '--';
+    state.failed = true;
+    document.dispatchEvent(new CustomEvent('prayerupdate')); // the home card shows the error too, not an endless "loading"
     return;
   }
   renderHeader();
@@ -195,6 +198,8 @@ export const upcomingPrayer = () => (state.data ? nextPrayer(state.data.timings)
 
 /** Today's timings and Hijri date as loaded for the prayer page ({ timings, hijri }), or null while loading. */
 export const prayerData = () => state.data;
+export const prayerFailed = () => !state.data && !!state.failed;
+export const reloadPrayers = () => load();
 export const PRAYER_KEYS = PRAYERS;
 
 export const _prayerState = state; // for tests

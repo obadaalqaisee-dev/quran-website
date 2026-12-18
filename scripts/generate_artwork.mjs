@@ -18,15 +18,15 @@ const out = (rel, data) => { mkdirSync(dirname(join(ROOT, rel)), { recursive: tr
 
 // --------------------------------------------------------------------------- palette
 const C = {
-  emerald: '#0f5a45', forest: '#0b3a2e', deep: '#082a22', ivory: '#fbf7ec', cream: '#f3ead3',
-  gold: '#b8923f', goldSoft: '#d8bd7a', skin: '#0f5a45', garment: '#e9dfc4',
+  primary: '#1c4f82', primaryDeep: '#12335a', deep: '#0b1f36', ivory: '#fbf7ec', cream: '#f3ead3',
+  gold: '#b8923f', goldSoft: '#d8bd7a', skin: '#1c4f82', garment: '#e9dfc4',
 };
 
 // --------------------------------------------------------------------------- prayer diagrams
 // A figure is drawn from joints with rounded strokes; the figure faces the qibla (to the right).
-const seg = (a, b, w, color = C.emerald) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
-const poly = (pts, w, color = C.emerald) => `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const head = (c, r = 13) => `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${C.emerald}"/>`;
+const seg = (a, b, w, color = C.primary) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+const poly = (pts, w, color = C.primary) => `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const head = (c, r = 13) => `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${C.primary}"/>`;
 const dot = (p, r = 5) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${C.gold}" stroke="${C.ivory}" stroke-width="2"/>`;
 const dashed = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${C.gold}" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>`;
 const arrowHead = (p, angle) => `<path d="M0,0 L-10,-6 L-10,6 Z" fill="${C.gold}" transform="translate(${p[0]},${p[1]}) rotate(${angle})"/>`;
@@ -57,16 +57,16 @@ const POSES = {
   takbir: {
     title: 'تكبيرة الإحرام',
     body: [...standingLegs, ...standingBody, poly([[110, 64], [124, 86], [127, 50]], 10),
-      `<rect x="121" y="34" width="11" height="18" rx="5" fill="${C.emerald}"/>`, dashed([140, 40], [140, 64]), dashed([140, 52], [150, 52])],
+      `<rect x="121" y="34" width="11" height="18" rx="5" fill="${C.primary}"/>`, dashed([140, 40], [140, 64]), dashed([140, 52], [150, 52])],
   },
   qabd: {
     title: 'وضع اليد اليمنى على اليسرى على الصدر',
     body: [
       // front view
       seg([105, 118], [103, 150], 15), seg([103, 150], [102, 180], 14), seg([135, 118], [137, 150], 15), seg([137, 150], [138, 180], 14),
-      `<rect x="96" y="58" width="48" height="64" rx="16" fill="${C.emerald}"/>`, seg([120, 46], [120, 58], 9), head([120, 32]),
-      poly([[98, 64], [93, 100], [130, 90]], 10, C.forest), // left arm (under)
-      poly([[142, 64], [147, 100], [112, 88]], 10, C.emerald), // right arm (over)
+      `<rect x="96" y="58" width="48" height="64" rx="16" fill="${C.primary}"/>`, seg([120, 46], [120, 58], 9), head([120, 32]),
+      poly([[98, 64], [93, 100], [130, 90]], 10, C.primaryDeep), // left arm (under)
+      poly([[142, 64], [147, 100], [112, 88]], 10, C.primary), // right arm (over)
       `<ellipse cx="114" cy="88" rx="9" ry="6" fill="${C.goldSoft}" stroke="${C.gold}" stroke-width="2"/>`,
     ],
     qibla: false,
@@ -126,8 +126,8 @@ const POSES = {
     title: 'التسليم يمينًا ثم شمالًا',
     body: [
       // front view: the person's right is the viewer's left
-      `<rect x="92" y="96" width="56" height="70" rx="18" fill="${C.emerald}"/>`,
-      `<ellipse cx="120" cy="176" rx="46" ry="10" fill="${C.emerald}"/>`,
+      `<rect x="92" y="96" width="56" height="70" rx="18" fill="${C.primary}"/>`,
+      `<ellipse cx="120" cy="176" rx="46" ry="10" fill="${C.primary}"/>`,
       seg([120, 84], [120, 96], 9), head([120, 68], 14),
       `<path d="M92,52 Q70,64 74,92" fill="none" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>${arrowHead([74, 92], 100)}`,
       `<path d="M148,52 Q170,64 166,92" fill="none" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>${arrowHead([166, 92], 80)}`,
@@ -170,10 +170,10 @@ const backdrop = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000
   <defs>
     <pattern id="khatam" width="80" height="80" patternUnits="userSpaceOnUse">${patternTile('#d8bd7a', 0.22)}</pattern>
     <radialGradient id="glow" cx="50%" cy="38%" r="60%">
-      <stop offset="0" stop-color="#1b6b52"/><stop offset="0.55" stop-color="#0b3a2e"/><stop offset="1" stop-color="#062019"/>
+      <stop offset="0" stop-color="#2b5f96"/><stop offset="0.55" stop-color="#12335a"/><stop offset="1" stop-color="#081a30"/>
     </radialGradient>
     <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0f5a45" stop-opacity="0.0"/><stop offset="1" stop-color="#041a14" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#1c4f82" stop-opacity="0.0"/><stop offset="1" stop-color="#06142a" stop-opacity="0.55"/>
     </linearGradient>
   </defs>
   <rect width="1600" height="1000" fill="url(#glow)"/>
@@ -198,7 +198,7 @@ function iconSvg({ maskable = false } = {}) {
   const r = maskable ? 0 : 112;
   const k = (1 - inset * 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
-  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1b6b52"/><stop offset="1" stop-color="#0b3a2e"/></radialGradient>
+  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2b5f96"/><stop offset="1" stop-color="#12335a"/></radialGradient>
   <pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse">${patternTile('#d8bd7a', 0.16)}</pattern></defs>
   <rect width="${s}" height="${s}" rx="${r}" fill="url(#g)"/>
   <rect width="${s}" height="${s}" rx="${r}" fill="url(#p)"/>
@@ -208,8 +208,8 @@ function iconSvg({ maskable = false } = {}) {
     <path d="M256,206 C214,180 160,176 118,186 V330 C160,320 214,324 256,350 Z" fill="#fbf7ec"/>
     <path d="M256,206 C298,180 352,176 394,186 V330 C352,320 298,324 256,350 Z" fill="#f3ead3"/>
     <path d="M256,206 V350" stroke="#b8923f" stroke-width="6"/>
-    <path d="M140,214 C180,206 220,212 244,226 M140,240 C180,232 220,238 244,252 M140,266 C180,258 220,264 244,278 M140,292 C180,284 220,290 244,304" stroke="#0f5a45" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <path d="M268,226 C292,212 332,206 372,214 M268,252 C292,238 332,232 372,240 M268,278 C292,264 332,258 372,266 M268,304 C292,290 332,284 372,292" stroke="#0f5a45" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M140,214 C180,206 220,212 244,226 M140,240 C180,232 220,238 244,252 M140,266 C180,258 220,264 244,278 M140,292 C180,284 220,290 244,304" stroke="#1c4f82" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M268,226 C292,212 332,206 372,214 M268,252 C292,238 332,232 372,240 M268,278 C292,264 332,258 372,266 M268,304 C292,290 332,284 372,292" stroke="#1c4f82" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
     <path d="M196,372 L256,336 L316,372" stroke="#d8bd7a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   </g>
 </svg>`;
