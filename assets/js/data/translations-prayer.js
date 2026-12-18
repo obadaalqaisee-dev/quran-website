@@ -1,6 +1,6 @@
 // Interface strings for regional prayer times: the place the times are for, the calculation method
 // (aladhan.com method ids, see core/prayer-regions.js) and the Asr school, in the four site languages.
-// Merged into translations.js without overwriting existing keys. Plain text only.
+// Also the footer's copyright line. Merged into translations.js without overwriting existing keys. Plain text only.
 
 const METHOD_NAMES = {
   ar: {
@@ -39,6 +39,7 @@ const METHOD_NAMES = {
 
 const STRINGS = {
   ar: {
+    footer_rights: '© 2026 جميع الحقوق محفوظة',
     prayer_loc_zone: 'توقيت {city}، {country} (حسب المنطقة الزمنية لجهازك) 🕰️',
     prayer_method_info: 'طريقة الحساب: {method} · العصر: {asr}',
     asr_standard: 'الجمهور (الشافعي والمالكي والحنبلي)', asr_hanafi: 'الحنفي',
@@ -48,6 +49,7 @@ const STRINGS = {
     settings_prayer_note: 'الاختيار التلقائي يعتمد الجهة الرسمية في بلدك، مثل أم القرى في السعودية ووزارة الأوقاف في الأردن وفلسطين والهيئة المصرية في مصر.',
   },
   en: {
+    footer_rights: '© 2026 All rights reserved',
     prayer_loc_zone: '{city}, {country} times (from your device’s time zone) 🕰️',
     prayer_method_info: 'Calculation method: {method} · Asr: {asr}',
     asr_standard: 'Standard (Shafiʿi, Maliki, Hanbali)', asr_hanafi: 'Hanafi',
@@ -57,6 +59,7 @@ const STRINGS = {
     settings_prayer_note: 'The automatic choice follows your country’s official authority, such as Umm al-Qura in Saudi Arabia, the Ministry of Awqaf in Jordan and Palestine, or the Egyptian authority in Egypt.',
   },
   es: {
+    footer_rights: '© 2026 Todos los derechos reservados',
     prayer_loc_zone: 'Horarios de {city}, {country} (según la zona horaria de tu dispositivo) 🕰️',
     prayer_method_info: 'Método de cálculo: {method} · Asr: {asr}',
     asr_standard: 'Mayoritario (shafií, malikí, hanbalí)', asr_hanafi: 'Hanafí',
@@ -66,6 +69,7 @@ const STRINGS = {
     settings_prayer_note: 'La opción automática sigue a la autoridad oficial de tu país, como Umm al-Qura en Arabia Saudí, el Ministerio de Awqaf en Jordania y Palestina o la autoridad egipcia en Egipto.',
   },
   fr: {
+    footer_rights: '© 2026 Tous droits réservés',
     prayer_loc_zone: 'Horaires de {city}, {country} (selon le fuseau horaire de votre appareil) 🕰️',
     prayer_method_info: 'Méthode de calcul : {method} · Asr : {asr}',
     asr_standard: 'Majoritaire (chaféite, malékite, hanbalite)', asr_hanafi: 'Hanafite',

@@ -339,7 +339,7 @@ export const LESSONS = [
 
 /** Every quiz question of the modules, for the review quiz. */
 export function allQuestions() {
-  return LESSONS.filter((l) => Array.isArray(l.quiz)).flatMap((l) => l.quiz.map((item) => ({ ...item, from: l.id })));
+  return LESSONS.filter((l) => Array.isArray(l.quiz)).flatMap((l) => l.quiz.map((item, index) => ({ ...item, from: l.id, index })));
 }
 
 export const dorarSearch = (text) => `https://dorar.net/hadith/search?q=${encodeURIComponent(text)}`;

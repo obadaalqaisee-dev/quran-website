@@ -15,7 +15,7 @@ export const SCHOLARS = [
   {
     id: 'uthaymeen',
     name: { ar: 'الشيخ محمد بن صالح العثيمين', en: 'Sheikh Muhammad ibn Salih al-Uthaymeen', es: 'Sheij Muhammad ibn Salih al-Uthaymin', fr: 'Cheikh Muhammad ibn Salih al-Uthaymin' },
-    years: '1347–1421 هـ',
+    years: '1347–1421',
     bio: {
       ar: 'من كبار علماء المملكة العربية السعودية، وعضو هيئة كبار العلماء. درّس في عنيزة وفي جامعة الإمام محمد بن سعود الإسلامية. من أشهر مؤلفاته في الفقه «الشرح الممتع على زاد المستقنع»، الذي يعتمد عليه هذا المنهج في تقسيم أحكام الصلاة.',
       en: 'A leading Saudi scholar and member of the Council of Senior Scholars, who taught in Unaizah and at Imam Muhammad ibn Saud Islamic University. His best-known fiqh work, “al-Sharh al-Mumti‘ ‘ala Zad al-Mustaqni‘”, is the basis of this course’s classification of the rulings of prayer.',
@@ -43,7 +43,7 @@ export const SCHOLARS = [
   {
     id: 'binbaz',
     name: { ar: 'الشيخ عبد العزيز بن باز', en: 'Sheikh Abdulaziz ibn Baz', es: 'Sheij Abdulaziz ibn Baz', fr: 'Cheikh Abdelaziz ibn Baz' },
-    years: '1330–1420 هـ',
+    years: '1330–1420',
     bio: {
       ar: 'مفتي عام المملكة العربية السعودية سابقًا ورئيس هيئة كبار العلماء. له رسالة مشهورة في «كيفية صلاة النبي ﷺ».',
       en: 'Former Grand Mufti of Saudi Arabia and head of the Council of Senior Scholars, author of a well-known treatise on “How the Prophet ﷺ prayed”.',

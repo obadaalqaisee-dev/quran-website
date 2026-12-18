@@ -14,6 +14,7 @@ import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
 import { ACADEMY_LESSONS, COURSES, findLesson } from '../data/academy.js';
 import { LESSONS, LESSON_SOURCE_NOTE, POSTURES, allQuestions, dorarSearch } from '../data/prayer-lessons.js';
+import { QUIZ_I18N } from '../data/prayer-quiz-i18n.js';
 import { SCHOLARS, VERIFY_TOOLS } from '../data/scholar-resources.js';
 import { translations } from '../data/translations.js';
 
@@ -146,13 +147,20 @@ function renderBlock(block) {
 }
 
 // ----------------------------------------------------------------------------- quiz
+/** A quiz question in the interface language (the answer index is shared); Arabic when no translation exists. */
+function localQuestion(item, key) {
+  const tr = !isArabic() && QUIZ_I18N[key]?.[getLang()];
+  return tr ? { ...item, q: tr[0], options: tr[1], explain: tr[2], lang: null } : { ...item, lang: isArabic() ? null : 'ar' };
+}
+
 function quizView(lessonId, questions) {
   const box = h('section', { class: 'quiz', attrs: { 'aria-labelledby': `quiz-${lessonId}` } },
     h('h3', { id: `quiz-${lessonId}`, text: t('learn_quiz_title') }));
   let answered = 0;
   let correct = 0;
   const result = h('p', { class: 'quiz-result', attrs: { role: 'status' } });
-  questions.forEach((item, qi) => {
+  questions.forEach((original, qi) => {
+    const item = localQuestion(original, original.from ? `${original.from}:${original.index}` : `${lessonId}:${qi}`);
     const fb = h('p', { class: 'quiz-feedback small', attrs: { 'aria-live': 'polite' } });
     const buttons = item.options.map((opt, oi) => h('button', {
       type: 'button', class: 'quiz-option', text: opt, dataset: { q: qi, o: oi },
@@ -181,7 +189,7 @@ function quizView(lessonId, questions) {
         },
       },
     }));
-    box.append(h('fieldset', { class: 'quiz-q' },
+    box.append(h('fieldset', { class: 'quiz-q', attrs: item.lang ? { lang: 'ar', dir: 'rtl' } : {} },
       h('legend', { text: `${qi + 1}. ${item.q}` }),
       h('div', { class: 'quiz-options' }, ...buttons), fb));
   });
@@ -294,7 +302,7 @@ function renderLessons() {
 function renderScholars() {
   $('#scholarGrid').replaceChildren(...SCHOLARS.map((s) => h('article', { class: 'scholar-card' },
     h('h3', { text: loc(s.name) }),
-    s.years ? h('p', { class: 'small muted', text: s.years }) : null,
+    s.years ? h('p', { class: 'small muted', text: `${s.years} ${t('hijri_suffix')}` }) : null,
     h('p', { class: 'scholar-bio', text: isArabic() ? s.bio.ar : s.bio.en }),
     h('ul', { class: 'resource-list' }, ...s.resources.map((r) => resourceItem(r, null))))));
   $('#verifyTools').replaceChildren(...VERIFY_TOOLS.map((v) => h('li', {}, h('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', text: loc(v.title) }))));
