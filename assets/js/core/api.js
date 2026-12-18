@@ -7,6 +7,7 @@
 //      like the original site did. The GitHub Pages site therefore never depends on the backend.
 // Both paths return the same normalised shapes.
 
+import { normalizeArabic } from './arabic.js';
 import { sessionGet, sessionSet } from './storage.js';
 
 const UPSTREAM = {
@@ -147,8 +148,27 @@ export function getAyahEditions(ayahId, editions) {
   ));
 }
 
-/** Ayah search (first 20 results, like the original). */
-export function searchAyahs(query) {
+/**
+ * Ayah search (first 20 results, like the original). When the exact phrase is not found (it spans two ayahs,
+ * or one word is misspelt), the longest word is searched instead and the ayahs containing most of the words
+ * are kept, best first.
+ */
+export async function searchAyahs(query) {
+  const q = query.trim();
+  const first = await searchAyahsExact(q);
+  const words = normalizeArabic(q).split(' ').filter((w) => w.length >= 2);
+  if (first.total || words.length < 2) return first;
+  const longest = [...words].sort((a, b) => b.length - a.length)[0];
+  if (longest.length < 3) return first;
+  const broad = await searchAyahsExact(longest);
+  const scored = broad.results
+    .map((r) => { const text = normalizeArabic(r.text); return { r, hits: words.filter((w) => text.includes(w)).length }; })
+    .filter((x) => x.hits >= Math.ceil(words.length / 2))
+    .sort((a, b) => b.hits - a.hits);
+  return { total: scored.length, results: scored.map((x) => x.r), partial: true };
+}
+
+function searchAyahsExact(query) {
   const q = query.trim();
   return memoize(`search:${q}`, () => viaBackendOr(
     async (base) => {

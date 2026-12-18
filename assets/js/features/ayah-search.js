@@ -23,13 +23,14 @@ export function initAyahSearch({ readSurah }) {
     count.textContent = '';
     results.replaceChildren(h('div', { class: 'loading', text: t('ayah_search_loading') }));
     try {
-      const { total, results: matches } = await searchAyahs(query);
+      const { total, results: matches, partial } = await searchAyahs(query);
       if (lastQuery !== query) return;
       if (!matches.length) {
         results.replaceChildren(h('p', { class: 'error-state', text: t('ayah_search_no_res') }));
         return;
       }
-      count.textContent = t('results_count', { n: total > matches.length ? `${matches.length} / ${total}` : total });
+      count.textContent = t('results_count', { n: total > matches.length ? `${matches.length} / ${total}` : total })
+        + (partial ? ` — ${t('ayah_search_partial')}` : '');
       const lang = getLang();
       results.replaceChildren(...matches.map((m) => {
         const name = isArabic() ? fixSurahName(m.surahNameAr) : getSurahMeta(m.surah)?.nameEn;

@@ -21,8 +21,8 @@ import { closeDialog, onDialogOpen, openDialog } from '../core/modal.js';
 import { surahName } from '../core/quran.js';
 import { ACADEMY_LESSONS } from '../data/academy.js';
 import { ADHKAR } from '../data/adhkar.js';
-import { SITE_KB } from '../data/assistant-kb.js';
-import { ISLAMIC_KB, pickLang } from '../data/islamic-kb.js';
+import { ISLAMIC_KB, SITE_KB } from '../data/assistant-kb-i18n.js'; // with the Spanish and French texts
+import { pickLang } from '../data/islamic-kb.js';
 import { SHAHADA } from '../data/journey-paths.js';
 import { LESSONS } from '../data/prayer-lessons.js';
 import { LANGUAGES, translations } from '../data/translations.js';

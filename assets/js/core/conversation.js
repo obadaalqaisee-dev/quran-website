@@ -24,7 +24,19 @@ const STOP = new Set([
   'that', 'be', 'there', 'should', 'would', 'could', 'tell', 'want', 'need', 'get', 'any', 'way',
   'que', 'como', 'el', 'la', 'los', 'las', 'de', 'del', 'en', 'un', 'una', 'es', 'por', 'para', 'mi', 'y', 'o', 'lo', 'puedo',
   'le', 'les', 'des', 'du', 'est', 'comment', 'quoi', 'je', 'ce', 'pour', 'dans', 'et', 'ou', 'quel', 'quelle', 'sur', 'se', 'puis',
+  // more Spanish and French function words
+  'al', 'su', 'sus', 'mis', 'tu', 'tus', 'con', 'sin', 'muy', 'hay', 'esta', 'este', 'estos', 'esto', 'ser', 'cual', 'cuales',
+  'cuando', 'donde', 'porque', 'hacer', 'hago', 'hace', 'puede', 'pueden', 'debo', 'quiero', 'algo', 'alguien', 'otro', 'otra',
+  'ahora', 'aqui', 'mas', 'tengo', 'tiene', 'tienen', 'nos', 'les', 'ya', 'si', 'te', 'eres',
+  'au', 'aux', 'un', 'une', 'par', 'avec', 'sans', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'ses', 'leur', 'leurs', 'il', 'elle',
+  'ils', 'on', 'nous', 'vous', 'tu', 'faire', 'fais', 'fait', 'peux', 'peut', 'dois', 'doit', 'veux', 'ai', 'as', 'avoir', 'etre',
+  'quand', 'pourquoi', 'combien', 'quels', 'quelles', 'lequel', 'cela', 'ca', 'ici', 'maintenant', 'plus', 'tout', 'tous', 'quelqu',
+  'meme', 'pas', 'ne', 'que', 'qu', 'es',
 ]);
+
+// Words too vague to match on their own: a keyword made only of them («who are you» → who) counts only when
+// the question is nothing more than it («who are you?»), not inside «who won the world cup».
+const WEAK = new Set(['who', 'quien', 'qui']);
 
 const PRONOUN_SUFFIX = /(هما|هم|ها|كم|نا|ني|ه|ك)$/;
 
@@ -43,6 +55,71 @@ function arabicVariants(word) {
   return [...out];
 }
 
+// ------------------------------------------------------------------------------------------ concepts
+// Words that mean the same thing across the four languages, transliterations and dialects. A word in one of
+// these groups also matches every other word of the group (e.g. «salat», «namaz», «oración», «prière» and
+// «صلاة» are one concept), so a question matches a keyword written with another synonym or language.
+// Arabic is written normalised (no hamza on alif, ة → ه, ى → ي), Latin lower-case without accents.
+const CONCEPT_GROUPS = [
+  ['صلاه', 'صلوات', 'الصلوات', 'صلاتي', 'اصلي', 'نصلي', 'يصلي', 'salah', 'salat', 'salaat', 'namaz', 'namaaz', 'prayer', 'pray', 'praying', 'oracion', 'rezar', 'rezo', 'orar', 'priere', 'prier', 'salaah'],
+  ['مواقيت', 'اوقات', 'مواعيد', 'وقت', 'موعد', 'times', 'time', 'schedule', 'timetable', 'horario', 'horarios', 'hora', 'horas', 'horaire', 'horaires', 'heure', 'heures'],
+  ['فجر', 'ظهر', 'عصر', 'مغرب', 'عشاء', 'عشا', 'fajr', 'dhuhr', 'zuhr', 'duhr', 'asr', 'maghrib', 'isha'],
+  ['اذان', 'الاذان', 'adhan', 'azan', 'athan'],
+  ['قادمه', 'القادمه', 'التاليه', 'الجايه', 'next', 'upcoming', 'proxima', 'siguiente', 'prochaine', 'suivante'],
+  ['وضوء', 'الوضوء', 'اتوضا', 'توضا', 'يتوضا', 'wudu', 'wudhu', 'wuzu', 'ablution', 'ablutions', 'ablucion', 'abluciones'],
+  ['قران', 'القران', 'مصحف', 'المصحف', 'quran', 'koran', 'coran', 'qur', 'mushaf'],
+  ['اقرا', 'قراءه', 'اقراء', 'read', 'reading', 'leer', 'lectura', 'lire', 'lecture'],
+  ['اسمع', 'استمع', 'استماع', 'listen', 'listening', 'hear', 'escuchar', 'oir', 'ecouter', 'entendre'],
+  ['تلاوه', 'تلاوات', 'recitation', 'recitations', 'recitacion', 'tilawa', 'tilawah'],
+  ['قارئ', 'القراء', 'قراء', 'شيخ', 'مقرئ', 'reciter', 'reciters', 'qari', 'qaris', 'sheikh', 'shaykh', 'recitador', 'recitadores', 'recitateur', 'recitateurs'],
+  ['احفظ', 'حفظ', 'الحفظ', 'احفض', 'حفض', 'memorize', 'memorise', 'memorizing', 'memorising', 'memorization', 'memorisation', 'hifz', 'memorizar', 'memoriser', 'memorisation'],
+  ['تعلم', 'اتعلم', 'علمني', 'تعليم', 'learn', 'learning', 'teach', 'lesson', 'lessons', 'aprender', 'ensenar', 'leccion', 'apprendre', 'enseigner', 'lecon', 'lecons'],
+  ['اذكار', 'الاذكار', 'ذكر', 'الذكر', 'اذكاري', 'adhkar', 'athkar', 'azkar', 'dhikr', 'zikr', 'thikr', 'remembrance', 'recuerdo', 'recuerdos', 'invocacion', 'invocaciones', 'invocation', 'invocations', 'rappel'],
+  ['صباح', 'الصباح', 'morning', 'manana', 'matin'],
+  ['مساء', 'المساء', 'evening', 'tarde', 'noche', 'soir'],
+  ['نوم', 'النوم', 'sleep', 'bedtime', 'dormir', 'sommeil', 'coucher'],
+  ['مسبحه', 'المسبحه', 'سبحه', 'تسبيح', 'tasbih', 'tasbeeh', 'rosary', 'misbaha', 'rosario', 'chapelet'],
+  ['دعاء', 'ادعيه', 'الدعاء', 'dua', 'duaa', 'supplication', 'suplica', 'supplique'],
+  ['تفسير', 'التفسير', 'tafsir', 'tafseer', 'exegesis', 'commentary', 'exegesis', 'comentario', 'exegese'],
+  ['ترجمه', 'ترجمات', 'translation', 'translations', 'traduccion', 'traduction'],
+  ['ايه', 'ايات', 'الايه', 'الايات', 'ayah', 'aya', 'ayat', 'verse', 'verses', 'versiculo', 'versiculos', 'verset', 'versets'],
+  ['سوره', 'السوره', 'سور', 'السور', 'surah', 'sura', 'surat', 'chapter', 'capitulo', 'chapitre'],
+  ['بحث', 'ابحث', 'البحث', 'search', 'find', 'buscar', 'busqueda', 'chercher', 'recherche', 'trouver'],
+  ['لغه', 'اللغه', 'language', 'idioma', 'lengua', 'langue'],
+  ['ليلي', 'الليلي', 'مظلم', 'المظلم', 'داكن', 'dark', 'night', 'oscuro', 'nocturno', 'sombre', 'nuit'],
+  ['اسلام', 'الاسلام', 'islam', 'islamic', 'islamico', 'islamique'],
+  ['مسلم', 'مسلما', 'مسلمه', 'muslim', 'moslem', 'musulman', 'musulmana', 'musulmane'],
+  ['اسلم', 'ادخل', 'اعتنق', 'اعتناق', 'convert', 'revert', 'embrace', 'convertir', 'convertirme', 'hacerme', 'devenir', 'become'],
+  ['اركان', 'ركن', 'pillars', 'pillar', 'pilars', 'pilares', 'pilar', 'piliers', 'pilier'],
+  ['ايمان', 'الايمان', 'iman', 'imaan', 'faith', 'fe', 'foi'],
+  ['صيام', 'الصيام', 'صوم', 'رمضان', 'fasting', 'fast', 'ramadan', 'sawm', 'siyam', 'ayuno', 'ayunar', 'jeune', 'jeuner'],
+  ['زكاه', 'الزكاه', 'zakat', 'zakah', 'zakaat', 'alms', 'limosna', 'aumone'],
+  ['حج', 'الحج', 'hajj', 'pilgrimage', 'peregrinacion', 'pelerinage'],
+  ['عيسي', 'المسيح', 'jesus', 'isa', 'christ', 'cristo', 'jesus'],
+  ['نبي', 'النبي', 'رسول', 'الرسول', 'محمد', 'prophet', 'messenger', 'muhammad', 'mohammed', 'profeta', 'mensajero', 'prophete', 'messager', 'mahomet'],
+  ['الله', 'allah', 'god', 'dios', 'dieu'],
+  ['صوت', 'الصوت', 'sound', 'audio', 'sonido'],
+  ['يعمل', 'يشتغل', 'شغال', 'تعمل', 'تشتغل', 'work', 'works', 'working', 'funciona', 'marche', 'fonctionne'],
+  ['مايك', 'ميكروفون', 'مكرفون', 'الميكروفون', 'microphone', 'mic', 'microfono', 'micro'],
+  ['مجاني', 'مجانا', 'بلاش', 'free', 'gratis', 'gratuito', 'gratuit'],
+  ['اشعار', 'اشعارات', 'تنبيه', 'تنبيهات', 'notification', 'notifications', 'reminder', 'notificacion', 'notificaciones', 'rappels'],
+  ['اعدادات', 'الاعدادات', 'settings', 'preferences', 'ajustes', 'configuracion', 'parametres', 'reglages'],
+  ['مفضله', 'المفضله', 'favourites', 'favorites', 'favourite', 'favorite', 'favoritos', 'favoris'],
+  ['تطبيق', 'ثبت', 'تثبيت', 'app', 'install', 'instalar', 'aplicacion', 'installer', 'application'],
+];
+const CONCEPT = new Map();
+CONCEPT_GROUPS.forEach((group, i) => { for (const w of group) if (!CONCEPT.has(w)) CONCEPT.set(w, `§${i}`); });
+
+/** Add the concept of each variant (when it has one) to a word's variants. */
+function withConcepts(variants) {
+  const out = [...variants];
+  for (const v of variants) {
+    const c = CONCEPT.get(v);
+    if (c && !out.includes(c)) out.push(c);
+  }
+  return out;
+}
+
 /** Words of a text (Arabic normalised; Latin lower-cased without accents), stop words removed. */
 export function tokenize(text) {
   const raw = String(text ?? '').slice(0, 500);
@@ -52,26 +129,64 @@ export function tokenize(text) {
   for (const w of arabic) {
     if (STOP.has(w) || w.length < 2) continue;
     const variants = arabicVariants(w).filter((v) => v.length >= 2 && !STOP.has(v));
-    if (variants.length) out.push(variants);
+    if (variants.length) out.push(withConcepts(variants));
   }
-  for (const w of latin) if (!STOP.has(w) && (w.length >= 2 || /\d/.test(w))) out.push([w.replace(/s$/, '').length >= 3 ? w.replace(/s$/, '') : w, w]);
-  return out; // [[variants of word 1], [variants of word 2], …]
+  for (const w of latin) {
+    if (STOP.has(w) || (w.length < 2 && !/\d/.test(w))) continue;
+    const singular = w.replace(/s$/, '').length >= 3 ? w.replace(/s$/, '') : w;
+    out.push(withConcepts(singular === w ? [w] : [singular, w]));
+  }
+  return out; // [[variants of word 1], [variants of word 2], …] (concepts last)
 }
 
 
 
-/** Does keyword word `k` match one of the question's word variants? Exact, or prefix of 4+ letters. */
-function wordMatches(k, variants) {
+/** Edit distance between two short words, stopping early above `max`. */
+function editDistance(a, b, max = 2) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev[j - 2] + 1); // swapped letters
+      best = Math.min(best, cur[j]);
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/**
+ * How well keyword word `k` matches one of the question's word variants: 1 for the same word, a shared
+ * concept or a prefix of 4+ letters; 0.7 for a small typo («prayr», «احفض», «recitors»); 0 otherwise.
+ */
+function wordStrength(k, variants) {
+  let fuzzy = 0;
+  const group = k[0] === '§' ? CONCEPT_GROUPS[Number(k.slice(1))] : null;
   for (const v of variants) {
-    if (v === k) return true;
-    if (k.length >= 4 && v.length >= 4 && (v.startsWith(k) || k.startsWith(v)) && Math.abs(v.length - k.length) <= 3) return true;
+    if (v === k) return 1;
+    if (v[0] === '§') continue;
+    if (group) { // a typo of one of the concept's words («recitors» → reciters)
+      if (!fuzzy && v.length >= 5 && group.some((g) => g.length >= 5 && g[0] === v[0] && editDistance(g, v, 1) <= 1)) fuzzy = 0.7;
+      continue;
+    }
+    if (k.length >= 4 && v.length >= 4 && (v.startsWith(k) || k.startsWith(v)) && Math.abs(v.length - k.length) <= 3) return 1;
+    if (!fuzzy && k.length >= 5 && v.length >= 5 && k[0] === v[0] && editDistance(k, v, k.length >= 8 ? 2 : 1) <= (k.length >= 8 ? 2 : 1)) fuzzy = 0.7;
   }
-  return false;
+  return fuzzy;
 }
+const wordMatches = (k, variants) => wordStrength(k, variants) > 0;
 
 // ------------------------------------------------------------------------------------------ index & matching
 /** Prepare entries once: each keyword becomes a list of word variants; the question texts are indexed too. */
-const canonical = (variants) => variants[variants.length > 1 && /[؀-ۿ]/.test(variants[0]) ? variants.length - 1 : 0];
+const canonical = (variants) => {
+  const concept = variants.find((v) => v[0] === '§');
+  if (concept) return concept; // a keyword word with synonyms matches all of them
+  return variants[variants.length > 1 && /[؀-ۿ]/.test(variants[0]) ? variants.length - 1 : 0];
+};
 
 export function buildIndex(entries) {
   return entries.map((entry) => {
@@ -99,17 +214,26 @@ export function matchEntries(index, question, { subject = null, limit = 4, extra
   const asked = tokenize(question);
   const tokens = [...asked, ...extraTokens];
   if (!tokens.length) return [];
-  const has = (k) => tokens.some((variants) => wordMatches(k, variants));
+  const strength = (k) => Math.max(0, ...tokens.map((variants) => wordStrength(k, variants)));
   const scored = [];
   for (const item of index) {
-    const matched = item.keys.filter((ks) => ks.every(has)).map((ks) => ks.length * 3).sort((a, b) => b - a);
+    const matched = [];
+    for (const ks of item.keys) {
+      if (ks.every((k) => WEAK.has(k)) && asked.length !== ks.length) continue;
+      const s = ks.map(strength);
+      if (s.every((x) => x > 0)) matched.push(s.reduce((a, b) => a + b, 0) * 3);
+    }
+    matched.sort((a, b) => b - a);
     const kwScore = matched.length ? matched[0] + Math.min(matched.length - 1, 3) : 0;
     let qScore = 0;
     for (const words of item.questions) {
       const hits = asked.filter((variants) => words.some((w) => wordMatches(w, variants))).length;
       const coverage = asked.length ? hits / asked.length : 0;
       const own = words.length ? hits / words.length : 0;
-      qScore = Math.max(qScore, hits * 1.5 + (coverage >= 0.75 && own >= 0.6 && hits >= 2 ? 2 : 0));
+      // The visitor typed (nearly) this very question: every word of theirs is in it and most of its words are theirs.
+      const close = coverage >= 0.75 && own >= 0.6 ? (hits >= 2 ? 2 : 1.5) : 0;
+      const exact = coverage === 1 && own >= 0.85 ? 2.5 : 0;
+      qScore = Math.max(qScore, hits * 1.5 + close + exact);
     }
     if (kwScore === 0 && qScore < 3) continue;
     let score = kwScore + qScore;
