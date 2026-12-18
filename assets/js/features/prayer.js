@@ -1,20 +1,35 @@
-// Prayer times (geolocation, falling back to Amman as before), Hijri date, next-prayer countdown,
-// and prayer notifications: a warning within the last N minutes (10 by default, configurable in the
-// settings) and one at prayer time, while the site is open.
+// Prayer times, Hijri date, next-prayer countdown, and prayer notifications: a warning within the last
+// N minutes (10 by default, configurable in the settings) and one at prayer time, while the site is open.
+//
+// Where the times are for (in order): the visitor's position (geolocation); else the reference city of the
+// device's time zone (core/prayer-regions.js); else Amman, Jordan (the original default).
+// How they are calculated: the authority of the visitor's country (Umm al-Qura in Saudi Arabia, the
+// Egyptian authority in Egypt, the Jordanian ministry in Jordan and Palestine…) and its Asr school, unless
+// the visitor chose another method or school in the settings.
+// The countdown and the "next prayer" use the wall clock of the place the times are for, so they stay
+// right even when the device is set to another time zone.
 
 import { getPrayerTimes } from '../core/api.js';
 import { h, localDateKey, pad2 } from '../core/dom.js';
-import { isArabic, locale, onLanguageChange, t } from '../core/i18n.js';
-import { getSettings } from '../core/settings.js';
+import { getLang, isArabic, locale, onLanguageChange, t } from '../core/i18n.js';
+import { DEFAULT_ZONE, calculationFor, deviceTimeZone, regionForZone, wallClock } from '../core/prayer-regions.js';
+import { getSettings, onSettingsChange } from '../core/settings.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
 
 const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 const notifyBeforeMin = () => getSettings().notifyBefore; // default 10, as the original
 
-const state = { data: null, source: null, dateKey: null, timer: null, failed: false, notified: new Set() };
+const state = {
+  data: null, source: null, dateKey: null, timer: null, failed: false, notified: new Set(),
+  zone: null, // IANA time zone of the place the times are for (null → the device's)
+  region: null, // { country, city_ar, city_en } of that place, when known
+  calc: null, // { method, school } used for the times shown
+};
 const el = {};
 
+/** Current wall-clock time of the place the prayer times are for. */
+const placeNow = () => wallClock(state.zone);
 export const prayerLabel = (key) => t(`prayer_${key.toLowerCase()}`);
 
 /** "HH:MM" (24 h) → "hh:mm AM/PM" like the original. */
@@ -31,7 +46,7 @@ function at(hhmm, base = new Date()) {
   return d;
 }
 
-export function nextPrayer(timings, now = new Date()) {
+export function nextPrayer(timings, now = placeNow()) {
   if (!timings) return null;
   for (const key of PRAYERS) {
     const time = at(timings[key], now);
@@ -52,8 +67,26 @@ function renderGrid() {
   document.dispatchEvent(new CustomEvent('prayerupdate')); // the home page's compact list follows the grid
 }
 
+function countryName(code) {
+  try { return new Intl.DisplayNames([locale()], { type: 'region' }).of(code) || code; } catch { return code; }
+}
+
 function renderHeader() {
-  if (state.source) el.location.textContent = t(state.source === 'geo' ? 'prayer_loc_current' : 'prayer_loc_default');
+  if (state.source === 'zone' && state.region) {
+    el.location.textContent = t('prayer_loc_zone', {
+      city: getLang() === 'ar' ? state.region.city_ar : state.region.city_en, country: countryName(state.region.country),
+    });
+  } else if (state.source) {
+    el.location.textContent = t(state.source === 'geo' ? 'prayer_loc_current' : 'prayer_loc_default');
+  }
+  if (el.method) {
+    el.method.hidden = !state.calc;
+    if (state.calc) {
+      el.method.textContent = t('prayer_method_info', {
+        method: t(`pm_${state.calc.method}`), asr: t(state.calc.school === 1 ? 'asr_hanafi' : 'asr_standard'),
+      });
+    }
+  }
   const hijri = state.data?.hijri;
   if (hijri) {
     el.hijri.textContent = `${hijri.day} ${isArabic() ? hijri.month_ar : hijri.month_en} ${hijri.year} ${t('hijri_suffix')}`;
@@ -66,9 +99,10 @@ function renderHeader() {
 
 function tick() {
   if (!state.data) return;
-  if (localDateKey() !== state.dateKey) { load(); return; } // a new day: refresh times
-  const n = nextPrayer(state.data.timings);
-  const diff = Math.max(0, n.time - new Date());
+  const now = placeNow();
+  if (localDateKey(now) !== state.dateKey) { load(); return; } // a new day at that place: refresh times
+  const n = nextPrayer(state.data.timings, now);
+  const diff = Math.max(0, n.time - now);
   const sec = Math.floor(diff / 1000);
   el.nextName.textContent = prayerLabel(n.key);
   el.nextTime.textContent = formatTime(state.data.timings[n.key]);
@@ -100,8 +134,9 @@ function maybeNotify(next, secondsLeft) {
   const previous = state.lastNext;
   state.lastNext = next;
   if (!notificationsEnabled()) return;
-  if (previous && previous.time.getTime() !== next.time.getTime() && previous.time <= new Date()
-      && Date.now() - previous.time < 5 * 60 * 1000) {
+  const now = placeNow();
+  if (previous && previous.time.getTime() !== next.time.getTime() && previous.time <= now
+      && now - previous.time < 5 * 60 * 1000) {
     const key = `${localDateKey(previous.time)}:${previous.key}:now`;
     if (!state.notified.has(key)) {
       state.notified.add(key);
@@ -147,21 +182,32 @@ function getPosition() {
 }
 
 async function load({ useLocation = true } = {}) {
-  state.dateKey = localDateKey();
   state.failed = false;
   let coords = null;
   if (useLocation) {
     try { coords = await getPosition(); } catch { coords = null; }
   }
-  try {
-    state.data = await getPrayerTimes(coords);
-    state.source = coords ? 'geo' : 'default';
-  } catch {
-    if (coords) { // location lookup failed upstream: fall back to the default city, as the original did
-      try { state.data = await getPrayerTimes(null); state.source = 'default'; } catch { state.data = null; }
-    }
+  const settings = getSettings();
+  const deviceZone = deviceTimeZone();
+  const region = regionForZone(deviceZone); // the visitor's region, from the device's time zone
+  const places = [];
+  if (coords) places.push({ source: 'geo', coords, zone: deviceZone, region });
+  if (region) places.push({ source: 'zone', coords: { latitude: region.latitude, longitude: region.longitude }, zone: region.zone, region });
+  places.push({ source: 'default', coords: null, zone: DEFAULT_ZONE, region: regionForZone(DEFAULT_ZONE) });
+  // Try each place in turn (e.g. when the lookup by position fails upstream, as the original fell back to Amman).
+  let loaded = null;
+  for (const place of places) {
+    const calc = calculationFor(place.region?.country ?? null, settings);
+    try {
+      const data = await getPrayerTimes(place.coords, wallClock(place.zone), calc.method, calc.school);
+      loaded = { data, source: place.source, calc, zone: data.timezone || place.zone, region: place.region };
+      break;
+    } catch { /* next place */ }
   }
-  el.locate.hidden = state.source !== 'default' || !navigator.geolocation;
+  Object.assign(state, loaded || { data: null, calc: null });
+  state.dateKey = localDateKey(placeNow());
+  // Offer "use my location" whenever the times are not for the visitor's own position.
+  el.locate.hidden = state.source === 'geo' || !navigator.geolocation;
   if (!state.data) {
     el.grid.replaceChildren(h('div', { class: 'error-state' }, h('p', { text: t('prayer_error') }),
       h('button', { class: 'btn btn-soft btn-small', type: 'button', text: t('btn_retry'), on: { click: () => load() } })));
@@ -182,6 +228,7 @@ export function initPrayer() {
     grid: document.getElementById('prayerGrid'),
     location: document.getElementById('prayerLocation'),
     hijri: document.getElementById('hijriDateDisplay'),
+    method: document.getElementById('prayerMethodInfo'),
     nextName: document.getElementById('nextPrayerName'),
     nextTime: document.getElementById('nextPrayerTime'),
     countdown: document.getElementById('prayerCountdown'),
@@ -190,11 +237,19 @@ export function initPrayer() {
   el.locate.addEventListener('click', () => load({ useLocation: true }));
   renderHeader();
   onLanguageChange(() => { renderHeader(); renderGrid(); tick(); });
+  // A new calculation method or Asr school in the settings: recalculate straight away.
+  let calcKey = JSON.stringify([getSettings().prayerMethod, getSettings().asrSchool]);
+  onSettingsChange((next) => {
+    const key = JSON.stringify([next.prayerMethod, next.asrSchool]);
+    if (key !== calcKey) { calcKey = key; load(); }
+  });
   load();
 }
 
 /** Next prayer for the dashboard: { key, time } or null while loading. */
 export const upcomingPrayer = () => (state.data ? nextPrayer(state.data.timings) : null);
+/** The calculation used for the times shown ({ method, school }), or null while loading. */
+export const prayerCalculation = () => state.calc;
 
 /** Today's timings and Hijri date as loaded for the prayer page ({ timings, hijri }), or null while loading. */
 export const prayerData = () => state.data;

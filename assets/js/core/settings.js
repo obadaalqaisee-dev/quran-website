@@ -3,15 +3,21 @@
 // prayerNotify) keep using it; the settings dialog reads and writes those same keys.
 
 import { KEYS, getJSON, setJSON } from './storage.js';
+import { METHODS } from './prayer-regions.js';
 
 export const DEFAULTS = Object.freeze({
   dailyGoal: 10, // ayahs to read per day
   notifyBefore: 10, // minutes before a prayer (the original fixed value)
   alwaysTafsir: false, // show Tafsir al-Muyassar in every interface language (originally Arabic UI only)
   arTranslation: 'en.sahih', // translation shown under the tafsir in the Arabic interface (original)
+  prayerMethod: 'auto', // prayer-time calculation method: 'auto' (by region) or an aladhan.com method id
+  asrSchool: 'auto', // Asr: 'auto' (by region), 0 standard (Shafi'i, Maliki, Hanbali) or 1 Hanafi
 });
 export const NOTIFY_CHOICES = [5, 10, 15, 20, 30];
 export const TRANSLATIONS = ['en.sahih', 'es.cortes', 'fr.hamidullah'];
+
+// A stored whole number (or its string form); anything else ("auto", "", null…) → NaN.
+const asInt = (v) => (typeof v === 'number' || (typeof v === 'string' && /^\d+$/.test(v)) ? Number(v) : NaN);
 
 const listeners = new Set();
 export const onSettingsChange = (fn) => listeners.add(fn);
@@ -24,6 +30,8 @@ export function getSettings() {
     notifyBefore: NOTIFY_CHOICES.includes(Number(s.notifyBefore)) ? Number(s.notifyBefore) : DEFAULTS.notifyBefore,
     alwaysTafsir: s.alwaysTafsir === true,
     arTranslation: TRANSLATIONS.includes(s.arTranslation) ? s.arTranslation : DEFAULTS.arTranslation,
+    prayerMethod: METHODS.includes(asInt(s.prayerMethod)) ? asInt(s.prayerMethod) : 'auto',
+    asrSchool: [0, 1].includes(asInt(s.asrSchool)) ? asInt(s.asrSchool) : 'auto',
   };
 }
 

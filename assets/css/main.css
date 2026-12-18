@@ -1304,3 +1304,4 @@ main#main { position: relative; }
 .home-prayer-status.error-state .btn { margin-top: 0; }
 html { scrollbar-color: color-mix(in srgb, var(--primary) 45%, var(--surface-3)) var(--surface-2); }
 :root.dark-mode { scrollbar-color: var(--surface-3) var(--bg); }
+.prayer-method-info { display: inline-block; margin-top: 4px; color: var(--muted); }

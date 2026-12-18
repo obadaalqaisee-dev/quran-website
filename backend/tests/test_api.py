@@ -211,7 +211,14 @@ def test_prayer_by_coordinates_rounds_location(client, upstream):
     (req,) = upstream.requests
     assert req.url.path == "/v1/timings/19-11-2026"
     assert req.url.params["latitude"] == "31.95" and req.url.params["longitude"] == "35.91"
-    assert req.url.params["method"] == "8"
+    assert req.url.params["method"] == "3" and req.url.params["school"] == "0"
+
+
+def test_prayer_method_and_hanafi_school_are_forwarded_and_cached_apart(client, upstream):
+    base = {"latitude": 24.86, "longitude": 67.0, "date": "2026-11-19", "method": 1}
+    assert client.get("/api/v1/prayer-times", params=base | {"school": 1}).status_code == 200
+    assert client.get("/api/v1/prayer-times", params=base | {"school": 0}).status_code == 200
+    assert [(r.url.params["method"], r.url.params["school"]) for r in upstream.requests] == [("1", "1"), ("1", "0")]
 
 
 def test_prayer_by_city_is_cached(client, upstream):
@@ -232,6 +239,7 @@ def test_prayer_by_city_is_cached(client, upstream):
         {"city": "a/../../x", "country": "Jordan"},
         {"city": "Amman", "country": "https://evil"},
         {"city": "Amman", "country": "Jordan", "method": 99},
+        {"city": "Amman", "country": "Jordan", "school": 2},
         {"latitude": 1, "longitude": 1, "date": "tomorrow"},
     ],
 )

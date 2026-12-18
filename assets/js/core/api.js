@@ -209,33 +209,40 @@ function isoDate(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-function normalizePrayer(timings, hijri) {
+function normalizePrayer(timings, hijri, timezone = null) {
   const pick = (k) => String(timings[k]).slice(0, 5);
   return {
     timings: { Fajr: pick('Fajr'), Sunrise: pick('Sunrise'), Dhuhr: pick('Dhuhr'), Asr: pick('Asr'), Maghrib: pick('Maghrib'), Isha: pick('Isha') },
     hijri,
+    timezone: typeof timezone === 'string' && timezone ? timezone : null,
   };
 }
 
 /**
+ * Prayer times for a place and a day.
  * @param {{latitude:number, longitude:number}|null} coords  null → Amman, Jordan (the original default)
+ * @param {Date} date      the day, as a local date of the place (its year/month/day fields are used)
+ * @param {number} method  aladhan.com calculation method id (see core/prayer-regions.js)
+ * @param {number} school  Asr school: 0 standard (Shafi'i, Maliki, Hanbali), 1 Hanafi
+ * @returns {Promise<{timings, hijri, timezone}>}  timezone: IANA zone of the times, when the service gives it
  */
-export function getPrayerTimes(coords, date = new Date(), method = 8) {
+export function getPrayerTimes(coords, date = new Date(), method = 3, school = 0) {
+  const calc = `method=${method}${school ? `&school=${school}` : ''}`;
   return viaBackendOr(
     async (base) => {
       const params = coords
         ? `latitude=${coords.latitude}&longitude=${coords.longitude}`
         : 'city=Amman&country=Jordan';
-      const { data } = await getJSON(`${base}prayer-times?${params}&method=${method}&date=${isoDate(date)}`);
-      return normalizePrayer(data.timings, data.date.hijri);
+      const { data } = await getJSON(`${base}prayer-times?${params}&${calc}&date=${isoDate(date)}`);
+      return normalizePrayer(data.timings, data.date.hijri, data.timezone);
     },
     async () => {
       const url = coords
-        ? `${UPSTREAM.aladhan}/timings/${ddmmyyyy(date)}?latitude=${coords.latitude}&longitude=${coords.longitude}&method=${method}`
-        : `${UPSTREAM.aladhan}/timingsByCity/${ddmmyyyy(date)}?city=Amman&country=Jordan&method=${method}`;
+        ? `${UPSTREAM.aladhan}/timings/${ddmmyyyy(date)}?latitude=${coords.latitude}&longitude=${coords.longitude}&${calc}`
+        : `${UPSTREAM.aladhan}/timingsByCity/${ddmmyyyy(date)}?city=Amman&country=Jordan&${calc}`;
       const { data } = await getJSON(url);
       const h = data.date.hijri;
-      return normalizePrayer(data.timings, { day: h.day, year: h.year, month_ar: h.month.ar, month_en: h.month.en });
+      return normalizePrayer(data.timings, { day: h.day, year: h.year, month_ar: h.month.ar, month_en: h.month.en }, data.meta?.timezone);
     },
   );
 }

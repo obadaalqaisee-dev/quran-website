@@ -301,7 +301,14 @@ test('original storage keys are unchanged; new features only add new keys', asyn
 test('settings defaults keep the original behaviour (10-minute prayer warning, Sahih International)', async () => {
   store.delete('userSettings');
   const { getSettings, updateSettings } = await import('../../assets/js/core/settings.js');
-  assert.deepEqual(getSettings(), { dailyGoal: 10, notifyBefore: 10, alwaysTafsir: false, arTranslation: 'en.sahih' });
+  assert.deepEqual(getSettings(), { dailyGoal: 10, notifyBefore: 10, alwaysTafsir: false, arTranslation: 'en.sahih', prayerMethod: 'auto', asrSchool: 'auto' });
+  updateSettings({ prayerMethod: '4', asrSchool: 1 });
+  assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], [4, 1]);
+  updateSettings({ prayerMethod: 6, asrSchool: 2 }); // 6 is not an aladhan method; 2 is no school → auto
+  assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], ['auto', 'auto']);
+  updateSettings({ prayerMethod: 0, asrSchool: '0' }); // 0 (Shia Ithna-Ashari) and the standard Asr are real choices
+  assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], [0, 0]);
+  updateSettings({ prayerMethod: 'auto', asrSchool: 'auto' });
   updateSettings({ notifyBefore: 7 }); // not an allowed choice → default
   assert.equal(getSettings().notifyBefore, 10);
   store.set('userSettings', '"corrupt"');

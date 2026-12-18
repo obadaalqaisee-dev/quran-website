@@ -924,7 +924,8 @@
           <h2 id="prayerTitle" data-i18n="prayer_title">مواقيت الصلاة</h2>
           <p>
             <span id="prayerLocation" data-i18n="prayer_subtitle">جاري تحديد موقعك لضبط المواقيت... 📍</span><br>
-            <strong id="hijriDateDisplay" class="hijri-date"></strong>
+            <strong id="hijriDateDisplay" class="hijri-date"></strong><br>
+            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span>
           </p>
         </header>
         <div class="prayer-grid" id="prayerGrid" aria-live="polite">
@@ -934,7 +935,7 @@
           <button class="btn btn-soft btn-small" type="button" data-notify-btn data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
           <a class="btn btn-ghost-soft btn-small" href="#/settings" data-i18n="home_prayer_settings">إعدادات التنبيه</a>
         </div>
-        <p class="small muted center" data-i18n="prayer_method_note">تُحسب المواقيت لموقعك عبر خدمة aladhan.com، وتُستعمل مواقيت عمّان (الأردن) إذا لم يُسمح بتحديد الموقع.</p>
+        <p class="small muted center" data-i18n="prayer_method_note_v2">تُحسب المواقيت عبر خدمة aladhan.com لموقعك إن سمحت بتحديده، وإلا فلأقرب مدينة لمنطقتك الزمنية، بالطريقة المعتمدة في بلدك. يمكنك اختيار طريقة الحساب ومذهب العصر من الإعدادات.</p>
         <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
       </div>
     </section>
@@ -1076,6 +1077,14 @@
             <input type="number" id="setDailyGoal" min="1" max="1000" inputmode="numeric">
             <label class="settings-field" for="setMemoGoal" data-i18n="settings_memo_goal">هدف الحفظ اليومي (آيات)</label>
             <input type="number" id="setMemoGoal" min="1" max="200" inputmode="numeric">
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend data-i18n="settings_prayer">🕌 مواقيت الصلاة</legend>
+            <label class="settings-field" for="setPrayerMethod" data-i18n="settings_prayer_method">طريقة حساب المواقيت</label>
+            <select id="setPrayerMethod" class="reciter-select reciter-select--compact"></select>
+            <label class="settings-field" for="setAsrSchool" data-i18n="settings_asr">وقت العصر حسب مذهب</label>
+            <select id="setAsrSchool" class="reciter-select reciter-select--compact"></select>
+            <p class="small muted" data-i18n="settings_prayer_note">الاختيار التلقائي يعتمد الجهة الرسمية في بلدك، مثل أم القرى في السعودية ووزارة الأوقاف في الأردن وفلسطين والهيئة المصرية في مصر.</p>
           </fieldset>
           <fieldset class="settings-group">
             <legend data-i18n="settings_notifications">🔔 التنبيهات</legend>

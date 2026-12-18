@@ -6,6 +6,7 @@ import { h } from '../core/dom.js';
 import { onLanguageChange, t } from '../core/i18n.js';
 import { loadMemo, saveMemo } from '../core/memorization-store.js';
 import { onDialogOpen } from '../core/modal.js';
+import { METHODS } from '../core/prayer-regions.js';
 import { NOTIFY_CHOICES, TRANSLATIONS, getSettings, updateSettings } from '../core/settings.js';
 import { KEYS, getString, setString } from '../core/storage.js';
 import { toast } from '../core/toast.js';
@@ -16,6 +17,12 @@ import { READING_THEMES, applyReadingTheme, fontScale, setFontScale } from './re
 
 const el = {};
 let onMemoGoal = () => {};
+
+function fillPrayerChoices() {
+  const auto = () => h('option', { value: 'auto', text: t('settings_auto_region') });
+  el.prayerMethod.replaceChildren(auto(), ...METHODS.map((id) => h('option', { value: String(id), text: t(`pm_${id}`) })));
+  el.asrSchool.replaceChildren(auto(), h('option', { value: '0', text: t('asr_standard') }), h('option', { value: '1', text: t('asr_hanafi') }));
+}
 
 function fill() {
   const s = getSettings();
@@ -29,6 +36,8 @@ function fill() {
   el.dailyGoal.value = String(s.dailyGoal);
   el.memoGoal.value = String(loadMemo().plan.dailyTarget);
   el.notifyBefore.value = String(s.notifyBefore);
+  el.prayerMethod.value = String(s.prayerMethod);
+  el.asrSchool.value = String(s.asrSchool);
   renderNotifyButton(el.notifyBtn);
 }
 
@@ -47,7 +56,10 @@ export function initSettingsPanel({ onMemoGoalChange } = {}) {
     memoGoal: document.getElementById('setMemoGoal'),
     notifyBefore: document.getElementById('setNotifyBefore'),
     notifyBtn: document.getElementById('setNotifyBtn'),
+    prayerMethod: document.getElementById('setPrayerMethod'),
+    asrSchool: document.getElementById('setAsrSchool'),
   });
+  fillPrayerChoices();
   el.theme.replaceChildren(...READING_THEMES.map((v) => h('option', { value: v, text: t(`reader_theme_${v}`) })));
   el.translation.replaceChildren(...TRANSLATIONS.map((v) => h('option', { value: v, text: t(`settings_tr_${v.replace('.', '_')}`) })));
   el.notifyBefore.replaceChildren(...NOTIFY_CHOICES.map((m) => h('option', { value: String(m), text: t('settings_minutes', { n: m }) })));
@@ -81,12 +93,16 @@ export function initSettingsPanel({ onMemoGoalChange } = {}) {
   });
   el.notifyBefore.addEventListener('change', () => { updateSettings({ notifyBefore: Number(el.notifyBefore.value) }); saved(); });
   el.notifyBtn.addEventListener('click', () => requestPrayerNotifications(el.notifyBtn));
+  const choice = (v) => (v === 'auto' ? 'auto' : Number(v));
+  el.prayerMethod.addEventListener('change', () => { updateSettings({ prayerMethod: choice(el.prayerMethod.value) }); saved(); });
+  el.asrSchool.addEventListener('change', () => { updateSettings({ asrSchool: choice(el.asrSchool.value) }); saved(); });
 
   onDialogOpen('settingsModal', fill);
   onLanguageChange(() => {
     el.theme.replaceChildren(...READING_THEMES.map((v) => h('option', { value: v, text: t(`reader_theme_${v}`) })));
     el.translation.replaceChildren(...TRANSLATIONS.map((v) => h('option', { value: v, text: t(`settings_tr_${v.replace('.', '_')}`) })));
     el.notifyBefore.replaceChildren(...NOTIFY_CHOICES.map((m) => h('option', { value: String(m), text: t('settings_minutes', { n: m }) })));
+    fillPrayerChoices();
     if (document.getElementById('settingsModal').open) fill();
   });
 }
