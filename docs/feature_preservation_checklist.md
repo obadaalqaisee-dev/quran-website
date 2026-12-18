@@ -65,7 +65,7 @@ The order, Arabic names and English names (`reciter_*` i18n keys) are kept.
 | Hero `#home` | Title, subtitle, description, «تصفح السور» → `#surahs`, «استمع للقرآن» → `#audio` | ✅ |
 | Stats | 114 سورة · حصن المسلم · تفسير وترجمة · أوقات الصلاة | ✅ |
 | Dashboard | Next prayer + live countdown; daily wird (4 checkboxes: القرآن، أذكار الصباح، أذكار المساء، المحافظة على الصلاة) + progress bar + "x of 4"; tool cards ⭐ Favourites, 🔎 Islamic search, 👤 My profile | ✅ (wird day boundary fixed 🔧) |
-| Prayer times `#prayerSection` | Location-based times (Amman fallback), Hijri date, 5 prayer cards, next prayer highlighted | ✅ (localised highlight 🔧) |
+| Prayer times `#prayerSection` | Location-based times (Amman fallback), Hijri date, 5 prayer cards, next prayer highlighted | ✅ (localised highlight 🔧; regional method, Asr school and time-zone fallback 🔧) |
 | Surahs `#surahs` | Resume-bookmark banner, filter box, 114 cards with number, Arabic/English names, ☆/⭐ favourite, 🎧 listen, 📖 read | ✅ (Arabic filter 🔧) |
 | Audio `#audio` | Title/subtitle, reciter select (16), audio controls, السابق / تكرار السورة 🔁 / التالي, auto-advance, fallback link resolution | ✅ |
 | Reading `#readingSection` (hidden until a surah is opened) | Ayah-loop checkbox + hint, surah label/number, surah name, basmala (hidden for 1 and 9; stripped from ayah 1 except surah 1), clickable ayahs ﴿n﴾, active-ayah highlight, details panel under the ayah (Tafsir al-Muyassar in Arabic UI, translation per language), 🔖 save as last read | ✅ |

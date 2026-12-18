@@ -87,7 +87,8 @@ Either `latitude` (−90…90) **and** `longitude` (−180…180), or `city` **a
 
 | Optional parameter | Values |
 |---|---|
-| `method` | Aladhan method 0–23, default `8` as on the site |
+| `method` | Aladhan method 0–23, default `3` (Muslim World League); the site sends the method of the visitor's country (see `assets/js/core/prayer-regions.js`) or the one chosen in the settings |
+| `school` | Asr: `0` standard (Shafiʿi, Maliki, Hanbali, default) or `1` Hanafi |
 | `date` | `YYYY-MM-DD`, the visitor's local date |
 
 Coordinates are rounded to 2 decimals (about 1 km) before they reach Aladhan or the cache. Results are cached for 6 h.
@@ -95,7 +96,7 @@ Coordinates are rounded to 2 decimals (about 1 km) before they reach Aladhan or 
 ```json
 {"data": {"timings": {"Fajr": "05:36", "Sunrise": "07:08", "Dhuhr": "12:22", "Asr": "15:16", "Maghrib": "17:35", "Isha": "19:05"},
           "date": {"gregorian": "19-11-2026", "hijri": {"day": "9", "year": "1448", "month_ar": "جُمادى الآخرة", "month_en": "Jumādá al-ākhirah"}},
-          "timezone": "Asia/Amman", "method": "Gulf Region", "location": {"latitude": 31.95, "longitude": 35.91}}}
+          "timezone": "Asia/Amman", "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan", "location": {"latitude": 31.95, "longitude": 35.91}}}
 ```
 
 ### `GET /adhkar?category=morning`

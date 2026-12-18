@@ -17,8 +17,8 @@
   <meta name="author" content="Oba_Alqaisee">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://obadaalqaisee-dev.github.io/quran-website/">
-  <meta name="theme-color" content="#0b3a2e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#061510" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12335a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#081120" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- Open Graph / social -->
@@ -139,6 +139,9 @@
   <link rel="modulepreload" href="assets/js/data/journey-paths.js">
   <link rel="modulepreload" href="assets/js/data/translations-platform.js">
   <link rel="modulepreload" href="assets/js/main.js">
+  <link rel="modulepreload" href="assets/js/core/prayer-regions.js">
+  <link rel="modulepreload" href="assets/js/data/translations-prayer.js">
+  <link rel="modulepreload" href="assets/js/data/prayer-quiz-i18n.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -924,7 +927,8 @@
           <h2 id="prayerTitle" data-i18n="prayer_title">مواقيت الصلاة</h2>
           <p>
             <span id="prayerLocation" data-i18n="prayer_subtitle">جاري تحديد موقعك لضبط المواقيت... 📍</span><br>
-            <strong id="hijriDateDisplay" class="hijri-date"></strong>
+            <strong id="hijriDateDisplay" class="hijri-date"></strong><br>
+            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span>
           </p>
         </header>
         <div class="prayer-grid" id="prayerGrid" aria-live="polite">
@@ -934,7 +938,7 @@
           <button class="btn btn-soft btn-small" type="button" data-notify-btn data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
           <a class="btn btn-ghost-soft btn-small" href="#/settings" data-i18n="home_prayer_settings">إعدادات التنبيه</a>
         </div>
-        <p class="small muted center" data-i18n="prayer_method_note">تُحسب المواقيت لموقعك عبر خدمة aladhan.com، وتُستعمل مواقيت عمّان (الأردن) إذا لم يُسمح بتحديد الموقع.</p>
+        <p class="small muted center" data-i18n="prayer_method_note_v2">تُحسب المواقيت عبر خدمة aladhan.com لموقعك إن سمحت بتحديده، وإلا فلأقرب مدينة لمنطقتك الزمنية، بالطريقة المعتمدة في بلدك. يمكنك اختيار طريقة الحساب ومذهب العصر من الإعدادات.</p>
         <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
       </div>
     </section>
@@ -1078,6 +1082,14 @@
             <input type="number" id="setMemoGoal" min="1" max="200" inputmode="numeric">
           </fieldset>
           <fieldset class="settings-group">
+            <legend data-i18n="settings_prayer">🕌 مواقيت الصلاة</legend>
+            <label class="settings-field" for="setPrayerMethod" data-i18n="settings_prayer_method">طريقة حساب المواقيت</label>
+            <select id="setPrayerMethod" class="reciter-select reciter-select--compact"></select>
+            <label class="settings-field" for="setAsrSchool" data-i18n="settings_asr">وقت العصر حسب مذهب</label>
+            <select id="setAsrSchool" class="reciter-select reciter-select--compact"></select>
+            <p class="small muted" data-i18n="settings_prayer_note">الاختيار التلقائي يعتمد الجهة الرسمية في بلدك، مثل أم القرى في السعودية ووزارة الأوقاف في الأردن وفلسطين والهيئة المصرية في مصر.</p>
+          </fieldset>
+          <fieldset class="settings-group">
             <legend data-i18n="settings_notifications">🔔 التنبيهات</legend>
             <label class="settings-field" for="setNotifyBefore" data-i18n="settings_notify_before">التنبيه قبل الصلاة بـ</label>
             <select id="setNotifyBefore" class="reciter-select reciter-select--compact"></select>
@@ -1104,7 +1116,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.312h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
         </a>
       </div>
-      <p>© 2026 جميع الحقوق محفوظة</p>
+      <p data-i18n="footer_rights">© 2026 جميع الحقوق محفوظة</p>
     </div>
   </footer>
     </div>

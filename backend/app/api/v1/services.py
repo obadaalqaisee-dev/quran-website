@@ -75,7 +75,8 @@ async def prayer_times(
     longitude: Annotated[float | None, Query(ge=-180, le=180)] = None,
     city: Annotated[str | None, Query(pattern=PLACE_PATTERN)] = None,
     country: Annotated[str | None, Query(pattern=PLACE_PATTERN)] = None,
-    method: Annotated[int, Query(ge=0, le=23, description="Aladhan calculation method (site default 8)")] = 8,
+    method: Annotated[int, Query(ge=0, le=23, description="Aladhan method id, chosen by region")] = 3,
+    school: Annotated[int, Query(ge=0, le=1, description="Asr: 0 standard, 1 Hanafi")] = 0,
     date: Annotated[
         Date | None, Query(description="Visitor's local date (YYYY-MM-DD); defaults to today (UTC)")
     ] = None,
@@ -83,9 +84,9 @@ async def prayer_times(
     day = date or Date.today()
     base = get_settings().aladhan_base_url
     if latitude is not None and longitude is not None:
-        data = await prayer_service.by_coordinates(upstream, base, latitude, longitude, method, day)
+        data = await prayer_service.by_coordinates(upstream, base, latitude, longitude, method, day, school)
     elif city and country:
-        data = await prayer_service.by_city(upstream, base, city.strip(), country.strip(), method, day)
+        data = await prayer_service.by_city(upstream, base, city.strip(), country.strip(), method, day, school)
     else:
         raise APIError(422, "Provide latitude and longitude, or city and country.", "validation_error")
     return {"data": data}

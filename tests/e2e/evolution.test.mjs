@@ -414,7 +414,7 @@ describe('dashboard, settings and search', () => {
     await page.selectOption('#setTranslation', 'fr.hamidullah');
     await page.selectOption('#setReciter', 'muaiqly');
     const settings = JSON.parse(await page.evaluate(() => localStorage.getItem('userSettings')));
-    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah' });
+    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah', prayerMethod: 'auto', asrSchool: 'auto' });
     assert.equal(await page.evaluate(() => localStorage.getItem('reciter')), 'muaiqly', 'original key reused');
     await page.keyboard.press('Escape');
     assert.match(await text(page, '#journeyGrid'), /من 25 آيات اليوم/);
@@ -525,7 +525,7 @@ describe('preservation, accessibility and PWA', () => {
     await page.locator('#postureTutorial img').scrollIntoViewIfNeeded(); // loading="lazy"
     await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial img'); return img.complete && img.naturalWidth > 0; });
     const manifest = await page.evaluate(async () => (await fetch('manifest.json')).json());
-    assert.equal(manifest.theme_color, '#0b3a2e');
+    assert.equal(manifest.theme_color, '#12335a');
     assert.ok(manifest.shortcuts.some((x) => x.url.endsWith('#learnSection')));
     await close(s);
   });
