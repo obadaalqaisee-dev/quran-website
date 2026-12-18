@@ -4,7 +4,7 @@
 // Entry: { id, cat, k: keywords (any language; matched after Arabic normalisation, see core/conversation.js),
 //          q: { ar, en }, a: { ar, en }, go?: what the button opens, subject?: for follow-up questions }
 // `go`: { route } a page · { dialog } a dialog · { lesson } a lesson · { run: 'theme'|'language'|'tasbih' }
-// Spanish and French visitors get the English answer (with a note) until those translations are added.
+// Spanish and French texts are in assistant-kb-es.js and assistant-kb-fr.js (merged by assistant-kb-i18n.js).
 //
 // To add a question: append an entry with a new id. Keep ids stable (tests and the conversation context use them).
 
@@ -114,7 +114,7 @@ export const SITE_KB = [
     ['ماذا تعني الأزرار على بطاقة السورة؟', 'What do the buttons on a surah card do?'],
     ['تعرض البطاقة رقم السورة واسمها وعدد آياتها ونزولها (مكية أو مدنية). زر 🎧 يشغّل التلاوة، و📖 يفتحها للقراءة، و☆ يضيفها إلى المفضلة.',
       'A card shows the surah’s number, name, ayah count and whether it is Meccan or Medinan. 🎧 plays the recitation, 📖 opens it for reading, and ☆ adds it to your favourites.'], { route: 'quran' }),
-  e('surah-recent', 'surahs', 'quran', ['اخر ما قرات', 'السور الاخيره', 'recent surahs', 'recently read'],
+  e('surah-recent', 'surahs', 'quran', ['اخر ما قرات', 'السور الاخيره', 'recent surahs', 'recently read', 'السور التي قراتها', 'قراتها مؤخرا', 'مؤخرا', 'recientes', 'recemment'],
     ['أين أجد السور التي قرأتها مؤخرًا؟', 'Where are the surahs I read recently?'],
     ['في الصفحة الرئيسية، في بطاقة «القرآن الكريم» تحت «آخر ما قرأت»: آخر ست سور فتحتها في المصحف على هذا الجهاز.',
       'On the home page, in the “Holy Quran” card under “Recently read”: the last six surahs you opened in the reader on this device.'], { route: '' }),
@@ -152,7 +152,7 @@ export const SITE_KB = [
     ['هل يمكنني البحث في التفسير؟', 'Can I search the tafsir?'],
     ['نعم، «البحث الإسلامي» 🔎 يبحث في التفسير الميسر أيضًا، مع الأذكار والدروس وأسماء السور. يحتاج البحث في التفسير إلى اتصال بالإنترنت.',
       'Yes, “Islamic search” 🔎 also searches Tafsir al-Muyassar, along with the adhkar, lessons and surah names. Searching the tafsir needs an internet connection.'], { dialog: 'islamicSearchModal' }),
-  e('tafsir-not-quran', 'tafsir', 'quran', ['هل الترجمه قران', 'الترجمه ليست قران', 'is the translation the quran', 'translation quran'],
+  e('tafsir-not-quran', 'tafsir', 'quran', ['هل الترجمه قران', 'الترجمه ليست قران', 'is the translation the quran', 'translation quran', 'ترجمه المعاني قران', 'تعد قرانا'],
     ['هل ترجمة المعاني تُعدّ قرآنًا؟', 'Is a translation the Quran itself?'],
     ['لا، الترجمة بيان لمعاني القرآن باجتهاد المترجم، والقرآن هو النص العربي المنزّل. لذلك يعرض الموقع النص العربي دائمًا ويضع الترجمة تحته.',
       'No. A translation conveys the meanings according to the translator’s understanding; the Quran is the revealed Arabic text. That is why the site always shows the Arabic text, with the translation beneath it.']),
@@ -364,7 +364,7 @@ export const SITE_KB = [
     ['في «الأذكار وحصن المسلم» ← تبويب «بعد الصلاة 🕌».', 'In “Adhkar & Hisn al-Muslim” → the “After prayer 🕌” tab.'], { route: 'adhkar/prayer' }),
 
   // ------------------------------------------------------------------------------------------ tasbih
-  e('ts-where', 'tasbih', 'adhkar', ['المسبحه', 'مسبحه', 'سبحه', 'تسبيح', 'عداد التسبيح', 'tasbih', 'rosary', 'tasbeeh', 'rosario', 'chapelet'],
+  e('ts-where', 'tasbih', 'adhkar', ['المسبحه', 'مسبحه', 'سبحه', 'تسبيح', 'عداد التسبيح', 'tasbih', 'rosary', 'tasbeeh', 'rosario', 'chapelet', 'tasbih counter', 'digital tasbih', 'electronic rosary', 'contador de tasbih', 'compteur de tasbih'],
     ['أين المسبحة الإلكترونية؟', 'Where is the electronic rosary?'],
     ['افتح «المسبحة الإلكترونية» من القائمة (وهي أيضًا تبويب «📿 المسبحة» في صفحة الأذكار). اختر الذكر والهدف ثم اضغط الدائرة للعدّ.',
       'Open “Digital tasbih” from the menu (it is also the “📿 Rosary” tab of the adhkar page). Choose the dhikr and a target, then tap the circle to count.'], { run: 'tasbih' }),
@@ -382,19 +382,19 @@ export const SITE_KB = [
       'Subhan Allah, al-hamdu lillah, Allahu akbar, la ilaha illa Allah, astaghfirullah and other phrases in the rosary’s list.'], { run: 'tasbih' }),
 
   // ------------------------------------------------------------------------------------------ prayer times
-  e('pt-where', 'prayer_times', 'prayer_times', ['مواقيت الصلاه', 'اوقات الصلاه', 'وقت الصلاه', 'متي الصلاه', 'الصلاه القادمه', 'prayer times', 'prayer time', 'next prayer', 'horario', 'horaires'],
+  e('pt-where', 'prayer_times', 'prayer_times', ['مواقيت الصلاه', 'اوقات الصلاه', 'وقت الصلاه', 'متي الصلاه', 'الصلاه القادمه', 'prayer times', 'prayer time', 'next prayer', 'horario de oracion', 'horarios de rezo', 'horaires de priere', 'horaires des prieres', 'صلاه الفجر', 'وقت الفجر', 'fajr time', 'salah times', 'namaz times'],
     ['أين مواقيت الصلاة؟', 'Where are the prayer times?'],
     ['في الصفحة الرئيسية مواقيت اليوم مع العد التنازلي للصلاة القادمة، وفي صفحة «مواقيت الصلاة والتقويم الهجري» التفاصيل الكاملة.',
       'The home page shows today’s times with a countdown to the next prayer, and the “Prayer times & Hijri calendar” page has the full details.'], { route: 'prayer' }),
   e('pt-location', 'prayer_times', 'prayer_times', ['موقعي', 'تحديد الموقع', 'مدينتي', 'عمان', 'location', 'my city', 'wrong city'],
     ['كيف تُحسب المواقيت لمدينتي؟', 'How are the times calculated for my city?'],
-    ['إذا سمحت للموقع بمعرفة موقعك تُحسب المواقيت له عبر خدمة aladhan.com، وإلا تُعرض مواقيت عمّان (الأردن). اضغط «استخدام موقعي 📍» في صفحة المواقيت لإعادة المحاولة.',
-      'If you allow location access, the times are calculated for your position via aladhan.com; otherwise Amman (Jordan) is used. Press “Use my location 📍” on the prayer page to try again.'], { route: 'prayer' }),
+    ['إذا سمحت للموقع بمعرفة موقعك تُحسب المواقيت له عبر خدمة aladhan.com، وإلا فلأقرب مدينة لمنطقتك الزمنية (وعمّان إن لم تُعرف منطقتك). وتُستعمل طريقة الحساب المعتمدة في بلدك ومذهب العصر الشائع فيه، ويمكنك تغييرهما في الإعدادات. اضغط «استخدام موقعي 📍» في صفحة المواقيت لتحديد موقعك.',
+      'If you allow location access, the times are calculated for your position via aladhan.com; otherwise for the nearest city of your time zone (Amman if your region is unknown). The calculation method of your country and its usual Asr school are used, and you can change both in Settings. Press “Use my location 📍” on the prayer page to use your position.'], { route: 'prayer' }),
   e('pt-hijri', 'prayer_times', 'prayer_times', ['التاريخ الهجري', 'التقويم الهجري', 'هجري', 'hijri date', 'islamic calendar'],
     ['أين التاريخ الهجري؟', 'Where is the Hijri date?'],
     ['يظهر في أعلى الصفحة الرئيسية بجانب التاريخ الميلادي، وفي صفحة مواقيت الصلاة. قد يختلف يومًا عن تقويم بلدك بسبب اختلاف رؤية الهلال.',
       'It appears at the top of the home page next to the Gregorian date, and on the prayer times page. It may differ by a day from your country’s calendar because of moon sighting.'], { route: 'prayer' }),
-  e('pt-countdown', 'prayer_times', 'prayer_times', ['كم بقي', 'كم تبقي', 'how long until', 'العد التنازلي', 'كم باقي', 'countdown', 'time left'],
+  e('pt-countdown', 'prayer_times', 'prayer_times', ['كم بقي', 'كم تبقي', 'how long until', 'العد التنازلي', 'كم باقي', 'countdown', 'time left', 'كم بقي علي الصلاه', 'كم باقي علي الاذان', 'how long until the next prayer'],
     ['كم بقي على الصلاة القادمة؟', 'How long until the next prayer?'],
     ['انظر بطاقة «الصلاة القادمة» في الصفحة الرئيسية: اسم الصلاة ووقتها والعد التنازلي بالساعات والدقائق والثواني.',
       'See the “Next prayer” card on the home page: the prayer’s name, its time and a countdown in hours, minutes and seconds.'], { route: '' }),
@@ -402,10 +402,10 @@ export const SITE_KB = [
     ['لماذا لا تظهر المواقيت؟', 'Why are the prayer times not showing?'],
     ['المواقيت تُجلب من خدمة aladhan.com فتحتاج إلى إنترنت، ولا تُخزَّن لأنها تتغير كل يوم ومع الموقع. تحقق من الاتصال ثم اضغط «إعادة المحاولة».',
       'Prayer times come from aladhan.com, so they need the internet, and they are not cached because they change daily and with your location. Check your connection and press “Retry”.'], { route: 'prayer' }),
-  e('pt-method', 'prayer_times', 'prayer_times', ['طريقه الحساب', 'وقت الفجر مختلف', 'calculation method', 'fajr time different'],
+  e('pt-method', 'prayer_times', 'prayer_times', ['طريقه الحساب', 'وقت الفجر مختلف', 'مذهب العصر', 'العصر الحنفي', 'calculation method', 'fajr time different', 'asr hanafi', 'metodo de calculo', 'methode de calcul'],
     ['لماذا يختلف الوقت قليلًا عن مسجدنا؟', 'Why is a time slightly different from my mosque?'],
-    ['تختلف طرق حساب المواقيت (زوايا الفجر والعشاء) بين الجهات، ويستعمل الموقع طريقة واحدة ثابتة من aladhan.com. التزم بتوقيت مسجدك وجهة بلدك الرسمية.',
-      'Calculation methods (the angles used for Fajr and Isha) differ between authorities, and the site uses one fixed method from aladhan.com. Follow your mosque’s and your country’s official times.'], { route: 'prayer' }),
+    ['تختلف طرق حساب المواقيت (زوايا الفجر والعشاء ومذهب العصر) بين الجهات. يختار الموقع تلقائيًا طريقة الجهة الرسمية في بلدك، مثل أم القرى في السعودية ووزارة الأوقاف في الأردن وفلسطين، ويمكنك اختيار طريقة أخرى أو مذهب العصر من الإعدادات ← مواقيت الصلاة. ويبقى المرجع توقيت مسجدك وجهة بلدك الرسمية.',
+      'Calculation methods (the Fajr and Isha angles and the Asr school) differ between authorities. The site automatically uses your country’s official method, such as Umm al-Qura in Saudi Arabia or the Ministry of Awqaf in Jordan and Palestine, and you can choose another method or Asr school in Settings → Prayer times. Your mosque’s and your country’s official times remain the reference.'], { route: 'settings' }),
 
   // ------------------------------------------------------------------------------------------ notifications & reminders
   e('nt-prayer', 'notifications', 'prayer_times', ['تنبيه الصلاه', 'اشعار الصلاه', 'منبه الصلاه', 'اشعارات', 'تنبيه', 'prayer notification', 'prayer alert', 'notifications', 'notify'],
@@ -589,7 +589,7 @@ export const SITE_KB = [
       'On the Quran Journey page, “🎯 My goals” sets the number of steps per day and per week, and “🏅 My achievements” shows what you have reached, such as a first step, three days in a row or finishing a path.'], { route: 'journey' }),
 
   // ------------------------------------------------------------------------------------------ the assistant itself
-  e('as-what', 'assistant', 'assistant', ['من انت', 'ما انت', 'هل انت ذكاء اصطناعي', 'who are you', 'what are you', 'are you ai', 'chatgpt'],
+  e('as-what', 'assistant', 'assistant', ['من انت', 'ما انت', 'هل انت ذكاء اصطناعي', 'who are you', 'what are you', 'are you ai', 'chatgpt', 'are you a bot', 'are you a robot', 'your name', 'quien eres', 'eres una ia', 'qui es tu', 'es tu une ia'],
     ['من أنت؟ هل أنت ذكاء اصطناعي؟', 'Who are you? Are you an AI?'],
     ['أنا مساعد الموقع. أعمل داخل متصفحك دون نموذج ذكاء اصطناعي ودون إرسال أسئلتك إلى أي خادم: أجيب من قاعدة معرفة مكتوبة ومراجَعة عن الموقع وعن أساسيات الإسلام، ومن دروس الموقع الموثقة، مع ذكر المصدر.',
       'I am the site’s assistant. I run inside your browser with no AI model and without sending your questions to any server: I answer from a written, reviewed knowledge base about the site and the basics of Islam, and from the site’s verified lessons, citing the source.']),
@@ -597,15 +597,15 @@ export const SITE_KB = [
     ['هل تصدر فتاوى؟', 'Do you give fatwas?'],
     ['لا. أعرض معلومات تعريفية موثقة بمصادرها، وأبيّن مواضع الخلاف المشهورة، لكن المسائل الشخصية والأحكام التفصيلية تُسأل لأهل العلم الموثوقين.',
       'No. I give introductory information with its sources and point out well-known differences of opinion, but personal questions and detailed rulings should be taken to qualified, trustworthy scholars.']),
-  e('as-languages', 'assistant', 'assistant', ['بالانجليزي', 'لغات المساعد', 'do you speak english', 'which languages'],
+  e('as-languages', 'assistant', 'assistant', ['بالانجليزي', 'لغات المساعد', 'do you speak english', 'which languages', 'hablas espanol', 'idiomas', 'parles tu francais', 'langues'],
     ['بأي لغة أستطيع سؤالك؟', 'Which languages can I ask you in?'],
-    ['أفهم العربية والإنجليزية وبعض الإسبانية والفرنسية، وأجيب بالعربية أو الإنجليزية حسب لغة الواجهة (وأهم إجابات الدخول في الإسلام متاحة بالإسبانية والفرنسية أيضًا).',
-      'I understand Arabic and English and some Spanish and French, and I answer in Arabic or English depending on the interface language (the key answers about embracing Islam are also in Spanish and French).']),
+    ['أفهم الأسئلة بالعربية والإنجليزية والإسبانية والفرنسية، حتى مع الأخطاء الإملائية البسيطة والعامية، وأجيب بلغة واجهة الموقع.',
+      'I understand questions in Arabic, English, Spanish and French, even with small spelling mistakes or informal wording, and I answer in the language of the site’s interface.']),
 
   // ------------------------------------------------------------------------------------------ about
   e('ab-who', 'about', 'site', ['من طور الموقع', 'المطور', 'من انتم', 'من انا', 'developer', 'who made', 'about'],
     ['من طوّر الموقع؟', 'Who developed the site?'],
-    ['صفحة «من أنا» (من مجموعة «المزيد» في القائمة) تعرّف بالمطورين وبإهداء الموقع.', 'The “About” page (in the “More” group of the menu) introduces the developers and the site’s dedication.'], { href: 'about.html' }),
+    ['صفحة «من أنا» (من مجموعة «المزيد» في القائمة) تعرّف بالموقع وبالمسجد الأقصى المبارك ومكانته في الإسلام.', 'The “About” page (in the “More” group of the menu) introduces the site and Al-Aqsa Mosque and its place in Islam.'], { href: 'about.html' }),
   e('ab-contact', 'about', 'site', ['تواصل', 'راسلكم', 'البريد', 'contact', 'email'],
     ['كيف أتواصل معكم؟', 'How can I contact you?'],
     ['افتح «تواصل معنا» من مجموعة «المزيد» في القائمة: البريد الإلكتروني وحسابات التواصل.', 'Open “Contact us” in the “More” group of the menu: email and social accounts.'], { dialog: 'contactModal' }),

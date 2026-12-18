@@ -39,6 +39,7 @@ const METHOD_NAMES = {
 
 const STRINGS = {
   ar: {
+    ayah_search_partial: 'لم تُوجد العبارة كما كُتبت؛ هذه أقرب الآيات التي تحتوي معظم كلماتها.',
     footer_rights: '© 2026 جميع الحقوق محفوظة',
     prayer_loc_zone: 'توقيت {city}، {country} (حسب المنطقة الزمنية لجهازك) 🕰️',
     prayer_method_info: 'طريقة الحساب: {method} · العصر: {asr}',
@@ -49,6 +50,7 @@ const STRINGS = {
     settings_prayer_note: 'الاختيار التلقائي يعتمد الجهة الرسمية في بلدك، مثل أم القرى في السعودية ووزارة الأوقاف في الأردن وفلسطين والهيئة المصرية في مصر.',
   },
   en: {
+    ayah_search_partial: 'The exact phrase was not found; these are the closest ayahs containing most of its words.',
     footer_rights: '© 2026 All rights reserved',
     prayer_loc_zone: '{city}, {country} times (from your device’s time zone) 🕰️',
     prayer_method_info: 'Calculation method: {method} · Asr: {asr}',
@@ -59,6 +61,7 @@ const STRINGS = {
     settings_prayer_note: 'The automatic choice follows your country’s official authority, such as Umm al-Qura in Saudi Arabia, the Ministry of Awqaf in Jordan and Palestine, or the Egyptian authority in Egypt.',
   },
   es: {
+    ayah_search_partial: 'No se encontró la frase exacta; estas son las aleyas más cercanas que contienen la mayoría de sus palabras.',
     footer_rights: '© 2026 Todos los derechos reservados',
     prayer_loc_zone: 'Horarios de {city}, {country} (según la zona horaria de tu dispositivo) 🕰️',
     prayer_method_info: 'Método de cálculo: {method} · Asr: {asr}',
@@ -69,6 +72,7 @@ const STRINGS = {
     settings_prayer_note: 'La opción automática sigue a la autoridad oficial de tu país, como Umm al-Qura en Arabia Saudí, el Ministerio de Awqaf en Jordania y Palestina o la autoridad egipcia en Egipto.',
   },
   fr: {
+    ayah_search_partial: 'La phrase exacte est introuvable ; voici les versets les plus proches contenant la plupart de ses mots.',
     footer_rights: '© 2026 Tous droits réservés',
     prayer_loc_zone: 'Horaires de {city}, {country} (selon le fuseau horaire de votre appareil) 🕰️',
     prayer_method_info: 'Méthode de calcul : {method} · Asr : {asr}',

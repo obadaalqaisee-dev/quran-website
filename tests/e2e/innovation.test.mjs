@@ -412,7 +412,7 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
   test('works in English, Spanish and French', async () => {
     const s = await open();
     const { page } = s;
-    const cases = [['en', 'How do I change the language?', /With the 🌐 menu at the top/], ['es', '¿Dónde están los adhkar de la tarde?', /Adhkar & Hisn al-Muslim/], ['fr', 'Comment activer le mode sombre ?', /Press 🌙 at the top/]];
+    const cases = [['en', 'How do I change the language?', /With the 🌐 menu at the top/], ['es', '¿Dónde están los adhkar de la tarde?', /Abre «Adhkar y Hisn al-Muslim» en el menú/], ['fr', 'Comment activer le mode sombre ?', /Appuyez sur 🌙 en haut/]];
     for (const [lang, q, expected] of cases) {
       await page.selectOption('#langSelect', lang);
       await page.click('.sidebar .side-link[data-route="assistant"]');

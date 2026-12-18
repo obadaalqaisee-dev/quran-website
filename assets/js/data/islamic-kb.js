@@ -455,7 +455,7 @@ export const ISLAMIC_KB = [
   },
   {
     id: 'nm-ghusl', cat: 'new_muslim', subject: 'new_muslim', level: 'difference',
-    k: ['الغسل عند الاسلام', 'هل يجب الاغتسال بعد الاسلام', 'ghusl after converting', 'shower after shahada', 'bath when becoming muslim'],
+    k: ['الغسل عند الاسلام', 'هل يجب الاغتسال بعد الاسلام', 'ghusl after converting', 'shower after shahada', 'bath when becoming muslim', 'ghusl when i become muslim', 'take a bath ghusl', 'need ghusl'],
     q: { ar: 'هل يجب أن أغتسل عندما أُسلم؟', en: 'Do I need to take a bath (ghusl) when I become Muslim?' },
     a: {
       ar: 'ورد أن النبي ﷺ أمر بعض من أسلم أن يغتسل. واختلف العلماء: فمنهم من قال إنه واجب، ومنهم من قال إنه مستحب إلا إذا وُجد سبب للغسل كالجنابة. والأحوط أن تغتسل، وليس الغسل شرطًا لصحة الإسلام؛ فالإسلام يحصل بالنطق بالشهادتين.',
