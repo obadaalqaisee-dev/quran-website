@@ -1,5 +1,33 @@
 # Completion Report: Modernisation of The Noble Quran Website
 
+## 2026-12-20 — Global player, prayer-time accuracy, redesign tokens, Qibla, Hijri calendar, ayah cards
+
+Branch `claude/blissful-hamilton-rpqs97` (from `main` `d836574`). Details: [ui_redesign.md](ui_redesign.md),
+[prayer_times_accuracy_audit.md](prayer_times_accuracy_audit.md), [new_features_implementation.md](new_features_implementation.md),
+results in [testing.md](testing.md).
+
+**Done and tested**
+1. Global Quran player on every page: searchable 114-surah picker, surah name beside the reciter, reciter, play/pause,
+   previous/next, seek, volume, repeat, loading/error states; one selection shared by the bar, home card, audio page,
+   surah list and reader.
+2. Prayer-time accuracy: explicit location (12 Jordanian cities, reference cities, coordinates), no location prompt on
+   load, method of a GPS position from its reported time zone, validation of every answer (frontend and backend),
+   astronomical cross-check with a visible warning, labelled on-device fallback, Sunrise, source shown, coordinates
+   rounded, notification tags fixed.
+3. Backend: redirects validated hop by hop (SSRF), TTL cache lock leak fixed, UTC default date.
+4. Emerald/ivory/gold palette and dark green-charcoal theme (contrast and axe tests pass), page atmosphere, SVG icon
+   sprite for the new controls.
+5. Qibla finder, Hijri calendar with occasions/conventions/reminders, ayah sharing cards.
+
+**Not done / not verified**
+* The official comparison of Jordanian prayer times with the Ministry of Awqaf's timetable — `awqaf.gov.jo` and
+  `api.aladhan.com` are unreachable from this environment. The site does not claim official verification.
+* Tajweed Mushaf, group challenges and the Quran tutor (reasons in new_features_implementation.md §3).
+* Sidebar regrouping/icon replacement, page-by-page re-layouts, new illustrations, external link audit.
+
+All existing features, pages, storage keys and formats are preserved (checklist §I).
+
+
 * **Branch:** `Obada_Ub` (based on `main` @ `f4c9b53`; not merged into `main`)
 * **Date:** 2026-11-19
 * **Status legend:** ✅ implemented **and** verified by tests · 🟡 implemented, verified only partly or locally · 📋 planned or documented, not done
