@@ -39,13 +39,20 @@ class TTLCache:
         if cached is not None:
             return cached
         lock = self._locks.setdefault(key, asyncio.Lock())
-        async with lock:
-            cached = self.get(key)
-            if cached is None:
-                cached = await factory()
-                self.set(key, cached)
-        self._locks.pop(key, None)
+        try:
+            async with lock:
+                cached = self.get(key)
+                if cached is None:
+                    cached = await factory()
+                    self.set(key, cached)
+        finally:
+            # Also when the factory fails: otherwise every failing key would leave a lock behind for ever.
+            if self._locks.get(key) is lock and not lock.locked():
+                self._locks.pop(key, None)
         return cached
+
+    def __len__(self) -> int:
+        return len(self._data)
 
     def clear(self) -> None:
         self._data.clear()

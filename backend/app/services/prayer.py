@@ -7,6 +7,7 @@ at most, and the visitor's precise location never reaches the third party.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from app.core.cache import TTLCache
@@ -15,6 +16,21 @@ from app.services.upstream import UpstreamClient
 
 PRAYERS = ("Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha")
 _cache = TTLCache(ttl_seconds=6 * 3600, max_items=4096)
+_HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def _minutes(hhmm: str) -> int:
+    return int(hhmm[:2]) * 60 + int(hhmm[3:])
+
+
+def valid_timings(timings: dict) -> bool:
+    """Six HH:MM values in the natural order of the day (only Isha may pass midnight)."""
+    if not all(isinstance(timings.get(k), str) and _HHMM.match(timings[k]) for k in PRAYERS):
+        return False
+    m = [_minutes(timings[k]) for k in PRAYERS]
+    if any(m[i] <= m[i - 1] for i in range(1, 5)):
+        return False
+    return m[5] > m[4] or m[5] < m[0]
 
 
 def _normalize(payload: dict) -> dict:
@@ -22,6 +38,9 @@ def _normalize(payload: dict) -> dict:
         data = payload["data"]
         timings = {k: str(data["timings"][k])[:5] for k in PRAYERS}
         hijri = data["date"]["hijri"]
+        if not valid_timings(timings):
+            # Never relay an incomplete or implausible timetable (it would be shown as a result).
+            raise APIError(502, "The prayer-time service returned unexpected data.")
         return {
             "timings": timings,
             "date": {

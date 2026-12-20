@@ -43,6 +43,7 @@ const SHELL_FILES = [
   'assets/js/core/prayer-regions.js', 'assets/js/data/translations-prayer.js', 'assets/js/data/prayer-quiz-i18n.js',
   'assets/js/data/assistant-kb-i18n.js', 'assets/js/data/assistant-kb-es.js', 'assets/js/data/assistant-kb-fr.js',
   'assets/js/features/surah-picker.js', 'assets/js/features/global-player.js', 'assets/js/data/translations-redesign.js', 'assets/img/icons.svg',
+  'assets/js/core/prayer-calc.js', 'assets/js/features/qibla.js', 'assets/js/features/hijri-calendar.js',
   'about.html', 'assets/js/about.js', 'assets/js/data/about-media.js', 'assets/video/about/al-aqsa-courtyard-poster.webp',
 ];
 

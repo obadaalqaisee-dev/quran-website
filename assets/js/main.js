@@ -33,6 +33,8 @@ import { PAGE_DIALOGS } from './core/routes.js';
 import { initSidebar, openSidebar } from './features/sidebar.js';
 import { initHome } from './features/home.js';
 import { initGlobalPlayer } from './features/global-player.js';
+import { initQibla } from './features/qibla.js';
+import { initHijriCalendar } from './features/hijri-calendar.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
 import { askAssistant } from './features/assistant.js';
 import { openTasbeeh } from './features/adhkar.js';
@@ -138,6 +140,8 @@ function boot() {
   safely('initAssistant', () => initAssistant({ readSurah: openReader, openPlan, navigate, openMenu: openSidebar }));
   safely('initHome', () => initHome({ readSurah: openReader }));
   safely('initGlobalPlayer', () => initGlobalPlayer());
+  safely('initQibla', () => initQibla());
+  safely('initHijriCalendar', () => initHijriCalendar());
   safely('initJourney', () => initJourney({
     navigate, readSurah: openReader, openLab, openPlan, openLesson, openDialog, openTasbeeh, ask: askAssistant,
   }));

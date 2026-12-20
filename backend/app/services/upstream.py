@@ -17,6 +17,7 @@ from app.core.errors import APIError
 log = logging.getLogger("app.upstream")
 
 ALLOWED_HOSTS = frozenset({"api.aladhan.com", "www.mp3quran.net"})
+MAX_REDIRECTS = 3
 USER_AGENT = "quran-website-backend/1.0 (+https://obadaalqaisee-dev.github.io/quran-website/)"
 
 
@@ -25,8 +26,9 @@ class UpstreamClient:
         self._client = httpx.AsyncClient(
             timeout=httpx.Timeout(timeout),
             headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-            follow_redirects=True,
-            max_redirects=3,
+            # Redirects are followed by hand so that every hop is checked against the allow-list *before*
+            # it is requested (httpx would otherwise request intermediate hops, e.g. an internal address).
+            follow_redirects=False,
             transport=transport,
         )
 
@@ -36,6 +38,17 @@ class UpstreamClient:
             raise APIError(500, "Upstream host not allowed.", "internal_error")
         try:
             resp = await self._client.get(url, params=params)
+            for _ in range(MAX_REDIRECTS):
+                if not resp.is_redirect:
+                    break
+                target = resp.url.join(resp.headers.get("location", ""))
+                if target.scheme != "https" or target.host not in ALLOWED_HOSTS:
+                    log.warning("Upstream %s redirected to a host outside the allow-list", host)
+                    raise APIError(502, "The upstream service redirected to an unexpected host.")
+                resp = await self._client.get(target)
+            else:
+                if resp.is_redirect:
+                    raise APIError(502, "The upstream service redirected too many times.")
         except httpx.TimeoutException as exc:
             log.warning("Upstream timeout: %s", host)
             raise APIError(504, "The upstream service did not respond in time.") from exc

@@ -9,6 +9,9 @@
 
 import { normalizeArabic } from './arabic.js';
 import { sessionGet, sessionSet } from './storage.js';
+import { validTimings } from './prayer-calc.js';
+
+export const roundCoord = (v) => Math.round(Number(v) * 100) / 100;
 
 const UPSTREAM = {
   quran: 'https://api.alquran.cloud/v1',
@@ -230,7 +233,10 @@ function isoDate(date) {
 }
 
 function normalizePrayer(timings, hijri, timezone = null) {
-  const pick = (k) => String(timings[k]).slice(0, 5);
+  const pick = (k) => String(timings?.[k] ?? '').slice(0, 5);
+  const out = { Fajr: pick('Fajr'), Sunrise: pick('Sunrise'), Dhuhr: pick('Dhuhr'), Asr: pick('Asr'), Maghrib: pick('Maghrib'), Isha: pick('Isha') };
+  // Never show an incomplete or implausible timetable as a result: a malformed answer counts as a failure.
+  if (!validTimings(out)) throw new Error('invalid prayer timings');
   return {
     timings: { Fajr: pick('Fajr'), Sunrise: pick('Sunrise'), Dhuhr: pick('Dhuhr'), Asr: pick('Asr'), Maghrib: pick('Maghrib'), Isha: pick('Isha') },
     hijri,
@@ -246,8 +252,10 @@ function normalizePrayer(timings, hijri, timezone = null) {
  * @param {number} school  Asr school: 0 standard (Shafi'i, Maliki, Hanbali), 1 Hanafi
  * @returns {Promise<{timings, hijri, timezone}>}  timezone: IANA zone of the times, when the service gives it
  */
-export function getPrayerTimes(coords, date = new Date(), method = 3, school = 0) {
+export function getPrayerTimes(rawCoords, date = new Date(), method = 3, school = 0) {
   const calc = `method=${method}${school ? `&school=${school}` : ''}`;
+  // Privacy: 2 decimals (about 1 km) — the same rounding as the backend; it moves the times by seconds only.
+  const coords = rawCoords ? { latitude: roundCoord(rawCoords.latitude), longitude: roundCoord(rawCoords.longitude) } : null;
   return viaBackendOr(
     async (base) => {
       const params = coords

@@ -17,8 +17,8 @@
   <meta name="author" content="Oba_Alqaisee">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://obadaalqaisee-dev.github.io/quran-website/">
-  <meta name="theme-color" content="#12335a" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#081120" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b3b30" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08110f" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- Open Graph / social -->
@@ -148,6 +148,9 @@
   <link rel="modulepreload" href="assets/js/features/surah-picker.js">
   <link rel="modulepreload" href="assets/js/features/global-player.js">
   <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
+  <link rel="modulepreload" href="assets/js/core/prayer-calc.js">
+  <link rel="modulepreload" href="assets/js/features/qibla.js">
+  <link rel="modulepreload" href="assets/js/features/hijri-calendar.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -958,9 +961,33 @@
           <p>
             <span id="prayerLocation" data-i18n="prayer_subtitle">جاري تحديد موقعك لضبط المواقيت... 📍</span><br>
             <strong id="hijriDateDisplay" class="hijri-date"></strong><br>
-            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span>
+            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span><br>
+            <span id="prayerSource" class="prayer-source small" hidden></span>
           </p>
         </header>
+        <p class="prayer-warning" id="prayerWarning" role="status" hidden></p>
+        <div class="prayer-place card">
+          <p class="prayer-place-row">
+            <span class="prayer-place-label"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg> <strong data-i18n="pr_place_label">الموقع المعتمد للمواقيت:</strong> <span id="prayerPlaceName"></span></span>
+            <button type="button" class="btn btn-soft btn-small" id="prayerPlaceChange" aria-expanded="false" aria-controls="prayerPlaceForm" data-i18n="pr_place_change">تغيير الموقع</button>
+          </p>
+          <form id="prayerPlaceForm" class="prayer-place-form" hidden novalidate>
+            <label class="field"><span class="field-label" data-i18n="pr_city">اختر مدينتك</span>
+              <select id="prayerCity" class="reciter-select reciter-select--compact"></select></label>
+            <fieldset class="prayer-coords">
+              <legend data-i18n="pr_coords_legend">أو أدخل الإحداثيات يدويًا</legend>
+              <label class="field"><span class="field-label" data-i18n="pr_lat">خط العرض (−90 إلى 90)</span><input type="number" id="prayerLat" step="0.0001" min="-90" max="90" inputmode="decimal" dir="ltr"></label>
+              <label class="field"><span class="field-label" data-i18n="pr_lng">خط الطول (−180 إلى 180)</span><input type="number" id="prayerLng" step="0.0001" min="-180" max="180" inputmode="decimal" dir="ltr"></label>
+            </fieldset>
+            <p class="small error-text" id="prayerPlaceError" role="alert" hidden></p>
+            <p class="prayer-place-actions">
+              <button type="submit" class="btn btn-primary btn-small" data-i18n="pr_place_save">اعتماد هذا الموقع</button>
+              <button type="button" class="btn btn-soft btn-small" id="prayerPlaceGeo" data-i18n="pr_place_use_geo">استخدام موقعي الحالي</button>
+              <button type="button" class="btn btn-ghost-soft btn-small" id="prayerPlaceAuto" data-i18n="pr_place_auto">تلقائي (حسب المنطقة الزمنية)</button>
+            </p>
+            <p class="small muted" data-i18n="pr_place_privacy">يُحفظ اختيارك على جهازك فقط. تُقرَّب الإحداثيات إلى منزلتين عشريتين (نحو 1 كم) قبل طلب المواقيت، وهذا يغيّرها بثوانٍ فقط.</p>
+          </form>
+        </div>
         <div class="prayer-grid" id="prayerGrid" aria-live="polite">
           <div class="loading" data-i18n="loading_prayers">جاري جلب مواقيت الصلاة...</div>
         </div>
@@ -970,6 +997,57 @@
         </div>
         <p class="small muted center" data-i18n="prayer_method_note_v2">تُحسب المواقيت عبر خدمة aladhan.com لموقعك إن سمحت بتحديده، وإلا فلأقرب مدينة لمنطقتك الزمنية، بالطريقة المعتمدة في بلدك. يمكنك اختيار طريقة الحساب ومذهب العصر من الإعدادات.</p>
         <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
+      </div>
+    </section>
+
+    <!-- ================= Qibla and Hijri calendar (features/qibla.js, features/hijri-calendar.js) ================= -->
+    <section class="section section--tight" id="qiblaSection" aria-labelledby="qiblaTitle">
+      <div class="container time-tools">
+        <article class="card qibla-card" id="qiblaCard">
+          <h2 class="card-title" id="qiblaTitle"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg> <span data-i18n="qb_title">اتجاه القبلة</span></h2>
+          <p class="small muted" data-i18n="qb_desc">الاتجاه نحو الكعبة المشرفة محسوبًا على جهازك (أقصر مسار على سطح الأرض)، مقيسًا من الشمال الجغرافي باتجاه عقارب الساعة.</p>
+          <div class="qibla-dial" id="qiblaDial" aria-hidden="true">
+            <span class="qd-n">N</span><span class="qd-e">E</span><span class="qd-s">S</span><span class="qd-w">W</span>
+            <span class="qibla-needle" id="qiblaNeedle"><span class="qibla-kaaba"></span></span>
+          </div>
+          <p class="qibla-bearing"><strong id="qiblaBearing" dir="ltr">—</strong></p>
+          <p class="center" id="qiblaDetail" aria-live="polite"></p>
+          <p class="center qibla-live" id="qiblaLive" aria-live="polite"></p>
+          <p class="center qibla-actions">
+            <button type="button" class="btn btn-primary btn-small" id="qiblaLocate" data-i18n="qb_locate">تحديد موقعي الآن</button>
+            <button type="button" class="btn btn-soft btn-small" id="qiblaCompass" data-i18n="qb_compass">تشغيل البوصلة</button>
+          </p>
+          <p class="small center" id="qiblaStatus" role="status"></p>
+          <p class="small center muted" id="qiblaSensor"></p>
+          <p class="small muted" data-i18n="qb_note">دقة البوصلة تتأثر بالمعادن والأجهزة الكهربائية القريبة وبمعايرة الهاتف (حرّكه على شكل الرقم 8). بدون بوصلة: استعمل الزاوية المعروضة مع بوصلة حقيقية أو خريطة. لا يُرسَل موقعك إلى أي جهة.</p>
+        </article>
+
+        <article class="card hijri-card" aria-labelledby="hcTitleLabel">
+          <h2 class="card-title" id="hcTitleLabel"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg> <span data-i18n="hc_title">التقويم الهجري والمناسبات</span></h2>
+          <div class="hc-nav">
+            <button type="button" class="icon-btn" id="hcPrev" data-i18n-aria-label="hc_prev" aria-label="الشهر السابق"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#back"/></svg></button>
+            <div class="hc-head"><strong id="hcTitle" aria-live="polite"></strong><span class="small muted" id="hcSub"></span></div>
+            <button type="button" class="icon-btn" id="hcNext" data-i18n-aria-label="hc_next" aria-label="الشهر التالي"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#forward"/></svg></button>
+          </div>
+          <div class="hc-grid" id="hcGrid" role="list"></div>
+          <p class="center"><button type="button" class="btn btn-ghost-soft btn-small" id="hcToday" data-i18n="hc_today">اليوم</button></p>
+          <h3 class="small muted" data-i18n="hc_events_title">مناسبات هذا الشهر</h3>
+          <ul class="hc-events" id="hcEvents"></ul>
+          <details class="hc-settings">
+            <summary data-i18n="hc_settings">طريقة حساب التقويم</summary>
+            <label class="field"><span class="field-label" data-i18n="hc_calendar">التقويم</span>
+              <select id="hcCalendar" class="reciter-select reciter-select--compact">
+                <option value="islamic-umalqura" data-i18n="hc_cal_umalqura">أم القرى</option>
+                <option value="islamic-civil" data-i18n="hc_cal_civil">الجدولي (المدني)</option>
+                <option value="islamic-tbla" data-i18n="hc_cal_tbla">الجدولي (الحقبة الفلكية)</option>
+              </select></label>
+            <label class="field"><span class="field-label" data-i18n="hc_adjust">تعديل حسب رؤية الهلال في بلدك</span>
+              <select id="hcAdjust" class="reciter-select reciter-select--compact">
+                <option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option>
+              </select></label>
+          </details>
+          <p class="small muted" data-i18n="hc_disclaimer">التواريخ الهجرية هنا محسوبة وليست إعلانًا رسميًا؛ قد تختلف بيوم أو يومين حسب رؤية الهلال وقرار الجهة الرسمية في بلدك، ولا سيما بداية رمضان والعيدين ويوم عرفة.</p>
+        </article>
       </div>
     </section>
     </section>
