@@ -52,7 +52,29 @@ LIVE_URL=https://obadaalqaisee-dev.github.io/quran-website/ LIVE_MAP_TO=127.0.0.
 
 Set `SCREENSHOT_DIR=/some/dir` when running `quality.test.mjs` to save screenshots of every viewport.
 
-## Latest results (2026-11-27, «من أنا»: verse removed, Al-Aqsa compound photo, no header band)
+## Latest results (2026-12-20, redesign + prayer accuracy, `claude/blissful-hamilton-rpqs97`)
+
+| Suite | Baseline (before any change, `d836574`) | After |
+|---|---|---|
+| Backend pytest | 109 passed | **120 passed** (+11: `tests/test_redesign_fixes.py` — timing validation, UTC default date, hop-by-hop redirect checks, TTL cache lock leak and bound) |
+| ruff | clean | clean |
+| Alembic `upgrade head` + `seed` + `verify` | OK | OK (114 surahs, 6,236 ayahs, 24,944 texts, 16 reciters, 36 adhkar; "Database matches the verified datasets") |
+| pip-audit | — | no known vulnerabilities |
+| Node unit | 79 passed | **102 passed** (+`prayer-calc` 15, `hijri` 6, `ayah-card` 2) |
+| Playwright e2e | 141 tests: 138 passed, 2 skipped (live hosts), 1 failure caused only by a file added during the run (precache check) | **158 tests: 156 passed, 0 failed, 2 skipped** (live Aladhan / live deployment: hosts unreachable here) |
+
+New e2e suite `tests/e2e/redesign.test.mjs` (17 tests): global player (choose a surah from the home page and see it
+beside the reciter without opening the Quran page; search/keyboard; reciter/transport/repeat; volume; sync with the
+reader, list and recently played; error state; 320/390 px), prayer safeguards (no prompt on load, Sunrise and
+source, Jordanian city, manual coordinates, service down → labelled on-device times, malformed answer rejected,
+astronomy mismatch warning, granted permission), Qibla, Hijri calendar, ayah card. Accessibility (axe, both themes),
+responsive (320–1920 px), touch-target and service-worker precache checks in `quality.test.mjs` pass with the new UI.
+
+Expectations changed in existing tests (behaviour protected unchanged): the GPS request now sends coordinates
+rounded to 2 decimals (`features.test.mjs`, `backend.test.mjs`), and the manifest's brand colour is the new
+palette's (`evolution.test.mjs`). No test was removed, skipped or weakened.
+
+## Results (2026-11-27, «من أنا»: verse removed, Al-Aqsa compound photo, no header band)
 
 | Suite | Result |
 |---|---|

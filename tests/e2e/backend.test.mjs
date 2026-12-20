@@ -152,7 +152,7 @@ describe('same-origin backend (local development: uvicorn serves the site too)',
     page.on('request', (r) => calls.push(r.url()));
     await page.goto(`${backend.url}/`);
     await page.waitForSelector('.prayer-card', { timeout: 20000 });
-    assert.ok(calls.some((u) => u.includes('/api/v1/prayer-times?latitude=21.4225&longitude=39.8262')));
+    assert.ok(calls.some((u) => u.includes('/api/v1/prayer-times?latitude=21.42&longitude=39.83')));
     assert.ok(!calls.some((u) => u.includes('api.aladhan.com')), 'the browser never contacts Aladhan directly');
     assert.equal(await page.locator('.prayer-card').count(), 5);
     await context.close();

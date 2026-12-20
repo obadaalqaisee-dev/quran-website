@@ -17,8 +17,8 @@
   <meta name="author" content="Oba_Alqaisee">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://obadaalqaisee-dev.github.io/quran-website/">
-  <meta name="theme-color" content="#12335a" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#081120" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b3b30" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08110f" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- Open Graph / social -->
@@ -145,6 +145,13 @@
   <link rel="modulepreload" href="assets/js/data/assistant-kb-i18n.js">
   <link rel="modulepreload" href="assets/js/data/assistant-kb-es.js">
   <link rel="modulepreload" href="assets/js/data/assistant-kb-fr.js">
+  <link rel="modulepreload" href="assets/js/features/surah-picker.js">
+  <link rel="modulepreload" href="assets/js/features/global-player.js">
+  <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
+  <link rel="modulepreload" href="assets/js/core/prayer-calc.js">
+  <link rel="modulepreload" href="assets/js/features/qibla.js">
+  <link rel="modulepreload" href="assets/js/features/hijri-calendar.js">
+  <link rel="modulepreload" href="assets/js/features/ayah-card.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -331,6 +338,28 @@
             <ul class="chips" id="homeRecent"></ul>
           </div>
         </section>
+
+        <!-- Listen: choose any surah and reciter here; the global player bar shows the same selection on every page -->
+        <section class="card home-card home-listen" aria-labelledby="homeListenTitle">
+          <header class="home-card-head">
+            <h2 class="home-card-title" id="homeListenTitle" data-i18n="gp_home_title">الاستماع إلى القرآن</h2>
+            <a class="link-btn small" href="#/audio" data-i18n="gp_home_full">المشغل الكامل ←</a>
+          </header>
+          <p class="small muted" data-i18n="gp_home_desc">اختر السورة والقارئ هنا أو من شريط المشغل أسفل الصفحة؛ يبقى الاختيار نفسه في كل صفحات الموقع.</p>
+          <div class="home-listen-row">
+            <div class="home-listen-picker" id="homePickerSlot"></div>
+            <button type="button" class="btn btn-primary home-play" id="homePlay" aria-pressed="false"><svg class="ico ico-play" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><svg class="ico ico-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"/></svg><span id="homePlayLabel" data-i18n="player_play">تشغيل</span></button>
+          </div>
+          <label class="field home-listen-reciter">
+            <span class="field-label" data-i18n="reciter_label">القارئ</span>
+            <select id="homeReciter" class="reciter-select reciter-select--compact"></select>
+          </label>
+          <p class="small home-listen-status" id="homeListenStatus" aria-live="polite"></p>
+          <div class="home-recent">
+            <h3 class="small muted" data-i18n="gp_recent_title">آخر ما استمعت إليه</h3>
+            <ul class="chips" id="homeRecentAudio"></ul>
+          </div>
+        </section>
       </div>
 
       <!-- Essential quick actions (every other tool is in the sidebar) -->
@@ -515,6 +544,7 @@
           </div>
           <p class="surah-label" id="readingLabel">السورة</p>
           <h3 class="surah-name" id="readingName">الاسم</h3>
+          <p class="reader-listen-row"><button type="button" class="btn btn-soft btn-small" id="readerListen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><span data-i18n="gp_reader_listen">استمع إلى السورة</span></button></p>
           <p class="basmala" id="readingBasmala" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
           <div class="quran-text" id="readingText" lang="ar" dir="rtl"></div>
 
@@ -531,6 +561,7 @@
             <div class="details-actions">
               <button class="btn btn-primary btn-small" type="button" id="saveBookmarkBtn" data-i18n="btn_save_bookmark">🔖 حفظ كآخر قراءة</button>
               <button class="btn btn-soft btn-small" type="button" id="ayahNoteBtn" aria-controls="ayahNoteForm" aria-expanded="false" data-i18n="notes_btn_add">📝 ملاحظة وتصنيف</button>
+              <button class="btn btn-soft btn-small" type="button" id="ayahCardBtn" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#share"/></svg> <span data-i18n="card_btn">بطاقة مشاركة</span></button>
             </div>
             <form id="ayahNoteForm" class="note-form" hidden>
               <label class="field-label" for="ayahNoteCollection" data-i18n="notes_collection">المجموعة</label>
@@ -605,6 +636,7 @@
           <p data-i18n="audio_subtitle">التلاوة يتم تحميلها مباشرة من الإنترنت</p>
         </header>
         <div class="player">
+          <div class="audio-picker" id="audioPickerSlot"></div>
           <h3 class="player-title" id="playerTitle" data-i18n="player_title">اختر سورة</h3>
           <p class="player-subtitle" id="playerSubtitle" data-i18n="player_subtitle" aria-live="polite">اختر أي سورة من القائمة بالأعلى للاستماع</p>
           <div class="player-controls-row">
@@ -931,9 +963,33 @@
           <p>
             <span id="prayerLocation" data-i18n="prayer_subtitle">جاري تحديد موقعك لضبط المواقيت... 📍</span><br>
             <strong id="hijriDateDisplay" class="hijri-date"></strong><br>
-            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span>
+            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span><br>
+            <span id="prayerSource" class="prayer-source small" hidden></span>
           </p>
         </header>
+        <p class="prayer-warning" id="prayerWarning" role="status" hidden></p>
+        <div class="prayer-place card">
+          <p class="prayer-place-row">
+            <span class="prayer-place-label"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg> <strong data-i18n="pr_place_label">الموقع المعتمد للمواقيت:</strong> <span id="prayerPlaceName"></span></span>
+            <button type="button" class="btn btn-soft btn-small" id="prayerPlaceChange" aria-expanded="false" aria-controls="prayerPlaceForm" data-i18n="pr_place_change">تغيير الموقع</button>
+          </p>
+          <form id="prayerPlaceForm" class="prayer-place-form" hidden novalidate>
+            <label class="field"><span class="field-label" data-i18n="pr_city">اختر مدينتك</span>
+              <select id="prayerCity" class="reciter-select reciter-select--compact"></select></label>
+            <fieldset class="prayer-coords">
+              <legend data-i18n="pr_coords_legend">أو أدخل الإحداثيات يدويًا</legend>
+              <label class="field"><span class="field-label" data-i18n="pr_lat">خط العرض (−90 إلى 90)</span><input type="number" id="prayerLat" step="0.0001" min="-90" max="90" inputmode="decimal" dir="ltr"></label>
+              <label class="field"><span class="field-label" data-i18n="pr_lng">خط الطول (−180 إلى 180)</span><input type="number" id="prayerLng" step="0.0001" min="-180" max="180" inputmode="decimal" dir="ltr"></label>
+            </fieldset>
+            <p class="small error-text" id="prayerPlaceError" role="alert" hidden></p>
+            <p class="prayer-place-actions">
+              <button type="submit" class="btn btn-primary btn-small" data-i18n="pr_place_save">اعتماد هذا الموقع</button>
+              <button type="button" class="btn btn-soft btn-small" id="prayerPlaceGeo" data-i18n="pr_place_use_geo">استخدام موقعي الحالي</button>
+              <button type="button" class="btn btn-ghost-soft btn-small" id="prayerPlaceAuto" data-i18n="pr_place_auto">تلقائي (حسب المنطقة الزمنية)</button>
+            </p>
+            <p class="small muted" data-i18n="pr_place_privacy">يُحفظ اختيارك على جهازك فقط. تُقرَّب الإحداثيات إلى منزلتين عشريتين (نحو 1 كم) قبل طلب المواقيت، وهذا يغيّرها بثوانٍ فقط.</p>
+          </form>
+        </div>
         <div class="prayer-grid" id="prayerGrid" aria-live="polite">
           <div class="loading" data-i18n="loading_prayers">جاري جلب مواقيت الصلاة...</div>
         </div>
@@ -943,6 +999,57 @@
         </div>
         <p class="small muted center" data-i18n="prayer_method_note_v2">تُحسب المواقيت عبر خدمة aladhan.com لموقعك إن سمحت بتحديده، وإلا فلأقرب مدينة لمنطقتك الزمنية، بالطريقة المعتمدة في بلدك. يمكنك اختيار طريقة الحساب ومذهب العصر من الإعدادات.</p>
         <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
+      </div>
+    </section>
+
+    <!-- ================= Qibla and Hijri calendar (features/qibla.js, features/hijri-calendar.js) ================= -->
+    <section class="section section--tight" id="qiblaSection" aria-labelledby="qiblaTitle">
+      <div class="container time-tools">
+        <article class="card qibla-card" id="qiblaCard">
+          <h2 class="card-title" id="qiblaTitle"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg> <span data-i18n="qb_title">اتجاه القبلة</span></h2>
+          <p class="small muted" data-i18n="qb_desc">الاتجاه نحو الكعبة المشرفة محسوبًا على جهازك (أقصر مسار على سطح الأرض)، مقيسًا من الشمال الجغرافي باتجاه عقارب الساعة.</p>
+          <div class="qibla-dial" id="qiblaDial" aria-hidden="true">
+            <span class="qd-n">N</span><span class="qd-e">E</span><span class="qd-s">S</span><span class="qd-w">W</span>
+            <span class="qibla-needle" id="qiblaNeedle"><span class="qibla-kaaba"></span></span>
+          </div>
+          <p class="qibla-bearing"><strong id="qiblaBearing" dir="ltr">—</strong></p>
+          <p class="center" id="qiblaDetail" aria-live="polite"></p>
+          <p class="center qibla-live" id="qiblaLive" aria-live="polite"></p>
+          <p class="center qibla-actions">
+            <button type="button" class="btn btn-primary btn-small" id="qiblaLocate" data-i18n="qb_locate">تحديد موقعي الآن</button>
+            <button type="button" class="btn btn-soft btn-small" id="qiblaCompass" data-i18n="qb_compass">تشغيل البوصلة</button>
+          </p>
+          <p class="small center" id="qiblaStatus" role="status"></p>
+          <p class="small center muted" id="qiblaSensor"></p>
+          <p class="small muted" data-i18n="qb_note">دقة البوصلة تتأثر بالمعادن والأجهزة الكهربائية القريبة وبمعايرة الهاتف (حرّكه على شكل الرقم 8). بدون بوصلة: استعمل الزاوية المعروضة مع بوصلة حقيقية أو خريطة. لا يُرسَل موقعك إلى أي جهة.</p>
+        </article>
+
+        <article class="card hijri-card" aria-labelledby="hcTitleLabel">
+          <h2 class="card-title" id="hcTitleLabel"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg> <span data-i18n="hc_title">التقويم الهجري والمناسبات</span></h2>
+          <div class="hc-nav">
+            <button type="button" class="icon-btn" id="hcPrev" data-i18n-aria-label="hc_prev" aria-label="الشهر السابق"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#back"/></svg></button>
+            <div class="hc-head"><strong id="hcTitle" aria-live="polite"></strong><span class="small muted" id="hcSub"></span></div>
+            <button type="button" class="icon-btn" id="hcNext" data-i18n-aria-label="hc_next" aria-label="الشهر التالي"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#forward"/></svg></button>
+          </div>
+          <div class="hc-grid" id="hcGrid" role="list"></div>
+          <p class="center"><button type="button" class="btn btn-ghost-soft btn-small" id="hcToday" data-i18n="hc_today">اليوم</button></p>
+          <h3 class="small muted" data-i18n="hc_events_title">مناسبات هذا الشهر</h3>
+          <ul class="hc-events" id="hcEvents"></ul>
+          <details class="hc-settings">
+            <summary data-i18n="hc_settings">طريقة حساب التقويم</summary>
+            <label class="field"><span class="field-label" data-i18n="hc_calendar">التقويم</span>
+              <select id="hcCalendar" class="reciter-select reciter-select--compact">
+                <option value="islamic-umalqura" data-i18n="hc_cal_umalqura">أم القرى</option>
+                <option value="islamic-civil" data-i18n="hc_cal_civil">الجدولي (المدني)</option>
+                <option value="islamic-tbla" data-i18n="hc_cal_tbla">الجدولي (الحقبة الفلكية)</option>
+              </select></label>
+            <label class="field"><span class="field-label" data-i18n="hc_adjust">تعديل حسب رؤية الهلال في بلدك</span>
+              <select id="hcAdjust" class="reciter-select reciter-select--compact">
+                <option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option>
+              </select></label>
+          </details>
+          <p class="small muted" data-i18n="hc_disclaimer">التواريخ الهجرية هنا محسوبة وليست إعلانًا رسميًا؛ قد تختلف بيوم أو يومين حسب رؤية الهلال وقرار الجهة الرسمية في بلدك، ولا سيما بداية رمضان والعيدين ويوم عرفة.</p>
+        </article>
       </div>
     </section>
     </section>
@@ -1125,16 +1232,43 @@
     </div>
   </div>
 
-  <!-- ================= Persistent mini player ================= -->
-  <div class="mini-player" id="miniPlayer" hidden>
-    <button type="button" class="icon-btn" id="miniPrev" data-i18n-aria-label="btn_prev" aria-label="السابق"><span aria-hidden="true">⏮</span></button>
-    <button type="button" class="icon-btn mini-play" id="miniPlay" data-i18n-aria-label="player_play" aria-label="تشغيل"><span aria-hidden="true">▶</span></button>
-    <button type="button" class="icon-btn" id="miniNext" data-i18n-aria-label="btn_next" aria-label="التالي"><span aria-hidden="true">⏭</span></button>
-    <a href="#audio" class="mini-info" data-i18n-aria-label="player_open" aria-label="فتح المشغل">
-      <strong id="miniTitle"></strong>
-      <span id="miniReciter"></span>
-    </a>
+  <!-- ================= Global Quran player (always visible; features/global-player.js) =================
+       The original mini player's controls (miniPrev, miniPlay, miniNext, miniTitle, miniReciter, miniProgress) are kept
+       and extended: surah picker (all 114, searchable), reciter, seek bar, volume, repeat and a link to the full player. -->
+  <div class="mini-player global-player" id="miniPlayer" role="region" data-i18n-aria-label="gp_region" aria-label="مشغل القرآن">
     <div class="mini-progress" aria-hidden="true"><span id="miniProgress"></span></div>
+    <div class="gp-now">
+      <div class="gp-picker" id="gpPickerSlot"></div>
+      <p class="gp-meta">
+        <span class="visually-hidden" id="miniTitle"></span>
+        <span class="gp-reciter-name"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span id="miniReciter"></span></span>
+        <span class="visually-hidden" id="miniLatin"></span>
+      </p>
+    </div>
+    <div class="gp-transport" role="group" data-i18n-aria-label="gp_transport" aria-label="التحكم بالتشغيل">
+      <button type="button" class="icon-btn gp-btn" id="miniPrev" data-i18n-aria-label="btn_prev" aria-label="السابق" data-i18n-title="btn_prev" title="السابق"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#prev"/></svg></button>
+      <button type="button" class="icon-btn mini-play" id="miniPlay" data-i18n-aria-label="player_play" aria-label="تشغيل"><svg class="ico ico-play" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><svg class="ico ico-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"/></svg><span class="gp-spinner" aria-hidden="true"></span></button>
+      <button type="button" class="icon-btn gp-btn" id="miniNext" data-i18n-aria-label="btn_next" aria-label="التالي" data-i18n-title="btn_next" title="التالي"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></button>
+    </div>
+    <div class="gp-timeline">
+      <span class="gp-time" id="gpCurrent" dir="ltr">0:00</span>
+      <input type="range" class="gp-seek" id="gpSeek" min="0" max="1000" value="0" step="1" dir="ltr" disabled data-i18n-aria-label="gp_seek" aria-label="موضع التلاوة">
+      <span class="gp-time" id="gpDuration" dir="ltr">0:00</span>
+    </div>
+    <div class="gp-tools">
+      <label class="gp-reciter">
+        <span class="visually-hidden" data-i18n="reciter_label">القارئ</span>
+        <select id="gpReciter" class="gp-select"></select>
+      </label>
+      <button type="button" class="icon-btn gp-btn" id="gpRepeat" aria-pressed="false" data-i18n-aria-label="gp_repeat" aria-label="تكرار السورة" data-i18n-title="gp_repeat" title="تكرار السورة"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#repeat"/></svg></button>
+      <div class="gp-volume">
+        <button type="button" class="icon-btn gp-btn" id="gpMute" aria-pressed="false" data-i18n-aria-label="gp_mute" aria-label="كتم الصوت" data-i18n-title="gp_mute" title="كتم الصوت"><svg class="ico ico-vol" aria-hidden="true"><use href="assets/img/icons.svg#volume"/></svg><svg class="ico ico-muted" aria-hidden="true"><use href="assets/img/icons.svg#mute"/></svg></button>
+        <input type="range" class="gp-vol" id="gpVolume" min="0" max="100" value="100" step="1" dir="ltr" data-i18n-aria-label="gp_volume" aria-label="مستوى الصوت">
+      </div>
+      <a class="icon-btn gp-btn" href="#/audio" id="gpExpand" data-i18n-aria-label="gp_full" aria-label="المشغل الكامل: السرعة ومؤقت الإيقاف وقائمة التشغيل" data-i18n-title="gp_full" title="المشغل الكامل"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#sliders"/></svg></a>
+    </div>
+    <p class="gp-status" id="gpStatus" aria-live="polite"></p>
+    <button type="button" class="gp-retry btn btn-soft btn-small" id="gpRetry" hidden data-i18n="player_retry">🔄 إعادة المحاولة</button>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1208,6 +1342,41 @@
     <h2 class="modal-title" id="lessonTitle"></h2>
     <div id="lessonBody" class="lesson-body"></div>
     <p class="center lesson-footer"><button type="button" class="btn btn-primary" id="lessonDone" aria-pressed="false" data-i18n="learn_mark_done">✓ أتممت هذا الدرس</button></p>
+  </dialog>
+
+  <!-- Ayah sharing card (features/ayah-card.js): made in the browser, nothing uploaded -->
+  <dialog id="ayahCardModal" class="modal modal--wide" aria-labelledby="cardTitle">
+    <button class="icon-btn close-btn" type="button" data-close data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+    <h2 class="modal-title" id="cardTitle" data-i18n="card_title">بطاقة مشاركة الآية</h2>
+    <div class="card-editor">
+      <canvas id="cardCanvas" class="card-canvas" role="img" width="1080" height="1080"></canvas>
+      <div class="card-options">
+        <label class="field"><span class="field-label" data-i18n="card_theme">الخلفية</span>
+          <select id="cardTheme" class="reciter-select reciter-select--compact">
+            <option value="emerald" data-i18n="card_theme_emerald">زمردي</option><option value="ivory" data-i18n="card_theme_ivory">عاجي</option>
+            <option value="night" data-i18n="card_theme_night">ليلي</option><option value="sand" data-i18n="card_theme_sand">رملي</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_size">المقاس</span>
+          <select id="cardSize" class="reciter-select reciter-select--compact">
+            <option value="square" data-i18n="card_size_square">مربع (1080×1080)</option><option value="story" data-i18n="card_size_story">قصة (1080×1920)</option><option value="wide" data-i18n="card_size_wide">عريض (1200×675)</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_align">المحاذاة</span>
+          <select id="cardAlign" class="reciter-select reciter-select--compact">
+            <option value="center" data-i18n="card_align_center">في الوسط</option><option value="start" data-i18n="card_align_start">من اليمين</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_font">الخط</span>
+          <select id="cardFont" class="reciter-select reciter-select--compact">
+            <option value="regular" data-i18n="card_font_regular">أميري</option><option value="bold" data-i18n="card_font_bold">أميري عريض</option>
+          </select></label>
+        <label class="toggle"><input type="checkbox" id="cardReference" checked> <span data-i18n="card_reference">اسم السورة ورقم الآية</span></label>
+        <label class="toggle"><input type="checkbox" id="cardTranslation"> <span data-i18n="card_translation">إضافة الترجمة (بخط مختلف، مع اسمها)</span></label>
+        <p class="card-actions">
+          <button type="button" class="btn btn-primary" id="cardDownload" data-i18n="card_download">تنزيل الصورة PNG</button>
+          <button type="button" class="btn btn-soft" id="cardShare" data-i18n="card_share">مشاركة</button>
+        </p>
+        <p class="small muted" data-i18n="card_note">نص الآية مأخوذ كما هو من المصحف المعروض (الرسم العثماني الموثّق) دون أي تعديل. تُصنع الصورة على جهازك ولا تُرفع إلى أي خادم.</p>
+      </div>
+    </div>
   </dialog>
 
   <!-- Academy course -->

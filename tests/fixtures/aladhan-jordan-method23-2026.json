@@ -1,0 +1,583 @@
+{
+ "source": "api.aladhan.com /v1/timings, method=23 (Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan: Fajr 18°, Isha 18°, Maghrib sunset + 5 min, per /v1/methods)",
+ "retrieved": "2026-12-20",
+ "note": "Third-party API results, NOT the Ministry's official timetable.",
+ "samples": [
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-01-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:11",
+    "Sunrise": "07:37",
+    "Dhuhr": "12:46",
+    "Asr": "15:34",
+    "Sunset": "17:55",
+    "Maghrib": "18:00",
+    "Isha": "19:20"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-02-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:57",
+    "Sunrise": "07:19",
+    "Dhuhr": "12:50",
+    "Asr": "15:57",
+    "Sunset": "18:23",
+    "Maghrib": "18:28",
+    "Isha": "19:45"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-03-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:26",
+    "Sunrise": "06:47",
+    "Dhuhr": "12:45",
+    "Asr": "16:09",
+    "Sunset": "18:44",
+    "Maghrib": "18:49",
+    "Isha": "20:05"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-04-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:43",
+    "Sunrise": "06:08",
+    "Dhuhr": "12:36",
+    "Asr": "16:12",
+    "Sunset": "19:05",
+    "Maghrib": "19:10",
+    "Isha": "20:31"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-05-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:06",
+    "Sunrise": "05:39",
+    "Dhuhr": "12:33",
+    "Asr": "16:13",
+    "Sunset": "19:27",
+    "Maghrib": "19:32",
+    "Isha": "21:00"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-06-21",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "03:51",
+    "Sunrise": "05:31",
+    "Dhuhr": "12:38",
+    "Asr": "16:18",
+    "Sunset": "19:45",
+    "Maghrib": "19:50",
+    "Isha": "21:26"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-07-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:04",
+    "Sunrise": "05:41",
+    "Dhuhr": "12:42",
+    "Asr": "16:23",
+    "Sunset": "19:43",
+    "Maghrib": "19:48",
+    "Isha": "21:20"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-08-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:32",
+    "Sunrise": "06:01",
+    "Dhuhr": "12:41",
+    "Asr": "16:21",
+    "Sunset": "19:20",
+    "Maghrib": "19:25",
+    "Isha": "20:49"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-09-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:58",
+    "Sunrise": "06:20",
+    "Dhuhr": "12:32",
+    "Asr": "16:03",
+    "Sunset": "18:43",
+    "Maghrib": "18:48",
+    "Isha": "20:05"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-10-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:18",
+    "Sunrise": "06:40",
+    "Dhuhr": "12:22",
+    "Asr": "15:38",
+    "Sunset": "18:04",
+    "Maghrib": "18:09",
+    "Isha": "19:26"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-11-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:40",
+    "Sunrise": "07:05",
+    "Dhuhr": "12:21",
+    "Asr": "15:17",
+    "Sunset": "17:37",
+    "Maghrib": "17:42",
+    "Isha": "19:01"
+   }
+  },
+  {
+   "city": "Amman",
+   "latitude": 31.95,
+   "longitude": 35.91,
+   "date": "2026-12-20",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:05",
+    "Sunrise": "07:32",
+    "Dhuhr": "12:34",
+    "Asr": "15:18",
+    "Sunset": "17:36",
+    "Maghrib": "17:41",
+    "Isha": "19:03"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-01-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:12",
+    "Sunrise": "07:39",
+    "Dhuhr": "12:46",
+    "Asr": "15:33",
+    "Sunset": "17:54",
+    "Maghrib": "17:59",
+    "Isha": "19:20"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-02-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:57",
+    "Sunrise": "07:20",
+    "Dhuhr": "12:51",
+    "Asr": "15:57",
+    "Sunset": "18:22",
+    "Maghrib": "18:27",
+    "Isha": "19:45"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-03-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:25",
+    "Sunrise": "06:47",
+    "Dhuhr": "12:46",
+    "Asr": "16:09",
+    "Sunset": "18:44",
+    "Maghrib": "18:49",
+    "Isha": "20:06"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-04-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:42",
+    "Sunrise": "06:07",
+    "Dhuhr": "12:37",
+    "Asr": "16:13",
+    "Sunset": "19:06",
+    "Maghrib": "19:11",
+    "Isha": "20:32"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-05-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:04",
+    "Sunrise": "05:38",
+    "Dhuhr": "12:33",
+    "Asr": "16:14",
+    "Sunset": "19:28",
+    "Maghrib": "19:33",
+    "Isha": "21:03"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-06-21",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "03:48",
+    "Sunrise": "05:30",
+    "Dhuhr": "12:38",
+    "Asr": "16:20",
+    "Sunset": "19:47",
+    "Maghrib": "19:52",
+    "Isha": "21:29"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-07-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:02",
+    "Sunrise": "05:40",
+    "Dhuhr": "12:43",
+    "Asr": "16:25",
+    "Sunset": "19:45",
+    "Maghrib": "19:50",
+    "Isha": "21:23"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-08-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:31",
+    "Sunrise": "06:00",
+    "Dhuhr": "12:41",
+    "Asr": "16:22",
+    "Sunset": "19:22",
+    "Maghrib": "19:27",
+    "Isha": "20:51"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-09-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:57",
+    "Sunrise": "06:20",
+    "Dhuhr": "12:32",
+    "Asr": "16:04",
+    "Sunset": "18:43",
+    "Maghrib": "18:48",
+    "Isha": "20:06"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-10-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:18",
+    "Sunrise": "06:40",
+    "Dhuhr": "12:22",
+    "Asr": "15:38",
+    "Sunset": "18:04",
+    "Maghrib": "18:09",
+    "Isha": "19:26"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-11-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:41",
+    "Sunrise": "07:06",
+    "Dhuhr": "12:21",
+    "Asr": "15:16",
+    "Sunset": "17:36",
+    "Maghrib": "17:41",
+    "Isha": "19:01"
+   }
+  },
+  {
+   "city": "Irbid",
+   "latitude": 32.56,
+   "longitude": 35.85,
+   "date": "2026-12-20",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:06",
+    "Sunrise": "07:34",
+    "Dhuhr": "12:34",
+    "Asr": "15:16",
+    "Sunset": "17:34",
+    "Maghrib": "17:39",
+    "Isha": "19:02"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-01-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:12",
+    "Sunrise": "07:36",
+    "Dhuhr": "12:49",
+    "Asr": "15:43",
+    "Sunset": "18:03",
+    "Maghrib": "18:08",
+    "Isha": "19:27"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-02-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:59",
+    "Sunrise": "07:19",
+    "Dhuhr": "12:54",
+    "Asr": "16:03",
+    "Sunset": "18:29",
+    "Maghrib": "18:34",
+    "Isha": "19:49"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-03-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:31",
+    "Sunrise": "06:50",
+    "Dhuhr": "12:49",
+    "Asr": "16:13",
+    "Sunset": "18:48",
+    "Maghrib": "18:53",
+    "Isha": "20:07"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-04-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:51",
+    "Sunrise": "06:14",
+    "Dhuhr": "12:40",
+    "Asr": "16:13",
+    "Sunset": "19:07",
+    "Maghrib": "19:12",
+    "Isha": "20:29"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-05-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:18",
+    "Sunrise": "05:48",
+    "Dhuhr": "12:36",
+    "Asr": "16:11",
+    "Sunset": "19:25",
+    "Maghrib": "19:30",
+    "Isha": "20:55"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-06-21",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:05",
+    "Sunrise": "05:41",
+    "Dhuhr": "12:42",
+    "Asr": "16:16",
+    "Sunset": "19:43",
+    "Maghrib": "19:48",
+    "Isha": "21:19"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-07-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:17",
+    "Sunrise": "05:50",
+    "Dhuhr": "12:46",
+    "Asr": "16:22",
+    "Sunset": "19:42",
+    "Maghrib": "19:47",
+    "Isha": "21:15"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-08-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "04:42",
+    "Sunrise": "06:08",
+    "Dhuhr": "12:44",
+    "Asr": "16:21",
+    "Sunset": "19:21",
+    "Maghrib": "19:26",
+    "Isha": "20:46"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-09-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:04",
+    "Sunrise": "06:25",
+    "Dhuhr": "12:35",
+    "Asr": "16:06",
+    "Sunset": "18:45",
+    "Maghrib": "18:50",
+    "Isha": "20:05"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-10-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:22",
+    "Sunrise": "06:41",
+    "Dhuhr": "12:26",
+    "Asr": "15:43",
+    "Sunset": "18:10",
+    "Maghrib": "18:15",
+    "Isha": "19:29"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-11-15",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "05:42",
+    "Sunrise": "07:04",
+    "Dhuhr": "12:25",
+    "Asr": "15:25",
+    "Sunset": "17:45",
+    "Maghrib": "17:50",
+    "Isha": "19:07"
+   }
+  },
+  {
+   "city": "Aqaba",
+   "latitude": 29.53,
+   "longitude": 35.01,
+   "date": "2026-12-20",
+   "timezone": "Asia/Amman",
+   "timings": {
+    "Fajr": "06:05",
+    "Sunrise": "07:30",
+    "Dhuhr": "12:37",
+    "Asr": "15:26",
+    "Sunset": "17:45",
+    "Maghrib": "17:50",
+    "Isha": "19:10"
+   }
+  }
+ ]
+}

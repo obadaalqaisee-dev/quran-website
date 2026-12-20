@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from datetime import date as Date
 from typing import Annotated, Literal
 
@@ -81,7 +82,7 @@ async def prayer_times(
         Date | None, Query(description="Visitor's local date (YYYY-MM-DD); defaults to today (UTC)")
     ] = None,
 ):
-    day = date or Date.today()
+    day = date or datetime.now(UTC).date()  # documented default: today in UTC (not the server's zone)
     base = get_settings().aladhan_base_url
     if latitude is not None and longitude is not None:
         data = await prayer_service.by_coordinates(upstream, base, latitude, longitude, method, day, school)

@@ -163,3 +163,64 @@ export function wallClock(zone, now = new Date()) {
     return new Date(now);
   }
 }
+
+// ------------------------------------------------------------------ places a visitor can choose (redesign)
+/**
+ * Jordanian governorate centres, for the manual location choice (coordinates of each city centre, from public
+ * gazetteers; about 1 km precision, which changes prayer times by seconds). All use the Ministry of Awqaf
+ * method (23) and Jordan's clock (Asia/Amman: UTC+3 all year since 2022).
+ */
+export const JORDAN_CITIES = Object.freeze([
+  ['amman', 31.9539, 35.9106, 'عمّان', 'Amman'],
+  ['irbid', 32.5556, 35.85, 'إربد', 'Irbid'],
+  ['zarqa', 32.0728, 36.088, 'الزرقاء', 'Zarqa'],
+  ['salt', 32.0392, 35.7272, 'السلط', 'Salt'],
+  ['madaba', 31.7197, 35.7956, 'مادبا', 'Madaba'],
+  ['jerash', 32.2803, 35.8993, 'جرش', 'Jerash'],
+  ['ajloun', 32.3326, 35.7517, 'عجلون', 'Ajloun'],
+  ['mafraq', 32.3434, 36.208, 'المفرق', 'Mafraq'],
+  ['karak', 31.1853, 35.7048, 'الكرك', 'Karak'],
+  ['tafilah', 30.8375, 35.6044, 'الطفيلة', 'Tafilah'],
+  ['maan', 30.1962, 35.7341, 'معان', "Ma'an"],
+  ['aqaba', 29.5267, 35.0078, 'العقبة', 'Aqaba'],
+].map(([id, latitude, longitude, cityAr, cityEn]) => Object.freeze({
+  id: `jo-${id}`, zone: 'Asia/Amman', country: 'JO', latitude, longitude, city_ar: cityAr, city_en: cityEn,
+})));
+
+/** Every place offered in the location menu: Jordanian cities first, then each time zone's reference city. */
+export function choosablePlaces() {
+  const seen = new Set();
+  const others = [];
+  for (const zone of Object.keys(ZONES)) {
+    const r = regionForZone(zone);
+    const key = `${r.city_en}|${r.country}`;
+    if (seen.has(key) || r.country === 'JO') continue;
+    seen.add(key);
+    others.push({ ...r, id: `tz-${zone}` });
+  }
+  return { jordan: JORDAN_CITIES, others };
+}
+
+/** A place chosen earlier ({ id }) → the place, or null. */
+export function placeById(id) {
+  if (typeof id !== 'string') return null;
+  const jo = JORDAN_CITIES.find((p) => p.id === id);
+  if (jo) return jo;
+  if (id.startsWith('tz-')) { const r = regionForZone(id.slice(3)); return r ? { ...r, id } : null; }
+  return null;
+}
+
+/** Nearest known place to coordinates and its distance (km): gives the country (and method) of a GPS position. */
+export function nearestPlace(latitude, longitude) {
+  const all = [...JORDAN_CITIES, ...Object.keys(ZONES).map((z) => ({ ...regionForZone(z), id: `tz-${z}` }))];
+  const rad = Math.PI / 180;
+  let best = null;
+  for (const p of all) {
+    const dLat = (p.latitude - latitude) * rad;
+    const dLng = (p.longitude - longitude) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(latitude * rad) * Math.cos(p.latitude * rad) * Math.sin(dLng / 2) ** 2;
+    const km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+    if (!best || km < best.km) best = { place: p, km };
+  }
+  return best;
+}

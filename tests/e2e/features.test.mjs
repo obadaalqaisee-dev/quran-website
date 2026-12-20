@@ -388,8 +388,9 @@ describe('prayer times and dashboard', () => {
     await page.waitForSelector('.prayer-card');
     assert.equal(await page.locator('.prayer-card').count(), 5);
     assert.equal(await page.textContent('#prayerLocation'), 'توقيت الصلاة حسب موقعك الحالي 📍');
-    // Jordan: the Ministry of Awqaf method (23), standard Asr.
-    assert.ok(calls.some((c) => /aladhan\.com\/v1\/timings\/\d\d-\d\d-\d{4}\?latitude=31\.9539&longitude=35\.9106&method=23$/.test(c)));
+    // Jordan: the Ministry of Awqaf method (23), standard Asr. Coordinates rounded to 2 decimals (≈1 km) for
+    // privacy, as the backend already did (redesign audit: docs/prayer_times_accuracy_audit.md).
+    assert.ok(calls.some((c) => /aladhan\.com\/v1\/timings\/\d\d-\d\d-\d{4}\?latitude=31\.95&longitude=35\.91&method=23$/.test(c)));
     assert.equal(await page.textContent('#prayerMethodInfo'), 'طريقة الحساب: وزارة الأوقاف والشؤون والمقدسات الإسلامية، الأردن · العصر: الجمهور (الشافعي والمالكي والحنبلي)');
     assert.ok(await page.locator('#prayerLocateBtn').isHidden(), 'no "use my location" when the times are already for it');
     assert.equal(await page.locator('.prayer-card.next').count(), 1);

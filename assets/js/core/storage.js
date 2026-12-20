@@ -35,6 +35,11 @@ export const KEYS = Object.freeze({
   journey: 'quranJourney', // Quran Journey paths, steps, goals and history (core/journey.js)
   reminders: 'journeyReminders', // { id: { on, time, last } } gentle daily reminders (core/reminders.js)
   recentRead: 'recentSurahs', // [surah numbers] surahs opened in the reader, newest first (features/home.js)
+  // Added by the redesign (new keys only; none of the keys above changed):
+  playerVolume: 'playerVolume', // '0'–'100' volume of the global Quran player (features/global-player.js)
+  hijriPrefs: 'hijriPrefs', // { calendar: 'islamic-umalqura'|'islamic-civil'|'islamic-tbla', adjust: -2..2 } (features/hijri-calendar.js)
+  hijriReminders: 'hijriReminders', // { ids: [occasion ids], last: 'YYYY-MM-DD' } optional occasion reminders
+  prayerLocation: 'prayerLocation', // { mode: 'auto'|'city'|'coords'|'geo', id?, latitude?, longitude? } (features/prayer.js)
 });
 
 // Keys removed by "reset my data" (the original reset exactly these four).

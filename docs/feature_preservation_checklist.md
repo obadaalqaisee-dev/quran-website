@@ -9,6 +9,18 @@ Every row must still exist and work after the modernisation.
 
 Legend: ✅ verified working · 🔧 was broken in the original and is now fixed · ⚠️ preserved, with a known limitation noted.
 
+## I. Redesign of 2026-12-20 (verified by the full run: 120 pytest, 102 unit, 156/158 e2e with 2 live tests skipped)
+
+| Item | Status |
+|---|---|
+| All 16 reciters, original URLs, fallback search, local Al-Fatihah, queue, sleep timer, speed, loop, Media Session | ✅ unchanged (player.js); `#reciterSelect` still the canonical menu |
+| Mini player ids (`miniPlayer`, `miniPlay`, `miniPrev`, `miniNext`, `miniTitle`, `miniReciter`, `miniProgress`) | ✅ kept; the bar is now always visible |
+| Surah list (filter, ☆/🎧/📖), bookmark banner, reader, tafsir, translations, basmala rules, juz/page, themes, range repeat | ✅ |
+| Prayer times: 5 prayer cards, countdown, place clock, method/Asr by country and settings, notifications, Hijri date | ✅ (+ Sunrise card, location choice, source, validation, fallback) |
+| Every page and route of `core/routes.js`; every dialog; four languages (i18n coverage test) | ✅ |
+| localStorage: no key renamed, no format changed; new keys `playerVolume`, `prayerLocation`, `hijriPrefs`, `hijriReminders` in backup/restore | ✅ |
+| Backend endpoints, schemas, ETag, CORS, headers, rate limits, datasets and integrity checks | ✅ (redirect handling stricter) |
+
 ## A. Reciters (القرّاء): all 16 must remain selectable and playable
 
 | # | Reciter (as displayed) | Original base URL (preserved verbatim) | mp3quran reciter / moshaf ID | Status |

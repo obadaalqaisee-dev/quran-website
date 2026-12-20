@@ -17,7 +17,10 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - an **Islamic Learning Academy** (الأكاديمية التعليمية الإسلامية) of short courses (prayer, memorisation, tajweed fundamentals, basics, daily practice);
 - a personal dashboard (daily goal, khatma progress, revisions due, recently played) and a daily companion;
 - juz/page navigation, reading themes, ayah-range repeat, a sleep timer and a play queue;
-- prayer times with a live countdown and notifications;
+- a **global Quran player** on every page: choose any of the 114 surahs and a reciter without leaving the page;
+- prayer times with a live countdown and notifications, an explicit location choice (Jordanian cities, any city or
+  coordinates), validation and a labelled on-device fallback, a **Qibla finder** and a **Hijri calendar** with
+  Islamic occasions; **ayah sharing cards** made in the browser;
 - Hisn al-Muslim adhkar with the electronic rosary (its own tab), the daily wird, favourites, settings and a local profile;
 - a «من أنا» page (`about.html`) introducing the developers and the site's dedication, with a silent looping video of Al-Aqsa and the nasheed «فردوس الرحمن ظلال» («تبصرة», محمد المقيط) playing in the background;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma
@@ -34,13 +37,16 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 |---|---|
 | Frontend | HTML + CSS + native ES modules, no build step (GitHub Pages) |
 | Backend | Python 3.11+, FastAPI, SQLAlchemy 2, Alembic, SQLite/PostgreSQL |
-| Tests | 107 pytest · 56 Node unit · 125 Playwright end-to-end (+ live smoke tests) |
+| Tests | 120 pytest · 102 Node unit · 156 Playwright end-to-end (+ 2 live smoke tests) |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
+| [docs/ui_redesign.md](docs/ui_redesign.md) | Redesign of 2026-12-20: global Quran player, palette and themes, what was not done |
+| [docs/prayer_times_accuracy_audit.md](docs/prayer_times_accuracy_audit.md) | Prayer-time accuracy audit: method, Jordan, defects fixed, tests, unverified items |
+| [docs/new_features_implementation.md](docs/new_features_implementation.md) | Feature audit; Qibla, Hijri calendar, ayah cards; deferred features and why |
 | [docs/platform_transformation.md](docs/platform_transformation.md) | The platform transformation (2026-11-26): feature inventory and new locations, pages and sidebar, Quran Journey, assistant, tests, limitations |
 | [docs/assistant_questions.md](docs/assistant_questions.md) | Every question the assistant's knowledge bases answer |
 | [docs/innovation_phase.md](docs/innovation_phase.md) | The innovation phase (2026-11-25): research, evaluated ideas, what was built and why, privacy |
