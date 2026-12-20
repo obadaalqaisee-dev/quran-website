@@ -102,10 +102,11 @@ function render() {
   el.events.replaceChildren(...(events.length ? events.map(({ o, d }) => h('li', { class: `hc-event${o.note ? ' hc-event--note' : ''}` },
     h('p', {}, h('strong', { text: t(`hc_ev_${o.id}`) }), ' ', h('span', { class: 'small muted', text: `${d.hijri.day} · ${gregLabel(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}` })),
     h('p', { class: 'small', text: t(`hc_ex_${o.id}`) }),
-    h('label', { class: 'toggle small' }, h('input', {
-      type: 'checkbox', checked: reminders.has(o.id),
-      on: { change: (e) => toggleReminder(o.id, e.target.checked) },
-    }), h('span', { text: t('hc_remind') })))) : [h('li', { class: 'small muted', text: t('hc_no_events') })]));
+    h('button', {
+      type: 'button', class: 'btn btn-soft btn-small hc-remind', text: t('hc_remind'),
+      attrs: { 'aria-pressed': String(reminders.has(o.id)), 'aria-label': `${t('hc_remind')}: ${t(`hc_ev_${o.id}`)}` },
+      on: { click: (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); toggleReminder(o.id, on); } },
+    }))) : [h('li', { class: 'small muted', text: t('hc_no_events') })]));
   el.calendar.value = calendar;
   el.adjust.value = String(adjust);
 }

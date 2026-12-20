@@ -1512,3 +1512,15 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 .hc-settings summary { cursor: pointer; font-weight: 700; color: var(--primary); }
 .hc-settings .field { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .qibla-dial, .qibla-needle { transition: none; } }
+
+/* Ayah sharing card editor */
+.card-editor { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.card-canvas { width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: var(--radius); box-shadow: var(--shadow-sm); background: var(--surface-2); }
+.card-options { display: grid; gap: 10px; }
+.card-options .reciter-select { width: 100%; }
+.card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#ayahCardBtn { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 760px) { .card-editor { grid-template-columns: 1fr; } }
+.hc-remind { min-height: 44px; min-width: 44px; }
+.hc-remind[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.hc-remind[aria-pressed="true"]::before { content: "✓ "; }

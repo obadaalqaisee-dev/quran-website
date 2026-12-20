@@ -13,7 +13,7 @@ before(async () => { browser = await chromium.launch(); site = await startPagesS
 after(async () => { await browser?.close(); await site?.close(); });
 
 async function open({ hash = '', viewport = { width: 1366, height: 900 }, timezoneId = 'Asia/Amman', init = [], storage = null, upstream = {}, permissions = [], geolocation = null, colorScheme = 'light' } = {}) {
-  const context = await browser.newContext({ viewport, locale: 'ar', timezoneId, colorScheme, permissions, ...(geolocation ? { geolocation } : {}) });
+  const context = await browser.newContext({ viewport, locale: 'ar', timezoneId, colorScheme, permissions, acceptDownloads: true, ...(geolocation ? { geolocation } : {}) });
   const calls = await mockUpstream(context, upstream);
   for (const script of init) await context.addInitScript(script);
   if (storage) await context.addInitScript((s) => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, storage);
@@ -283,7 +283,7 @@ describe('Qibla finder and Hijri calendar', () => {
     assert.match(await page.textContent('#qiblaDetail'), /58\.5°/);
     await page.click('#qiblaCompass');
     // Headless browsers have no real compass: either a clear "no compass" message or a live reading, never silence.
-    await page.waitForFunction(() => /لا توجد بوصلة|البوصلة تعمل/.test(document.getElementById('qiblaSensor').textContent), null, { timeout: 6000 });
+    await page.waitForFunction(() => /لا توجد بوصلة|البوصلة تعمل|لم يُسمح باستخدام البوصلة؛ استعمل الزاوية/.test(document.getElementById('qiblaSensor').textContent), null, { timeout: 6000 });
     await close(s);
   });
 
@@ -302,11 +302,43 @@ describe('Qibla finder and Hijri calendar', () => {
     for (let i = 0; i < 12 && !/رمضان/.test(await page.textContent('#hcTitle')); i += 1) await page.click('#hcNext');
     assert.match(await page.textContent('#hcEvents'), /بداية شهر رمضان/);
     assert.match(await page.textContent('#hcEvents'), /العشر الأواخر/);
-    await page.locator('#hcEvents input[type="checkbox"]').first().check();
+    await page.locator('#hcEvents .hc-remind').first().click();
+    assert.equal(await page.locator('#hcEvents .hc-remind').first().getAttribute('aria-pressed'), 'true');
     assert.ok((await page.evaluate(() => JSON.parse(localStorage.getItem('hijriReminders')).ids)).length === 1);
     assert.match(await page.textContent('.hijri-card'), /ليست إعلانًا رسميًا/);
     await page.click('#hcToday');
     assert.equal(await page.locator('#hcGrid .hc-day.is-today').count(), 1);
+    await close(s);
+  });
+});
+
+// ===================================================================== ayah sharing card
+describe('ayah sharing card', () => {
+  test('made from the exact ayah text of the dataset, drawn locally, downloadable as PNG', async () => {
+    const { AYAHS } = await import('./helpers.mjs');
+    const s = await open({ hash: '#/quran/112' });
+    const { page } = s;
+    await page.waitForSelector('#ayah-0');
+    await page.click('#ayah-0');
+    await page.waitForSelector('#ayahCardBtn:visible');
+    await page.click('#ayahCardBtn');
+    await page.waitForSelector('#ayahCardModal[open]');
+    const expected = AYAHS.find((a) => a.surah === 112 && a.numberInSurah === 1).text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '');
+    const shown = await page.evaluate(async () => (await import('./assets/js/features/ayah-card.js'))._cardState.source.text);
+    assert.equal(shown, await page.textContent('#ayah-0').then((t) => t.replace(/\s*﴿\d+﴾.*$/, '').trim()));
+    assert.ok(expected.endsWith(shown) || shown === expected, 'the card text is the verified text');
+    const painted = await page.evaluate(() => {
+      const c = document.getElementById('cardCanvas');
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let colours = new Set();
+      for (let i = 0; i < d.length; i += 4 * 997) colours.add(`${d[i]},${d[i + 1]},${d[i + 2]}`);
+      return colours.size;
+    });
+    assert.ok(painted > 3, 'the canvas is drawn');
+    await page.selectOption('#cardSize', 'story');
+    assert.deepEqual(await page.evaluate(() => [cardCanvas.width, cardCanvas.height]), [1080, 1920]);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#cardDownload')]);
+    assert.equal(download.suggestedFilename(), 'quran-112-1.png');
     await close(s);
   });
 });

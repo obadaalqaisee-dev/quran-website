@@ -349,4 +349,19 @@ export function initReader({ onBookmark }) {
   });
 }
 
+/**
+ * The ayah open in the details panel, for the sharing card: the exact text the reader shows (verified Uthmani
+ * text, leading Basmala of ayah 1 removed as on screen) and the translation only once it is loaded.
+ */
+export function activeAyah() {
+  const ayah = state.ayahs[state.active];
+  if (!ayah) return null;
+  const tr = el.translation.textContent;
+  const loaded = tr && tr !== t('translation_loading') && tr !== t('details_error');
+  return {
+    surah: state.surah, ayah: ayah.numberInSurah, text: stripBasmala(ayah.text, state.surah, ayah.numberInSurah),
+    translation: loaded ? tr : '', translationLabel: loaded ? el.translationLabel.textContent : '',
+  };
+}
+
 export const _readerState = state; // for tests

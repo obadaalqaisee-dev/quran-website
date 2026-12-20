@@ -151,6 +151,7 @@
   <link rel="modulepreload" href="assets/js/core/prayer-calc.js">
   <link rel="modulepreload" href="assets/js/features/qibla.js">
   <link rel="modulepreload" href="assets/js/features/hijri-calendar.js">
+  <link rel="modulepreload" href="assets/js/features/ayah-card.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -560,6 +561,7 @@
             <div class="details-actions">
               <button class="btn btn-primary btn-small" type="button" id="saveBookmarkBtn" data-i18n="btn_save_bookmark">🔖 حفظ كآخر قراءة</button>
               <button class="btn btn-soft btn-small" type="button" id="ayahNoteBtn" aria-controls="ayahNoteForm" aria-expanded="false" data-i18n="notes_btn_add">📝 ملاحظة وتصنيف</button>
+              <button class="btn btn-soft btn-small" type="button" id="ayahCardBtn" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#share"/></svg> <span data-i18n="card_btn">بطاقة مشاركة</span></button>
             </div>
             <form id="ayahNoteForm" class="note-form" hidden>
               <label class="field-label" for="ayahNoteCollection" data-i18n="notes_collection">المجموعة</label>
@@ -1340,6 +1342,41 @@
     <h2 class="modal-title" id="lessonTitle"></h2>
     <div id="lessonBody" class="lesson-body"></div>
     <p class="center lesson-footer"><button type="button" class="btn btn-primary" id="lessonDone" aria-pressed="false" data-i18n="learn_mark_done">✓ أتممت هذا الدرس</button></p>
+  </dialog>
+
+  <!-- Ayah sharing card (features/ayah-card.js): made in the browser, nothing uploaded -->
+  <dialog id="ayahCardModal" class="modal modal--wide" aria-labelledby="cardTitle">
+    <button class="icon-btn close-btn" type="button" data-close data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+    <h2 class="modal-title" id="cardTitle" data-i18n="card_title">بطاقة مشاركة الآية</h2>
+    <div class="card-editor">
+      <canvas id="cardCanvas" class="card-canvas" role="img" width="1080" height="1080"></canvas>
+      <div class="card-options">
+        <label class="field"><span class="field-label" data-i18n="card_theme">الخلفية</span>
+          <select id="cardTheme" class="reciter-select reciter-select--compact">
+            <option value="emerald" data-i18n="card_theme_emerald">زمردي</option><option value="ivory" data-i18n="card_theme_ivory">عاجي</option>
+            <option value="night" data-i18n="card_theme_night">ليلي</option><option value="sand" data-i18n="card_theme_sand">رملي</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_size">المقاس</span>
+          <select id="cardSize" class="reciter-select reciter-select--compact">
+            <option value="square" data-i18n="card_size_square">مربع (1080×1080)</option><option value="story" data-i18n="card_size_story">قصة (1080×1920)</option><option value="wide" data-i18n="card_size_wide">عريض (1200×675)</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_align">المحاذاة</span>
+          <select id="cardAlign" class="reciter-select reciter-select--compact">
+            <option value="center" data-i18n="card_align_center">في الوسط</option><option value="start" data-i18n="card_align_start">من اليمين</option>
+          </select></label>
+        <label class="field"><span class="field-label" data-i18n="card_font">الخط</span>
+          <select id="cardFont" class="reciter-select reciter-select--compact">
+            <option value="regular" data-i18n="card_font_regular">أميري</option><option value="bold" data-i18n="card_font_bold">أميري عريض</option>
+          </select></label>
+        <label class="toggle"><input type="checkbox" id="cardReference" checked> <span data-i18n="card_reference">اسم السورة ورقم الآية</span></label>
+        <label class="toggle"><input type="checkbox" id="cardTranslation"> <span data-i18n="card_translation">إضافة الترجمة (بخط مختلف، مع اسمها)</span></label>
+        <p class="card-actions">
+          <button type="button" class="btn btn-primary" id="cardDownload" data-i18n="card_download">تنزيل الصورة PNG</button>
+          <button type="button" class="btn btn-soft" id="cardShare" data-i18n="card_share">مشاركة</button>
+        </p>
+        <p class="small muted" data-i18n="card_note">نص الآية مأخوذ كما هو من المصحف المعروض (الرسم العثماني الموثّق) دون أي تعديل. تُصنع الصورة على جهازك ولا تُرفع إلى أي خادم.</p>
+      </div>
+    </div>
   </dialog>
 
   <!-- Academy course -->
