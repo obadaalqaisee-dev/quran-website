@@ -32,6 +32,7 @@ import { currentPage, initRouter, navigate, registerRouteAction, revealElement }
 import { PAGE_DIALOGS } from './core/routes.js';
 import { initSidebar, openSidebar } from './features/sidebar.js';
 import { initHome } from './features/home.js';
+import { initGlobalPlayer } from './features/global-player.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
 import { askAssistant } from './features/assistant.js';
 import { openTasbeeh } from './features/adhkar.js';
@@ -103,7 +104,7 @@ function boot() {
       document.dispatchEvent(new CustomEvent('bookmarkchange'));
     },
   }));
-  safely('initSurahList', () => initSurahList({ playSurah, readSurah: openReader }));
+  safely('initSurahList', () => initSurahList({ playSurah: (n) => playSurah(n, { scroll: false }), readSurah: openReader }));
   safely('initFavorites', () => initFavorites({ readSurah: openReader }));
   safely('initWird', () => initWird());
   safely('initPrayer', () => initPrayer());
@@ -136,6 +137,7 @@ function boot() {
   safely('initBackupPanel', () => initBackupPanel());
   safely('initAssistant', () => initAssistant({ readSurah: openReader, openPlan, navigate, openMenu: openSidebar }));
   safely('initHome', () => initHome({ readSurah: openReader }));
+  safely('initGlobalPlayer', () => initGlobalPlayer());
   safely('initJourney', () => initJourney({
     navigate, readSurah: openReader, openLab, openPlan, openLesson, openDialog, openTasbeeh, ask: askAssistant,
   }));

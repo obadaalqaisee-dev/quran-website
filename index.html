@@ -145,6 +145,9 @@
   <link rel="modulepreload" href="assets/js/data/assistant-kb-i18n.js">
   <link rel="modulepreload" href="assets/js/data/assistant-kb-es.js">
   <link rel="modulepreload" href="assets/js/data/assistant-kb-fr.js">
+  <link rel="modulepreload" href="assets/js/features/surah-picker.js">
+  <link rel="modulepreload" href="assets/js/features/global-player.js">
+  <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -331,6 +334,28 @@
             <ul class="chips" id="homeRecent"></ul>
           </div>
         </section>
+
+        <!-- Listen: choose any surah and reciter here; the global player bar shows the same selection on every page -->
+        <section class="card home-card home-listen" aria-labelledby="homeListenTitle">
+          <header class="home-card-head">
+            <h2 class="home-card-title" id="homeListenTitle" data-i18n="gp_home_title">الاستماع إلى القرآن</h2>
+            <a class="link-btn small" href="#/audio" data-i18n="gp_home_full">المشغل الكامل ←</a>
+          </header>
+          <p class="small muted" data-i18n="gp_home_desc">اختر السورة والقارئ هنا أو من شريط المشغل أسفل الصفحة؛ يبقى الاختيار نفسه في كل صفحات الموقع.</p>
+          <div class="home-listen-row">
+            <div class="home-listen-picker" id="homePickerSlot"></div>
+            <button type="button" class="btn btn-primary home-play" id="homePlay" aria-pressed="false"><svg class="ico ico-play" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><svg class="ico ico-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"/></svg><span id="homePlayLabel" data-i18n="player_play">تشغيل</span></button>
+          </div>
+          <label class="field home-listen-reciter">
+            <span class="field-label" data-i18n="reciter_label">القارئ</span>
+            <select id="homeReciter" class="reciter-select reciter-select--compact"></select>
+          </label>
+          <p class="small home-listen-status" id="homeListenStatus" aria-live="polite"></p>
+          <div class="home-recent">
+            <h3 class="small muted" data-i18n="gp_recent_title">آخر ما استمعت إليه</h3>
+            <ul class="chips" id="homeRecentAudio"></ul>
+          </div>
+        </section>
       </div>
 
       <!-- Essential quick actions (every other tool is in the sidebar) -->
@@ -515,6 +540,7 @@
           </div>
           <p class="surah-label" id="readingLabel">السورة</p>
           <h3 class="surah-name" id="readingName">الاسم</h3>
+          <p class="reader-listen-row"><button type="button" class="btn btn-soft btn-small" id="readerListen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><span data-i18n="gp_reader_listen">استمع إلى السورة</span></button></p>
           <p class="basmala" id="readingBasmala" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
           <div class="quran-text" id="readingText" lang="ar" dir="rtl"></div>
 
@@ -605,6 +631,7 @@
           <p data-i18n="audio_subtitle">التلاوة يتم تحميلها مباشرة من الإنترنت</p>
         </header>
         <div class="player">
+          <div class="audio-picker" id="audioPickerSlot"></div>
           <h3 class="player-title" id="playerTitle" data-i18n="player_title">اختر سورة</h3>
           <p class="player-subtitle" id="playerSubtitle" data-i18n="player_subtitle" aria-live="polite">اختر أي سورة من القائمة بالأعلى للاستماع</p>
           <div class="player-controls-row">
@@ -1125,16 +1152,43 @@
     </div>
   </div>
 
-  <!-- ================= Persistent mini player ================= -->
-  <div class="mini-player" id="miniPlayer" hidden>
-    <button type="button" class="icon-btn" id="miniPrev" data-i18n-aria-label="btn_prev" aria-label="السابق"><span aria-hidden="true">⏮</span></button>
-    <button type="button" class="icon-btn mini-play" id="miniPlay" data-i18n-aria-label="player_play" aria-label="تشغيل"><span aria-hidden="true">▶</span></button>
-    <button type="button" class="icon-btn" id="miniNext" data-i18n-aria-label="btn_next" aria-label="التالي"><span aria-hidden="true">⏭</span></button>
-    <a href="#audio" class="mini-info" data-i18n-aria-label="player_open" aria-label="فتح المشغل">
-      <strong id="miniTitle"></strong>
-      <span id="miniReciter"></span>
-    </a>
+  <!-- ================= Global Quran player (always visible; features/global-player.js) =================
+       The original mini player's controls (miniPrev, miniPlay, miniNext, miniTitle, miniReciter, miniProgress) are kept
+       and extended: surah picker (all 114, searchable), reciter, seek bar, volume, repeat and a link to the full player. -->
+  <div class="mini-player global-player" id="miniPlayer" role="region" data-i18n-aria-label="gp_region" aria-label="مشغل القرآن">
     <div class="mini-progress" aria-hidden="true"><span id="miniProgress"></span></div>
+    <div class="gp-now">
+      <div class="gp-picker" id="gpPickerSlot"></div>
+      <p class="gp-meta">
+        <span class="visually-hidden" id="miniTitle"></span>
+        <span class="gp-reciter-name"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span id="miniReciter"></span></span>
+        <span class="visually-hidden" id="miniLatin"></span>
+      </p>
+    </div>
+    <div class="gp-transport" role="group" data-i18n-aria-label="gp_transport" aria-label="التحكم بالتشغيل">
+      <button type="button" class="icon-btn gp-btn" id="miniPrev" data-i18n-aria-label="btn_prev" aria-label="السابق" data-i18n-title="btn_prev" title="السابق"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#prev"/></svg></button>
+      <button type="button" class="icon-btn mini-play" id="miniPlay" data-i18n-aria-label="player_play" aria-label="تشغيل"><svg class="ico ico-play" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><svg class="ico ico-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"/></svg><span class="gp-spinner" aria-hidden="true"></span></button>
+      <button type="button" class="icon-btn gp-btn" id="miniNext" data-i18n-aria-label="btn_next" aria-label="التالي" data-i18n-title="btn_next" title="التالي"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></button>
+    </div>
+    <div class="gp-timeline">
+      <span class="gp-time" id="gpCurrent" dir="ltr">0:00</span>
+      <input type="range" class="gp-seek" id="gpSeek" min="0" max="1000" value="0" step="1" dir="ltr" disabled data-i18n-aria-label="gp_seek" aria-label="موضع التلاوة">
+      <span class="gp-time" id="gpDuration" dir="ltr">0:00</span>
+    </div>
+    <div class="gp-tools">
+      <label class="gp-reciter">
+        <span class="visually-hidden" data-i18n="reciter_label">القارئ</span>
+        <select id="gpReciter" class="gp-select"></select>
+      </label>
+      <button type="button" class="icon-btn gp-btn" id="gpRepeat" aria-pressed="false" data-i18n-aria-label="gp_repeat" aria-label="تكرار السورة" data-i18n-title="gp_repeat" title="تكرار السورة"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#repeat"/></svg></button>
+      <div class="gp-volume">
+        <button type="button" class="icon-btn gp-btn" id="gpMute" aria-pressed="false" data-i18n-aria-label="gp_mute" aria-label="كتم الصوت" data-i18n-title="gp_mute" title="كتم الصوت"><svg class="ico ico-vol" aria-hidden="true"><use href="assets/img/icons.svg#volume"/></svg><svg class="ico ico-muted" aria-hidden="true"><use href="assets/img/icons.svg#mute"/></svg></button>
+        <input type="range" class="gp-vol" id="gpVolume" min="0" max="100" value="100" step="1" dir="ltr" data-i18n-aria-label="gp_volume" aria-label="مستوى الصوت">
+      </div>
+      <a class="icon-btn gp-btn" href="#/audio" id="gpExpand" data-i18n-aria-label="gp_full" aria-label="المشغل الكامل: السرعة ومؤقت الإيقاف وقائمة التشغيل" data-i18n-title="gp_full" title="المشغل الكامل"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#sliders"/></svg></a>
+    </div>
+    <p class="gp-status" id="gpStatus" aria-live="polite"></p>
+    <button type="button" class="gp-retry btn btn-soft btn-small" id="gpRetry" hidden data-i18n="player_retry">🔄 إعادة المحاولة</button>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

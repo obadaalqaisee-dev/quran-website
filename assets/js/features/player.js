@@ -1,8 +1,12 @@
 // Surah audio player: 16 reciters (original URLs), previous/next, surah loop, auto-advance,
 // fallback links, playback speed, lock-screen (Media Session) controls and a persistent mini player.
 // Added: sleep timer, play queue, recently played, retry after a failure, open/download the recitation.
+// Redesign: this module is the single source of truth for the selected surah (state.surah). A surah can be
+// "cued" (selected, shown everywhere, not loaded yet) or loaded (state.loaded). Every view (global player bar,
+// home listen card, audio page, surah list, reader) reads selectedSurah() and listens to onPlayerChange().
 
 import { resolveAudio } from '../core/api.js';
+import { fixSurahName } from '../core/arabic.js';
 import { h, scrollIntoViewSmart } from '../core/dom.js';
 import { isArabic, onLanguageChange, t } from '../core/i18n.js';
 import { getSurahMeta, surahName } from '../core/quran.js';
@@ -12,7 +16,7 @@ import { RECITERS } from '../data/reciters.js';
 const LOCAL_FATIHA = 'Quran.mp3'; // Al-Fatihah, Abu Bakr Al-Shatri (shipped with the original site)
 
 const el = {};
-const state = { surah: 0, loop: false, status: null, attempt: 0, urls: [], token: 0, queue: [], sleepTimer: 0, sleepEnd: 0, sleepAtEnd: false };
+const state = { surah: 0, loaded: false, loop: false, status: null, attempt: 0, urls: [], token: 0, queue: [], sleepTimer: 0, sleepEnd: 0, sleepAtEnd: false };
 
 export const reciterLabel = (r) => (isArabic() ? r.name_ar : t(r.i18n_key || `reciter_${r.slug}`));
 const currentReciter = () => RECITERS.find((r) => r.slug === el.reciter.value) ?? RECITERS[0];
@@ -20,7 +24,72 @@ const currentReciter = () => RECITERS.find((r) => r.slug === el.reciter.value) ?
 function setStatus(key, vars) {
   state.status = key ? { key, vars } : null;
   renderStatus();
+  emitChange();
 }
+
+// ---------------------------------------------------------------- shared selection & change events
+const changeListeners = new Set();
+let emitQueued = false;
+/** Subscribe to any change of the selection, reciter, playback state, status or repeat. */
+export const onPlayerChange = (fn) => { changeListeners.add(fn); return () => changeListeners.delete(fn); };
+function emitChange() {
+  if (emitQueued) return;
+  emitQueued = true;
+  queueMicrotask(() => {
+    emitQueued = false;
+    const snapshot = playerSnapshot();
+    for (const fn of changeListeners) { try { fn(snapshot); } catch (err) { console.error(err); } }
+    document.dispatchEvent(new CustomEvent('playerchange', { detail: snapshot }));
+  });
+}
+/** The surah selected in the player (1 when nothing was ever chosen). */
+export const selectedSurah = () => state.surah || 1;
+export const isPlaying = () => !!el.audio && !el.audio.paused && !el.audio.ended;
+export const currentReciterSlug = () => el.reciter?.value || RECITERS[0].slug;
+export function playerSnapshot() {
+  return {
+    surah: selectedSurah(), loaded: state.loaded, playing: isPlaying(), loop: state.loop,
+    reciter: currentReciterSlug(), status: state.status?.key ?? null,
+    loading: ['player_loading', 'player_fallback'].includes(state.status?.key),
+    failed: state.status?.key === 'player_failed',
+  };
+}
+export const statusText = () => (el.subtitle ? el.subtitle.textContent : '');
+export const audioElement = () => el.audio;
+
+/**
+ * Select a surah from anywhere (global player, home, audio page). By default it starts playing; with
+ * { play: false } it is only cued: shown as the selection everywhere, loaded when the user presses play.
+ */
+export function selectSurah(number, { play = true } = {}) {
+  const n = Number(number);
+  if (!(n >= 1 && n <= 114)) return;
+  if (play) { playSurah(n, { scroll: false }); return; }
+  if (n === state.surah && state.loaded) return;
+  state.token += 1; // cancel a pending fallback search for the previous surah
+  if (state.loaded) { el.audio.pause(); el.audio.removeAttribute('src'); el.audio.load(); }
+  state.surah = n;
+  state.loaded = false;
+  renderTitles();
+  setStatus('gp_ready');
+}
+
+/** Play / pause the selected surah (loads it first when it is only cued). */
+export function togglePlayback() {
+  if (!state.loaded) { playSurah(selectedSurah(), { scroll: false }); return; }
+  if (el.audio.paused || el.audio.ended) el.audio.play().catch(() => setStatus('player_tap_play'));
+  else el.audio.pause();
+}
+
+/** Change the reciter from any reciter menu; a loaded surah restarts with the new reciter. */
+export function setReciter(slug) {
+  if (!RECITERS.some((r) => r.slug === slug)) return;
+  el.reciter.value = slug;
+  setString(KEYS.reciter, slug);
+  if (state.loaded) playSurah(selectedSurah(), { scroll: false });
+  else { renderTitles(); renderStatus(); emitChange(); }
+}
+export const reciterOptions = () => RECITERS.map((r) => ({ value: r.slug, label: reciterLabel(r) }));
 
 function renderStatus() {
   if (!state.status) return;
@@ -46,8 +115,10 @@ function renderLoopButton() {
 
 function renderTitles() {
   if (!state.surah) return;
+  emitChange();
   el.title.textContent = surahName(state.surah);
-  el.miniTitle.textContent = surahName(state.surah);
+  el.miniTitle.textContent = fixSurahName(getSurahMeta(state.surah).nameAr); // Arabic name in every language
+  if (el.miniLatin) el.miniLatin.textContent = getSurahMeta(state.surah).nameEn;
   el.miniReciter.textContent = reciterLabel(currentReciter());
   updateMediaSession();
 }
@@ -104,6 +175,7 @@ export async function playSurah(number, { scroll = true } = {}) {
   if (!(n >= 1 && n <= 114)) return;
   const token = ++state.token;
   state.surah = n;
+  state.loaded = true;
   rememberRecent(n);
   state.attempt = 0;
   document.getElementById('ayahPlayer')?.pause();
@@ -192,23 +264,26 @@ export const pauseSurah = () => el.audio && !el.audio.paused && el.audio.pause()
 export const nextSurah = () => { if (state.surah > 0 && state.surah < 114) playSurah(state.surah + 1, { scroll: false }); };
 export const previousSurah = () => { if (state.surah > 1) playSurah(state.surah - 1, { scroll: false }); };
 
-function toggleLoop() {
+export function toggleLoop() {
   state.loop = !state.loop;
   el.audio.loop = state.loop;
   renderLoopButton();
+  emitChange();
 }
 
 // ---------------------------------------------------------------- mini player
-let audioSectionVisible = true;
+// Redesign: the mini player became the global player bar (features/global-player.js); it is always shown,
+// on every page, so a surah can be chosen and controlled without opening the Quran or audio page.
 function showMiniPlayer() {
-  const show = state.surah > 0 && !audioSectionVisible;
-  el.mini.hidden = !show;
-  document.body.classList.toggle('has-mini-player', show);
+  el.mini.hidden = false;
+  document.body.classList.add('has-mini-player');
 }
 function renderMiniState() {
   const playing = !el.audio.paused;
-  el.miniPlay.querySelector('span').textContent = playing ? '⏸' : '▶';
+  el.miniPlay.classList.toggle('is-playing', playing);
   el.miniPlay.setAttribute('aria-label', t(playing ? 'player_pause' : 'player_play'));
+  el.miniPlay.title = t(playing ? 'player_pause' : 'player_play');
+  emitChange();
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
 }
 
@@ -224,6 +299,7 @@ export function initPlayer() {
     miniPlay: document.getElementById('miniPlay'),
     miniTitle: document.getElementById('miniTitle'),
     miniReciter: document.getElementById('miniReciter'),
+    miniLatin: document.getElementById('miniLatin'),
     miniProgress: document.getElementById('miniProgress'),
     retry: document.getElementById('playerRetry'),
     download: document.getElementById('playerDownload'),
@@ -233,7 +309,7 @@ export function initPlayer() {
     queueList: document.getElementById('queueList'),
     queueEmpty: document.getElementById('queueEmpty'),
   });
-  el.retry.addEventListener('click', () => { if (state.surah) playSurah(state.surah, { scroll: false }); });
+  el.retry.addEventListener('click', () => playSurah(selectedSurah(), { scroll: false }));
   el.sleep.addEventListener('change', () => setSleep(el.sleep.value));
   document.getElementById('queueAdd').addEventListener('click', () => { enqueue(Number(el.queueSelect.value)); el.queueSelect.value = ''; });
   populateQueueSelect();
@@ -243,10 +319,7 @@ export function initPlayer() {
   const savedSpeed = getString(KEYS.speed);
   if (savedSpeed && [...el.speed.options].some((o) => o.value === savedSpeed)) el.speed.value = savedSpeed;
 
-  el.reciter.addEventListener('change', () => {
-    setString(KEYS.reciter, el.reciter.value);
-    if (state.surah) playSurah(state.surah, { scroll: false });
-  });
+  el.reciter.addEventListener('change', () => setReciter(el.reciter.value));
   el.speed.addEventListener('change', () => {
     el.audio.playbackRate = Number(el.speed.value);
     el.audio.defaultPlaybackRate = Number(el.speed.value);
@@ -257,7 +330,7 @@ export function initPlayer() {
   el.loop.addEventListener('click', toggleLoop);
   document.getElementById('miniPrev').addEventListener('click', previousSurah);
   document.getElementById('miniNext').addEventListener('click', nextSurah);
-  el.miniPlay.addEventListener('click', () => (el.audio.paused ? el.audio.play().catch(() => {}) : el.audio.pause()));
+  el.miniPlay.addEventListener('click', togglePlayback);
 
   el.audio.addEventListener('ended', () => {
     if (state.loop) return;
@@ -267,21 +340,24 @@ export function initPlayer() {
   });
   el.audio.addEventListener('play', () => { document.getElementById('ayahPlayer')?.pause(); renderMiniState(); });
   el.audio.addEventListener('pause', renderMiniState);
+  el.audio.addEventListener('ended', renderMiniState);
   el.audio.addEventListener('playing', () => { if (state.status?.key === 'player_tap_play') setStatus('player_now'); });
   el.audio.addEventListener('timeupdate', () => {
     const pct = el.audio.duration ? (el.audio.currentTime / el.audio.duration) * 100 : 0;
     el.miniProgress.style.width = `${pct}%`;
   });
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { audioSectionVisible = entry.isIntersecting; showMiniPlayer(); })
-      .observe(document.getElementById('audio'));
-  }
+  // Start with the last surah listened to (or Al-Fatihah) cued, so the selection is visible from the start.
+  const last = recentlyPlayed()[0];
+  state.surah = last?.surah || 1;
+  renderTitles();
+  setStatus('gp_ready');
+  showMiniPlayer();
 
   if ('mediaSession' in navigator) {
     const ms = navigator.mediaSession;
     const handlers = {
-      play: () => el.audio.play().catch(() => {}),
+      play: togglePlayback,
       pause: () => el.audio.pause(),
       previoustrack: previousSurah,
       nexttrack: nextSurah,

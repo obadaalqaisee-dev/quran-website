@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v4.3.0';
+const VERSION = 'v5.0.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -42,6 +42,7 @@ const SHELL_FILES = [
   'assets/js/core/routes.js', 'assets/js/core/router.js', 'assets/js/core/conversation.js', 'assets/js/core/journey.js', 'assets/js/core/reminders.js', 'assets/js/features/sidebar.js', 'assets/js/features/home.js', 'assets/js/features/journey.js', 'assets/js/data/assistant-kb.js', 'assets/js/data/islamic-kb.js', 'assets/js/data/journey-paths.js', 'assets/js/data/translations-platform.js',
   'assets/js/core/prayer-regions.js', 'assets/js/data/translations-prayer.js', 'assets/js/data/prayer-quiz-i18n.js',
   'assets/js/data/assistant-kb-i18n.js', 'assets/js/data/assistant-kb-es.js', 'assets/js/data/assistant-kb-fr.js',
+  'assets/js/features/surah-picker.js', 'assets/js/features/global-player.js', 'assets/js/data/translations-redesign.js', 'assets/img/icons.svg',
   'about.html', 'assets/js/about.js', 'assets/js/data/about-media.js', 'assets/video/about/al-aqsa-courtyard-poster.webp',
 ];
 
