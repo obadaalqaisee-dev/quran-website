@@ -381,3 +381,77 @@ describe('tajweed Mushaf', () => {
     await close(s);
   });
 });
+
+// ===================================================================== Quran tutor
+describe('Quran tutor', () => {
+  // Answer a quiz with the correct option (read from the module's state), checking the feedback.
+  async function passQuiz(page) {
+    for (let i = 0; i < 5; i += 1) {
+      const answer = await page.evaluate(async () => { const { _tutorState: s } = await import('./assets/js/features/tutor.js'); return s.quiz.questions[s.quiz.index].answer; });
+      await page.locator('.tutor-option').nth(answer).click();
+      assert.match(await page.textContent('.tutor-feedback'), /✓/);
+      await page.click('.tutor-quiz .btn-primary');
+    }
+  }
+
+  test('stages, a passed quiz completes the stage, progress persists; words come from the verified text', async () => {
+    const s = await open({ hash: '#/academy/tutor' });
+    const { page } = s;
+    await page.waitForSelector('#tutorStages .tutor-stage-btn');
+    assert.equal(await page.locator('#tutorStages .tutor-stage').count(), 8);
+    await page.waitForSelector('#tutorPanel:not([hidden]) .tutor-quiz');
+    assert.match(await page.textContent('#tutorPanelTitle'), /الحروف العربية/);
+    await passQuiz(page);
+    assert.match(await page.textContent('.tutor-result'), /أُنجزت/);
+    assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('tutorProgress')).stages.letters.done));
+    assert.equal(await page.locator('#tutorStages .tutor-stage.is-done').count(), 1);
+    // A wrong answer shows the right one; a failed quiz does not complete the stage and can be retried.
+    await page.click('[data-stage="joining"]');
+    await page.waitForSelector('.tutor-quiz .tutor-option');
+    for (let i = 0; i < 5; i += 1) {
+      const answer = await page.evaluate(async () => { const { _tutorState: st } = await import('./assets/js/features/tutor.js'); return st.quiz.questions[st.quiz.index].answer; });
+      await page.locator('.tutor-option').nth(1 - answer).click();
+      assert.match(await page.textContent('.tutor-feedback'), /الإجابة الصحيحة/);
+      await page.click('.tutor-quiz .btn-primary');
+    }
+    assert.match(await page.textContent('.tutor-result'), /أعد المحاولة/);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('tutorProgress')).stages.joining), undefined);
+    // Words: every displayed word is a word of the verified text.
+    const { AYAHS } = await import('./helpers.mjs');
+    const words = new Set(AYAHS.filter((a) => [1, 112, 113, 114].includes(a.surah)).flatMap((a) => a.text.split(' ')));
+    await page.click('[data-stage="words"]');
+    await page.waitForSelector('.tutor-quiz .tutor-display');
+    assert.ok(words.has(await page.textContent('.tutor-display')));
+    await page.reload();
+    await page.waitForSelector('#tutorStages .tutor-stage.is-done');
+    await close(s);
+  });
+
+  test('guided listening plays each ayah of al-Fatihah with the per-ayah recitation; practice and tajweed stages link the tools', async () => {
+    const s = await open({ hash: '#/academy/tutor' });
+    const { page } = s;
+    await page.waitForSelector('#tutorStages .tutor-stage-btn');
+    await page.click('[data-stage="listening"]');
+    await page.selectOption('#tutorTimes', '1');
+    await page.click('#tutorListenStart');
+    await page.waitForFunction(() => /cdn\.islamic\.network\/quran\/audio\/128\/ar\.alafasy\/1\.mp3$/.test(document.getElementById('tutorAudio').src));
+    await page.click('[data-stage="practice"]');
+    assert.match(await page.textContent('#tutorPanelBody'), /يقارن الكلمات فقط/);
+    await page.click('[data-stage="tajweed"]');
+    await page.click('#tutorPanelBody .btn-primary');
+    await page.waitForSelector('#readingText.tajweed-on .tj');
+    assert.equal(await page.evaluate(() => localStorage.getItem('tajweedMode')), '1');
+    await close(s);
+  });
+
+  test('the Quran Journey reading path opens the tutor', async () => {
+    const s = await open({ hash: '#/journey/read' });
+    const { page } = s;
+    const link = page.locator('button', { hasText: 'تدرّب مع المعلم القرآني' }).first();
+    await link.waitFor();
+    await link.click();
+    await page.waitForFunction(() => location.hash === '#/academy/tutor');
+    await page.waitForSelector('#tutorPanel:not([hidden])');
+    await close(s);
+  });
+});

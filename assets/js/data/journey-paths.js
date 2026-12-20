@@ -28,12 +28,14 @@ export const JOURNEY_PATHS = [
         title: s('الحروف العربية', 'The Arabic letters'),
         body: s('يُكتب القرآن بالحروف العربية الثمانية والعشرين، من اليمين إلى اليسار. تتغير صورة الحرف قليلًا حسب موضعه في الكلمة (أولها أو وسطها أو آخرها). تأمل الحروف وأسماءها، وردّدها بصوتك.',
           'The Quran is written with the 28 Arabic letters, from right to left. A letter’s shape changes slightly with its position in the word (beginning, middle or end). Look at the letters and their names, and say them aloud.'),
+        actions: [{ label: s('تدرّب مع المعلم القرآني', 'Practise with the Quran tutor'), do: { route: 'academy/tutor' } }],
       },
       {
         id: 'harakat', widget: 'harakat',
         title: s('الحركات والسكون والشدة', 'Vowel marks, sukun and shadda'),
         body: s('الحركات علامات صغيرة فوق الحرف أو تحته تبيّن كيف يُنطق: الفتحة والكسرة والضمة أصوات قصيرة، والسكون يعني أن الحرف بلا حركة، والشدة تعني أن الحرف مكرر (حرفان أولهما ساكن). وحروف المد الألف والواو والياء تطيل الصوت.',
           'Vowel marks are small signs above or below a letter that show how it is pronounced: fatha, kasra and damma are short vowels; sukun means the letter has no vowel; shadda means the letter is doubled. The letters alif, waw and ya can lengthen the sound (madd).'),
+        actions: [{ label: s('تمارين الحركات ووصل الحروف', 'Vowel and joining exercises'), do: { route: 'academy/tutor' } }],
       },
       {
         id: 'letters-quiz',

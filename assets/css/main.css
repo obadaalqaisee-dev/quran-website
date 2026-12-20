@@ -1582,3 +1582,35 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 .tajweed-explain { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface); border-inline-start: 3px solid var(--accent); }
 .tajweed-explain p[lang="ar"] { font-family: var(--font-quran); font-size: 1.15rem; }
 @media print { .tajweed-legend { display: none; } }
+
+/* 25. Quran tutor (features/tutor.js) */
+.tutor { margin-bottom: 24px; display: grid; gap: 12px; }
+.tutor-stages { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); counter-reset: none; }
+.tutor-stage-btn { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 64px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); text-align: start; }
+.tutor-stage-btn:hover { border-color: var(--primary); }
+.tutor-stage.is-next .tutor-stage-btn { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tutor-stage.is-open .tutor-stage-btn { background: var(--primary-soft); border-color: var(--primary); }
+.tutor-num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); font-weight: 800; }
+.tutor-stage.is-done .tutor-num { background: var(--success); color: #fff; }
+.tutor-stage-text { display: grid; line-height: 1.4; } .tutor-stage-text small { color: var(--muted); }
+.tutor-panel { padding: 14px; border-radius: var(--radius); background: var(--surface-2); display: grid; gap: 10px; }
+.tutor-panel h4 { font-family: var(--font-display); font-size: 1.25rem; color: var(--primary-strong); }
+.tutor-panel h4:focus { outline: none; }
+.tutor-quiz { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface); }
+.tutor-prompt { font-weight: 700; }
+.tutor-display { font-family: var(--font-quran); font-size: 2.6rem; line-height: 1.6; text-align: center; color: var(--quran); }
+.tutor-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tutor-option { min-width: 88px; min-height: 48px; font-size: 1.1rem; }
+.tutor-option.is-correct { background: var(--success); color: #fff; }
+.tutor-option.is-wrong { background: var(--danger); color: #fff; }
+.tutor-feedback { text-align: center; font-weight: 700; min-height: 1.5em; }
+.tutor-result { font-weight: 800; } .tutor-result.is-pass { color: var(--success); }
+.tutor-forms { border-collapse: collapse; width: 100%; max-width: 520px; text-align: center; }
+.tutor-forms th, .tutor-forms td { border: 1px solid var(--border); padding: 6px; }
+.tutor-forms td { font-family: var(--font-quran); font-size: 1.8rem; }
+.tutor-verses { display: grid; gap: 10px; padding-inline-start: 1.5rem; list-style: decimal; }
+.tutor-verse { font-family: var(--font-quran); font-size: 1.7rem; color: var(--quran); }
+.tutor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+.letter-cell { display: grid; place-items: center; padding: 6px; border-radius: 10px; background: var(--surface); text-align: center; }
+.letter-glyph { font-family: var(--font-quran); font-size: 1.9rem; line-height: 1.5; }

@@ -153,6 +153,7 @@
   <link rel="modulepreload" href="assets/js/features/hijri-calendar.js">
   <link rel="modulepreload" href="assets/js/features/ayah-card.js">
   <link rel="modulepreload" href="assets/js/features/tajweed.js">
+  <link rel="modulepreload" href="assets/js/features/tutor.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -891,6 +892,20 @@
           <h2 id="academyTitle" data-i18n="academy_title">🎓 الأكاديمية التعليمية الإسلامية</h2>
           <p data-i18n="academy_subtitle">دورات قصيرة لها أهداف واضحة ودروس مرتبة واختبارات، ويُحفظ تقدمك على هذا الجهاز.</p>
         </header>
+        <!-- «المعلم القرآني»: the interactive Quran tutor (features/tutor.js) -->
+        <section class="card tutor" id="tutorSection" aria-labelledby="tutorTitle" tabindex="-1">
+          <h3 class="card-title" id="tutorTitle"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#book"/></svg> <span data-i18n="tu_title">المعلّم القرآني: من الحروف إلى التلاوة</span></h3>
+          <p data-i18n="tu_intro">ثماني مراحل مرتبة لمن يبدأ تعلّم قراءة القرآن: الحروف، الحركات، وصل الحروف، قراءة كلمات من المصحف، قراءة آيات قصيرة، الاستماع والترديد، التدرّب على التسميع، ثم مدخل إلى التجويد. يمكنك إعادة أي تمرين متى شئت، ويُحفظ تقدمك على جهازك.</p>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="tutorProgressText"><span id="tutorProgressBar"></span></div>
+          <p class="small muted" id="tutorProgressText"></p>
+          <ol class="tutor-stages" id="tutorStages"></ol>
+          <div class="tutor-panel" id="tutorPanel" hidden>
+            <h4 id="tutorPanelTitle" tabindex="-1"></h4>
+            <div id="tutorPanelBody"></div>
+          </div>
+          <audio id="tutorAudio" preload="none" hidden></audio>
+          <p class="note" data-i18n="tu_disclaimer">التمارين تساعدك على التعرّف على الحروف والكلمات. أما التعرّف على الكلام في مختبر التسميع فيقارن الكلمات فقط ولا يقيّم أحكام التجويد أو مخارج الحروف؛ والتجويد يؤخذ بالتلقي من معلّم متقن.</p>
+        </section>
         <div id="courseGrid" class="course-grid"></div>
         <aside class="card academy-link">
           <p><strong data-i18n="academy_prayer_link_title">🕋 تعلم الصلاة الصحيحة</strong> — <span data-i18n="academy_prayer_link_desc">منهج الصلاة (18 درسًا) له صفحة خاصة الآن.</span></p>
