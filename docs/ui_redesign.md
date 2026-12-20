@@ -35,8 +35,8 @@ the reader, list and recently played; 320/390 px layouts). The existing mini-pla
 ## 2. Design tokens and themes
 
 `assets/css/main.css` §1: the palette moved from the «Al-Aqsa» sapphire to a manuscript-inspired one —
-deep emerald `#0f5c4a`/`#0b3b30`, warm ivory surfaces `#f5f1e8`/`#fffdf7`, muted gold `#b08d3c` used sparingly;
-dark mode in deep green-charcoal (`#0d1513`, `#121d1a`, never pure black) with a soft turquoise-emerald primary.
+deep lapis blue `#1f4e96`/`#102a5c` (replaced the first emerald version at the owner’s request), warm ivory surfaces `#f5f1e8`/`#fffdf7`, muted gold `#b08d3c` used sparingly;
+dark mode in deep midnight blue (`#0b1120`, `#111a2e`, never pure black) with a soft sky-blue primary.
 Every text pair still passes `tests/unit/contrast.test.mjs` (WCAG AA, Quran text AAA) in both themes; axe-core
 reports no WCAG 2.1 A/AA violation (home, light and dark). Theme switching and the `theme` key are unchanged.
 The backdrop artwork, `theme-color` metas and the manifest colours follow the palette (the manifest test's expected

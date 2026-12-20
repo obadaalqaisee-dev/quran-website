@@ -17,6 +17,6 @@ test('wrapping keeps every character of every ayah, in order, for any width', ()
 });
 
 test('themes and sizes are defined', () => {
-  assert.deepEqual(Object.keys(THEMES), ['emerald', 'ivory', 'night', 'sand']);
+  assert.deepEqual(Object.keys(THEMES), ['lapis', 'ivory', 'night', 'sand']);
   assert.deepEqual(SIZES.square, [1080, 1080]);
 });

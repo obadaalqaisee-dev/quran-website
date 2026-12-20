@@ -87,7 +87,7 @@ test('every tajweed colour has ≥ 3:1 contrast (large text) on every reading su
   assert.deepEqual(Object.keys(light).sort(), [...RULES].sort());
   assert.deepEqual(Object.keys(dark).sort(), [...RULES].sort());
   for (const [rule, colour] of Object.entries(light)) for (const bg of ['#fffdf7', '#fbf6e8', '#f1e3c6']) assert.ok(ratio(colour, bg) >= 3, `${rule} ${colour} on ${bg}: ${ratio(colour, bg).toFixed(2)}`);
-  for (const [rule, colour] of Object.entries(dark)) for (const bg of ['#121d1a', '#0d1513']) assert.ok(ratio(colour, bg) >= 3, `${rule} ${colour} on ${bg}`);
+  for (const [rule, colour] of Object.entries(dark)) for (const bg of ['#111a2e', '#0b1120']) assert.ok(ratio(colour, bg) >= 3, `${rule} ${colour} on ${bg}`);
 });
 
 test('every rule has a name and an explanation in the four languages', async () => {

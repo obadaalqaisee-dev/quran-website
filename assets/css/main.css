@@ -17,8 +17,9 @@
 @font-face { font-family: "Cairo"; font-style: normal; font-display: swap; font-weight: 200 1000; src: url("../fonts/cairo-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
 /* 1. Design tokens ---------------------------------------------------------
-   Identity (redesign, «Mushaf» palette): deep emerald of manuscript illumination, warm ivory reading surfaces,
-   muted gold used sparingly; dark mode in deep green-charcoal (never pure black). The previous «Al-Aqsa»
+   Identity («Lapis» palette, 2026-12-20): deep lapis blue of Islamic tilework and manuscript illumination, warm
+   ivory reading surfaces, muted gold used sparingly; dark mode in deep midnight blue (never pure black).
+   (It replaced the short-lived emerald palette at the owner's request.) The previous «Al-Aqsa»
    sapphire palette is recorded in docs/ui_redesign.md.
    Amiri for Quranic and editorial headings, Cairo for the interface. Every text pair is checked
    for WCAG contrast by tests/unit/contrast.test.mjs (both themes). */
@@ -27,33 +28,33 @@
   --surface: #fffdf7;
   --surface-2: #f0eadc;
   --surface-3: #e5dcc8;
-  --text: #1b2420;
-  --muted: #4f5a54;
-  --primary: #0f5c4a;
-  --primary-strong: #0a3f33;
-  --primary-soft: #e0efe8;
+  --text: #1a2230;
+  --muted: #4f5868;
+  --primary: #1f4e96;
+  --primary-strong: #14336b;
+  --primary-soft: #e3ebf7;
   --on-primary: #ffffff;
   --accent: #b08d3c;          /* muted gold — decorative and large text */
   --accent-text: #7a5a1e;     /* gold for text on light surfaces (AA) */
   --accent-on-dark: #e6c98a;  /* gold for small text on the dark sapphire header (AA) */
   --on-accent: #1c1c1c;
   --border: #ddd3bf;
-  --ring: #1f7a63;
-  --quran: #14201b;
+  --ring: #2f63b5;
+  --quran: #141c2a;
   --highlight: rgba(184, 146, 63, 0.22);
   --danger: #b42318;
   --success: #127a4b;
   --warn-bg: #fbefd2;
-  --header-bg: #0b3b30;
-  --header-bg-2: #0f5c4a;
+  --header-bg: #102a5c;
+  --header-bg-2: #1f4e96;
   --header-text: #ffffff;
-  --hero-overlay: linear-gradient(180deg, rgba(6, 30, 24, 0.52), rgba(6, 30, 24, 0.84));
-  --player-bg: linear-gradient(135deg, #0b3b30, #0f5c4a 60%, #17705b);
-  --footer-bg: #072a22;
+  --hero-overlay: linear-gradient(180deg, rgba(6, 18, 42, 0.52), rgba(6, 18, 42, 0.84));
+  --player-bg: linear-gradient(135deg, #102a5c, #1f4e96 60%, #2a5fae);
+  --footer-bg: #0a1d42;
   --pattern: url("../img/pattern.svg");
   --backdrop: url("../img/backdrop.svg");
-  --shadow-sm: 0 1px 2px rgba(11, 59, 48, 0.06), 0 2px 8px rgba(11, 59, 48, 0.05);
-  --shadow: 0 12px 32px rgba(11, 59, 48, 0.10);
+  --shadow-sm: 0 1px 2px rgba(16, 42, 92, 0.06), 0 2px 8px rgba(16, 42, 92, 0.05);
+  --shadow: 0 12px 32px rgba(16, 42, 92, 0.10);
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 24px;
@@ -67,31 +68,31 @@
 }
 
 :root.dark-mode {
-  --bg: #0d1513;
-  --surface: #121d1a;
-  --surface-2: #182723;
-  --surface-3: #20332e;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #17233b;
+  --surface-3: #1e2d4a;
   --text: #ece6d8;
-  --muted: #a9b5ae;
-  --primary: #6fd1b0;
-  --primary-strong: #a3e6cf;
-  --primary-soft: #173a31;
-  --on-primary: #062019;
+  --muted: #a9b4c6;
+  --primary: #8db4f2;
+  --primary-strong: #b7d0f8;
+  --primary-soft: #1a2f52;
+  --on-primary: #06142c;
   --accent: #d4b46a;
   --accent-text: #e0c27f;
   --accent-on-dark: #e8c97f;
-  --border: #24372f;
-  --ring: #a3e6cf;
+  --border: #263753;
+  --ring: #b7d0f8;
   --quran: #f3eee0;
   --highlight: rgba(216, 180, 106, 0.22);
   --danger: #f97066;
   --success: #4ade80;
   --warn-bg: #3a2f14;
-  --header-bg: #08110f;
-  --header-bg-2: #0f211c;
-  --hero-overlay: linear-gradient(180deg, rgba(3, 10, 8, 0.6), rgba(3, 10, 8, 0.88));
-  --player-bg: linear-gradient(135deg, #08110f, #0f211c 60%, #143029);
-  --footer-bg: #050b0a;
+  --header-bg: #070d1a;
+  --header-bg-2: #0f1a33;
+  --hero-overlay: linear-gradient(180deg, rgba(3, 7, 16, 0.6), rgba(3, 7, 16, 0.88));
+  --player-bg: linear-gradient(135deg, #070d1a, #0f1a33 60%, #16264a);
+  --footer-bg: #050a14;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
@@ -475,7 +476,7 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary)
 .rosary-circle {
   display: grid; place-items: center; width: 200px; height: 200px; margin: 24px auto; border-radius: 50%;
   background: var(--player-bg); color: #fff; font-size: 3.6rem; font-weight: 800; font-variant-numeric: tabular-nums;
-  box-shadow: 0 10px 30px rgba(11, 59, 48, 0.32); user-select: none; touch-action: manipulation; transition: transform .08s;
+  box-shadow: 0 10px 30px rgba(16, 42, 92, 0.32); user-select: none; touch-action: manipulation; transition: transform .08s;
 }
 .rosary-circle:active { transform: scale(.93); }
 .search-results { display: grid; gap: 10px; }
@@ -758,7 +759,7 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
 .reading-box.reading-theme--night .basmala, .reading-box.reading-theme--night .surah-label { color: #a9d0f6; }
 .reading-box.reading-theme--paper .surah-name, .reading-box.reading-theme--sepia .surah-name { color: #6b4e17; }
 .reading-box.reading-theme--paper .basmala, .reading-box.reading-theme--paper .surah-label,
-.reading-box.reading-theme--sepia .basmala, .reading-box.reading-theme--sepia .surah-label { color: #0b3b30; }
+.reading-box.reading-theme--sepia .basmala, .reading-box.reading-theme--sepia .surah-label { color: #102a5c; }
 .reading-box.reading-theme--paper .ayah-number, .reading-box.reading-theme--sepia .ayah-number { color: #6b4e17; }
 
 /* Player additions */
@@ -787,7 +788,7 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
   .site-header { padding-top: env(safe-area-inset-top); }
   .app-splash {
     position: fixed; inset: 0; z-index: 6000; display: grid; place-items: center; align-content: center; gap: 14px;
-    background: #0b3b30 var(--backdrop) center / cover; color: #fff; text-align: center; pointer-events: none;
+    background: #102a5c var(--backdrop) center / cover; color: #fff; text-align: center; pointer-events: none;
     animation: splash-out .45s ease 2.5s forwards; /* never stays, even if scripts fail */
   }
   .app-splash img { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4); }
@@ -875,7 +876,7 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
 .nasheed-line { font-family: var(--font-quran); font-size: 1.3rem; line-height: 1.9; color: var(--quran); }
 .nasheed-start {
   justify-self: center; min-height: 56px; padding: 10px 28px; border-radius: 999px; font-weight: 800; font-size: 1.1rem;
-  background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px rgba(11, 59, 48, 0.32); animation: nasheed-pulse 1.6s ease-in-out infinite;
+  background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px rgba(16, 42, 92, 0.32); animation: nasheed-pulse 1.6s ease-in-out infinite;
 }
 @keyframes nasheed-pulse { 50% { transform: scale(1.04); } }
 .nasheed-player { display: flex; align-items: center; gap: 14px; }
@@ -1543,8 +1544,8 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
   --tj-madd_2: #fbbf24; --tj-madd_246: #fb923c; --tj-madd_muttasil: #f87171; --tj-madd_6: #fda4af;
   --tj-qalqalah: #93c5fd; --tj-hamzat_wasl: #a8a29e; --tj-lam_shamsiyyah: #b8ada0; --tj-silent: #9c9792;
 }
-.reading-box.reading-theme--night { background: #0d1513; --surface-2: #182723; --border: #24372f; }
-.reading-box.reading-theme--night .basmala, .reading-box.reading-theme--night .surah-label { color: #a3e6cf; }
+.reading-box.reading-theme--night { background: #0b1120; --surface-2: #17233b; --border: #263753; }
+.reading-box.reading-theme--night .basmala, .reading-box.reading-theme--night .surah-label { color: #b7d0f8; }
 .tajweed-on .tj-ghunnah { color: var(--tj-ghunnah); } .tajweed-on .tj-ikhfa { color: var(--tj-ikhfa); }
 .tajweed-on .tj-ikhfa_shafawi { color: var(--tj-ikhfa_shafawi); } .tajweed-on .tj-iqlab { color: var(--tj-iqlab); }
 .tajweed-on .tj-idgham_ghunnah { color: var(--tj-idgham_ghunnah); } .tajweed-on .tj-idgham_no_ghunnah { color: var(--tj-idgham_no_ghunnah); }
@@ -1619,7 +1620,7 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
    plain reading surface; nothing decorative is behind the Mushaf text (.reading-box keeps its own surface). */
 :root {
   --atmos:
-    radial-gradient(1100px 560px at 88% -10%, rgba(15, 92, 74, 0.13), transparent 66%),
+    radial-gradient(1100px 560px at 88% -10%, rgba(31, 78, 150, 0.13), transparent 66%),
     radial-gradient(900px 640px at -5% 108%, rgba(176, 141, 60, 0.14), transparent 62%),
     radial-gradient(700px 420px at 40% 45%, rgba(255, 253, 247, 0.55), transparent 70%),
     linear-gradient(180deg, #f8f4eb 0%, #f2ecdf 55%, #efe7d6 100%);
@@ -1627,9 +1628,9 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 }
 :root.dark-mode {
   --atmos:
-    radial-gradient(1100px 560px at 88% -10%, rgba(111, 209, 176, 0.09), transparent 66%),
+    radial-gradient(1100px 560px at 88% -10%, rgba(141, 180, 242, 0.09), transparent 66%),
     radial-gradient(900px 640px at -5% 108%, rgba(212, 180, 106, 0.07), transparent 62%),
-    linear-gradient(180deg, #0f1916 0%, #0c1412 60%, #0a110f 100%);
+    linear-gradient(180deg, #0e1528 0%, #0b1222 60%, #090f1c 100%);
   --lattice-veil: 94%;
 }
 body { background: var(--atmos); background-attachment: fixed; background-color: var(--bg); }
