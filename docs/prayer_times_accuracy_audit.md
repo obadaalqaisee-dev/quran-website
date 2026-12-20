@@ -42,7 +42,17 @@ verified in this environment.
 * **Clock:** `Asia/Amman`. Jordan has used UTC+3 all year since October 2022 (no daylight saving). The site never
   hard-codes an offset: offsets come from the browser's time-zone database, so the change is handled
   (unit test: 2026 → UTC+3 in January and July; January 2021 → UTC+2, one hour earlier on the clock).
-* **Convention (as publicly described, not verified here):** Fajr and Isha at 18° below the horizon, standard Asr
+* **What aladhan.com method 23 is (verified 2026-12-20 from `GET /v1/methods`):** Fajr 18°, Isha 18°,
+  **Maghrib = sunset + 5 minutes**, standard Asr. The on-device calculation did not model the +5 min at first
+  (its Maghrib would have been 5 minutes early in the fallback); fixed (`maghribMinutes: 5`).
+* **Independent check of method 23 (done):** 36 responses of api.aladhan.com (Amman, Irbid, Aqaba; one date per month of
+  2026; recorded in `tests/fixtures/aladhan-jordan-method23-2026.json`) compared with the on-device calculation with
+  the same parameters: of 216 times, **186 identical, 29 at ±1 minute, 1 at 2 minutes** (Asr) — rounding and
+  solar-model differences only; every response used `Asia/Amman`, and Maghrib − sunset = 5 min in all 36. This
+  confirms the service applies the documented convention for the right place, day and clock. It does **not** confirm
+  that the convention reproduces the Ministry's printed timetable (next point). Unit test:
+  `Jordan: the on-device method-23 calculation agrees with aladhan.com method 23`.
+* **Convention of the Ministry (as publicly described, not verified here):** Fajr and Isha at 18° below the horizon, standard Asr
   (shadow = object + noon shadow), Dhuhr after the transit. The Ministry's printed timetable is also described as
   using **local horizon allowances per zone and minute margins** that a generic 18°/18° calculation does not
   reproduce; differences of 1–3 minutes at sunrise/Maghrib between a generic calculation and the printed table are
@@ -53,10 +63,10 @@ verified in this environment.
 
 ### Official comparison — status: **not completed**
 
-* The authoritative reference is the timetable of the Jordanian Ministry of Awqaf (awqaf.gov.jo). Neither
-  `www.awqaf.gov.jo` nor `api.aladhan.com` is reachable from the environment this work was done in (the network
-  proxy refuses both hosts), so **no comparison of the site's times with the official Jordanian timetable has been
-  performed**, and the site does **not** claim that its times are officially verified.
+* The authoritative reference is the timetable of the Jordanian Ministry of Awqaf (awqaf.gov.jo), which is not
+  reachable from the environment this work was done in, so **no comparison of the site's times with the official
+  Jordanian timetable has been performed**, and the site does **not** claim that its times are officially verified.
+  (aladhan.com became reachable later in the session; see the method-23 check above.)
 * A third-party open-source library (*mihrab-methods*, MPL-2.0) publishes a per-zone model of the Ministry's 2026
   timetable and claims zero differences against it. Running that downloaded code was not permitted in this
   environment, so it was **not** used, neither in the site nor in the tests; it is mentioned only as a possible
@@ -93,8 +103,9 @@ These reference values are astronomical facts checkable independently — none i
 
 ## 6. Remaining limitations
 
-1. No official Jordanian comparison yet (§3). Until it is done, method 23 may differ from the Ministry's table by
-   a minute or more at some times.
+1. No official Jordanian comparison yet (§3). Method 23 is confirmed to be applied as documented (18°/18°, Maghrib
+   +5 min), but whether that equals the Ministry's printed minutes is unverified; differences of a minute or more at
+   some times are possible.
 2. Notifications fire only while the site is open (or installed and active): there is no push server. This is
    stated on the page.
 3. Methods with seasonal or Ramadan rules (Umm al-Qura Ramadan Isha, Moonsighting Committee) are reproduced only

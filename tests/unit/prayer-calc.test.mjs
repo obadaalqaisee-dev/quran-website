@@ -141,3 +141,26 @@ test('location helpers: Jordanian cities, nearest place for a GPS position, save
   assert.ok(!others.some((p) => p.country === 'JO'));
   assert.equal(new Set(others.map((p) => p.id)).size, others.length);
 });
+
+test('Jordan: the on-device method-23 calculation agrees with aladhan.com method 23 (36 recorded samples, 2026)', async () => {
+  // tests/fixtures/aladhan-jordan-method23-2026.json: responses of api.aladhan.com retrieved on 2026-12-20 for Amman,
+  // Irbid and Aqaba, one date per month. A third-party reference, not the Ministry's official timetable.
+  // Tolerance: 2 minutes = the two models' independent rounding to the minute plus their solar-position differences
+  // (observed: 186 of 216 times identical, 29 at ±1 min, 1 at 2 min).
+  const { readFileSync } = await import('node:fs');
+  const ref = JSON.parse(readFileSync(new URL('../fixtures/aladhan-jordan-method23-2026.json', import.meta.url), 'utf8'));
+  assert.equal(ref.samples.length, 36);
+  let identical = 0;
+  for (const s of ref.samples) {
+    assert.equal(s.timezone, 'Asia/Amman', `${s.city} ${s.date}`);
+    const [year, month, day] = s.date.split('-').map(Number);
+    const local = prayerTimesFor({ latitude: s.latitude, longitude: s.longitude, zone: 'Asia/Amman', date: { year, month, day }, method: 23 }).timings;
+    assert.equal(mins(s.timings.Maghrib) - mins(s.timings.Sunset), 5, 'method 23: Maghrib = sunset + 5 min');
+    for (const k of ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
+      const diff = Math.abs(mins(s.timings[k]) - mins(local[k]));
+      assert.ok(diff <= 2, `${s.city} ${s.date} ${k}: aladhan ${s.timings[k]} vs local ${local[k]}`);
+      if (diff === 0) identical += 1;
+    }
+  }
+  assert.ok(identical >= 180, `identical ${identical}/216`);
+});

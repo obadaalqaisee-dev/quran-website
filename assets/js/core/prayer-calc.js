@@ -48,7 +48,7 @@ export const CONVENTIONS = Object.freeze({
   20: { fajr: 20, isha: 18 }, // KEMENAG (Indonesia)
   21: { fajr: 19, isha: 17, approx: true }, // Morocco — applies its own minute margins
   22: { fajr: 18, isha: 17.5, approx: true }, // Comunidade Islâmica de Lisboa
-  23: { fajr: 18, isha: 18, approx: true }, // Ministry of Awqaf, Jordan — the ministry's timetable adds local horizon allowances
+  23: { fajr: 18, isha: 18, maghribMinutes: 5 }, // Ministry of Awqaf, Jordan — as aladhan.com defines method 23 (Maghrib = sunset + 5 min)
 });
 
 export const conventionFor = (method) => CONVENTIONS[method] ?? CONVENTIONS[3];
@@ -103,7 +103,7 @@ function utcHours(year, month, day, lat, lng, conv, school) {
     const factor = school === 1 ? 2 : 1;
     return angleTime(-acot(factor + tan(Math.abs(lat - declination))), h, false);
   }, dhuhr + 3);
-  const maghrib = conv.maghrib ? refine((h) => angleTime(conv.maghrib, h, false), sunset) : sunset;
+  const maghrib = conv.maghrib ? refine((h) => angleTime(conv.maghrib, h, false), sunset) : sunset + (conv.maghribMinutes || 0) / 60;
   const isha = conv.ishaMinutes ? maghrib + conv.ishaMinutes / 60 : refine((h) => angleTime(conv.isha, h, false), dhuhr + 7);
   return { fajr, sunrise, dhuhr, asr, maghrib, isha, sunset };
 }
@@ -187,7 +187,7 @@ export function validTimings(timings) {
  */
 export function crossCheck(serviceTimings, local, { method = 3, limit = 10 } = {}) {
   const keys = ['Sunrise', 'Dhuhr', 'Asr'];
-  if (!conventionFor(method).maghrib) keys.push('Maghrib');
+  if (!conventionFor(method).maghrib) keys.push('Maghrib'); // (a fixed Maghrib offset is modelled, so it is comparable)
   let worst = { key: null, minutes: 0 };
   for (const key of keys) {
     if (!serviceTimings?.[key] || !local?.[key]) continue;
