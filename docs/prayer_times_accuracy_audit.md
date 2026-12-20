@@ -67,6 +67,9 @@ verified in this environment.
   reachable from the environment this work was done in, so **no comparison of the site's times with the official
   Jordanian timetable has been performed**, and the site does **not** claim that its times are officially verified.
   (aladhan.com became reachable later in the session; see the method-23 check above.)
+  After `www.awqaf.gov.jo` was allowed, two attempts (2026-12-20) ended with the connection reset by the remote side
+  (no proxy error), so the official timetable still could not be retrieved from this environment. The comparison
+  must be done from a network the Ministry's site accepts (e.g. from Jordan), following the procedure below.
 * A third-party open-source library (*mihrab-methods*, MPL-2.0) publishes a per-zone model of the Ministry's 2026
   timetable and claims zero differences against it. Running that downloaded code was not permitted in this
   environment, so it was **not** used, neither in the site nor in the tests; it is mentioned only as a possible
