@@ -683,7 +683,7 @@ describe('languages and theme', () => {
     await page.click('#themeToggle');
     assert.ok(await page.evaluate(() => document.documentElement.classList.contains('dark-mode')));
     assert.equal(await page.evaluate(() => localStorage.getItem('theme')), 'dark');
-    assert.equal(await page.textContent('#themeToggle .theme-icon'), '☀️');
+    assert.equal(await page.getAttribute('#themeToggle .theme-icon', 'data-icon'), 'sun'); // SVG icon set (redesign): sun in dark mode
     await page.reload();
     assert.ok(await page.evaluate(() => document.documentElement.classList.contains('dark-mode')));
     await close(s);

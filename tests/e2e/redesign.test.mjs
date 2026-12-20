@@ -455,3 +455,32 @@ describe('Quran tutor', () => {
     await close(s);
   });
 });
+
+// ===================================================================== sidebar and icons
+describe('sidebar and icon system', () => {
+  test('five groups, one SVG icon per entry, no emoji icons; every destination reachable; new entries work', async () => {
+    const s = await open();
+    const { page } = s;
+    assert.deepEqual(await page.locator('.side-group').evaluateAll((g) => g.map((x) => x.dataset.group)), ['quran', 'learn', 'worship', 'me', 'more']);
+    const entries = await page.locator('.sidebar .side-link').evaluateAll((links) => links.map((l) => ({
+      route: l.dataset.route || l.dataset.open || l.getAttribute('href'), svg: l.querySelectorAll('svg.side-ico use').length,
+      emoji: /\p{Extended_Pictographic}/u.test(l.textContent),
+    })));
+    assert.equal(entries.length, 30);
+    for (const e of entries) { assert.equal(e.svg, 1, `${e.route}: one icon`); assert.equal(e.emoji, false, `${e.route}: no emoji`); }
+    for (const route of ['home', 'journey', 'assistant', 'quran', 'read', 'tafsir', 'audio', 'favorites', 'memorize', 'memorize/plan', 'academy', 'learn-prayer', 'learn-prayer/wudu', 'islam', 'prayer', 'adhkar', 'tasbih', 'journey/reminders', 'progress', 'notes', 'profile', 'settings']) {
+      assert.ok(entries.some((e) => e.route === route), `${route} still in the sidebar`);
+    }
+    for (const target of ['ayahSearchModal', 'islamicSearchModal', 'contactModal', 'donateModal', 'loginModal', 'about.html']) assert.ok(entries.some((e) => e.route === target), target);
+    await page.click('.side-link[data-route="academy/tutor"]');
+    await page.waitForSelector('#tutorPanel:not([hidden])');
+    assert.equal(await page.getAttribute('.side-link[data-route="academy/tutor"]', 'aria-current'), 'page');
+    await page.click('.side-link[data-route="prayer/qibla"]');
+    await page.waitForFunction(() => { const r = document.getElementById('qiblaSection').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+    // Header: SVG icons, the theme icon follows the theme.
+    assert.equal(await page.locator('.site-header .header-bar svg.ico').count() >= 4, true);
+    await page.click('#themeToggle');
+    assert.equal(await page.getAttribute('#themeToggle .theme-icon', 'data-icon'), 'sun');
+    await close(s);
+  });
+});

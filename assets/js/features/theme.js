@@ -9,7 +9,9 @@ export function initTheme() {
 
   const render = () => {
     const dark = root.classList.contains('dark-mode');
-    icon.textContent = dark ? '☀️' : '🌙';
+    // SVG icon from the site's sprite: a sun in dark mode (switch to light), a moon in light mode.
+    icon.querySelector('use')?.setAttribute('href', `assets/img/icons.svg#${dark ? 'sun' : 'moon'}`);
+    icon.dataset.icon = dark ? 'sun' : 'moon';
     button.setAttribute('aria-pressed', String(dark));
   };
 
