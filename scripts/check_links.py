@@ -27,11 +27,32 @@ DATA = ROOT / "backend" / "app" / "data"
 AGENT = "quran-website-link-check/1.0"
 
 
+# Not links: API base prefixes (their real endpoints are checked below) and the analytics loader's template.
+NOT_LINKS = {
+    "https://api.aladhan.com/v1", "https://api.alquran.cloud/v1", "https://www.mp3quran.net/api/v3",
+    "https://www.googletagmanager.com/gtag/js?id=",
+}
+
+
 def collect() -> list[tuple[str, str]]:
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
     urls: list[tuple[str, str]] = []
-    for url in sorted(set(re.findall(r'href="(https://[^"]+)"', html))):
-        urls.append(("index.html", url.replace("&amp;", "&")))
+    seen: set[str] = set()
+    # Links in the pages, and every https URL written in the site's scripts (data modules: videos, artwork, sources).
+    # API endpoints with placeholders (${...}) and bare origins used as API bases are skipped here; the APIs are
+    # checked below with real requests.
+    pages = [ROOT / "index.html", ROOT / "about.html", ROOT / "404.html"]
+    sources = [*pages, *sorted((ROOT / "assets" / "js").rglob("*.js"))]
+    for path in sources:
+        text = path.read_text(encoding="utf-8")
+        in_js = r"[\'\"`](https://[^\'\"`\s]+)[\'\"`]"
+        pattern = r'href="(https://[^"]+)"' if path.suffix == ".html" else in_js
+        for url in sorted(set(re.findall(pattern, text))):
+            url = url.replace("&amp;", "&")
+            bare_origin = path.suffix == ".js" and re.fullmatch(r"https://[^/]+/?", url)
+            if "${" in url or url in NOT_LINKS or url in seen or bare_origin:
+                continue
+            seen.add(url)
+            urls.append((str(path.relative_to(ROOT)), url))
     for r in json.loads((DATA / "learning_resources.json").read_text(encoding="utf-8"))["resources"]:
         urls.append((f"resource:{r['id']} ({r['status']})", r["url"]))
     for r in json.loads((DATA / "reciters.json").read_text(encoding="utf-8")):
@@ -44,6 +65,17 @@ def collect() -> list[tuple[str, str]]:
         ("api", "https://www.mp3quran.net/api/v3/reciters?language=ar&reciter=51"),
     ]
     return urls
+
+
+def unsafe_blank_links() -> list[str]:
+    """Links that open a new tab must carry rel="noopener noreferrer" (static check, no network)."""
+    bad = []
+    for path in (ROOT / "index.html", ROOT / "about.html", ROOT / "404.html"):
+        for tag in re.findall(r"<a\b[^>]*>", path.read_text(encoding="utf-8")):
+            rel = re.search(r'rel="([^"]*)"', tag)
+            if 'target="_blank"' in tag and not (rel and {"noopener", "noreferrer"} <= set(rel.group(1).split())):
+                bad.append(f"{path.name}: {tag[:120]}")
+    return bad
 
 
 def check(item: tuple[str, str], timeout: float) -> dict:
@@ -74,9 +106,12 @@ def main() -> int:
     for r in results:
         print(f"{'OK  ' if r['ok'] else 'FAIL'} {r['status'] or '---'} {r['origin']}: {r['url']}" + (f"  ({r.get('error')})" if r.get("error") else ""))
     print(f"\n{len(results) - len(failed)}/{len(results)} reachable")
+    unsafe = unsafe_blank_links()
+    for tag in unsafe:
+        print(f"UNSAFE target=_blank without rel=\"noopener noreferrer\": {tag}")
     if args.json:
         args.json.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-    return 1 if failed else 0
+    return 1 if failed or unsafe else 0
 
 
 if __name__ == "__main__":
