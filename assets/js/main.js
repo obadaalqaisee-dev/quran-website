@@ -36,7 +36,8 @@ import { initGlobalPlayer } from './features/global-player.js';
 import { initQibla } from './features/qibla.js';
 import { initHijriCalendar } from './features/hijri-calendar.js';
 import { initAyahCard, openAyahCard } from './features/ayah-card.js';
-import { activeAyah } from './features/reader.js';
+import { _readerState, activeAyah } from './features/reader.js';
+import { initTajweed } from './features/tajweed.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
 import { askAssistant } from './features/assistant.js';
 import { openTasbeeh } from './features/adhkar.js';
@@ -144,6 +145,7 @@ function boot() {
   safely('initGlobalPlayer', () => initGlobalPlayer());
   safely('initQibla', () => initQibla());
   safely('initHijriCalendar', () => initHijriCalendar());
+  safely('initTajweed', () => initTajweed({ getAyahs: () => _readerState.ayahs }));
   safely('initAyahCard', () => {
     initAyahCard();
     document.getElementById('ayahCardBtn')?.addEventListener('click', () => openAyahCard(activeAyah()));

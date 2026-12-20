@@ -152,6 +152,7 @@
   <link rel="modulepreload" href="assets/js/features/qibla.js">
   <link rel="modulepreload" href="assets/js/features/hijri-calendar.js">
   <link rel="modulepreload" href="assets/js/features/ayah-card.js">
+  <link rel="modulepreload" href="assets/js/features/tajweed.js">
   <script src="assets/js/analytics.js" async></script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -497,6 +498,10 @@
               <button type="button" class="icon-btn" id="fontSmaller" data-i18n-aria-label="font_smaller" aria-label="تصغير الخط">A−</button>
               <button type="button" class="icon-btn" id="fontLarger" data-i18n-aria-label="font_larger" aria-label="تكبير الخط">A+</button>
             </div>
+            <label class="toggle tajweed-toggle">
+              <input type="checkbox" id="tajweedToggle">
+              <span data-i18n="tj_toggle">ألوان التجويد</span>
+            </label>
             <details class="reader-tools">
             <summary data-i18n="reader_tools">🧭 أدوات القراءة والتنقل</summary>
             <div class="reader-tools-body">
@@ -539,6 +544,18 @@
             </fieldset>
             </div>
             </details>
+            <section class="tajweed-legend" id="tajweedLegend" hidden aria-labelledby="tajweedLegendTitle">
+              <h4 id="tajweedLegendTitle" data-i18n="tj_legend">دليل ألوان التجويد — اضغط على حكم لإبرازه وقراءة شرحه</h4>
+              <ul class="tajweed-keys" id="tajweedLegendList"></ul>
+              <p class="small muted" id="tajweedStatus" role="status"></p>
+              <div class="tajweed-explain" id="tajweedExplain" hidden aria-live="polite">
+                <strong id="tajweedExplainTitle"></strong>
+                <p id="tajweedExplainText"></p>
+                <p class="small" id="tajweedExplainExample" lang="ar"></p>
+                <p class="small muted" id="tajweedExplainCount"></p>
+              </div>
+              <p class="small muted" data-i18n="tj_source_note">التلوين طبقة منفصلة فوق النص العثماني الموثّق ولا يغيّر حرفًا منه. مصدر الأحكام: نسخة «القرآن المجوّد» في alquran.cloud بعد نقلها آليًا إلى النص الموثّق والتحقق منها؛ قد لا يُلوَّن بعض المواضع (نحو 5٪) لتعذّر نقلها بأمان. الإظهار لا يُلوَّن لأنه الأصل في النطق. هذا عون على القراءة ولا يغني عن التلقي من معلّم متقن.</p>
+            </section>
             <p class="hint" data-i18n="ayah_loop_hint">* اضغط على أي آية للاستماع وإظهار التفسير والترجمة المعتمدة.</p>
             <audio id="ayahPlayer" preload="none" hidden></audio>
           </div>

@@ -15,7 +15,7 @@ const MAX_VALUE = 2 * 1024 * 1024;
 /** Every key a backup may contain: every key the site defines (original, evolution and innovation keys). */
 export const BACKUP_KEYS = Object.freeze([...new Set(Object.values(KEYS))]);
 // Keys whose value is a plain string (not JSON). Everything else must parse as JSON before it is restored.
-const STRING_KEYS = new Set([KEYS.theme, KEYS.lang, KEYS.reciter, KEYS.speed, KEYS.labMode, KEYS.micDevice, KEYS.readingTheme, KEYS.notify, KEYS.rosary, KEYS.fontScale, KEYS.nasheedVolume, KEYS.playerVolume]);
+const STRING_KEYS = new Set([KEYS.theme, KEYS.lang, KEYS.reciter, KEYS.speed, KEYS.labMode, KEYS.micDevice, KEYS.readingTheme, KEYS.notify, KEYS.rosary, KEYS.fontScale, KEYS.nasheedVolume, KEYS.playerVolume, KEYS.tajweed]);
 
 /** Build the backup object from a Storage-like object (localStorage in the browser). */
 export function buildBackup(storage, now = new Date()) {

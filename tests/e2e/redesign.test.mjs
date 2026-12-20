@@ -342,3 +342,42 @@ describe('ayah sharing card', () => {
     await close(s);
   });
 });
+
+// ===================================================================== tajweed Mushaf
+describe('tajweed Mushaf', () => {
+  test('colouring is a layer: the text of every ayah is identical on and off; remembered; legend explains with a real example', async () => {
+    const s = await open({ hash: '#/quran/2' });
+    const { page } = s;
+    await page.waitForSelector('#ayah-285');
+    const plain = await page.locator('#readingText .ayah-span').allTextContents();
+    await page.check('#tajweedToggle');
+    await page.waitForSelector('#readingText.tajweed-on .tj');
+    assert.deepEqual(await page.locator('#readingText .ayah-span').allTextContents(), plain, 'not one character changed');
+    assert.ok(await page.locator('#readingText .tj').count() > 1000);
+    assert.equal(await page.evaluate(() => localStorage.getItem('tajweedMode')), '1');
+    await page.click('.tj-key-qalqalah');
+    assert.match(await page.textContent('#tajweedExplainTitle'), /القلقلة/);
+    assert.match(await page.textContent('#tajweedExplainExample'), /الآية \d+/);
+    // Another surah keeps the mode; Al-Fatihah keeps its Basmala as ayah 1.
+    await page.goto(`${site.url}#/quran/1`);
+    await page.waitForSelector('#ayah-6');
+    await page.waitForSelector('#readingText.tajweed-on .tj');
+    assert.match(await page.textContent('#ayah-0'), /^بِسْمِ/);
+    await page.uncheck('#tajweedToggle');
+    assert.equal(await page.locator('#readingText.tajweed-on').count(), 0);
+    assert.ok(await page.isHidden('#tajweedLegend'));
+    await close(s);
+  });
+
+  test('annotation data unavailable: a message, and the plain verified text', async () => {
+    const s = await open({ hash: '#/quran/112', storage: { tajweedMode: '1' } });
+    const { page, context } = s;
+    await context.route(/\/assets\/data\/tajweed\/.*\.json$/, (route) => route.fulfill({ status: 404, body: 'x' }));
+    await page.goto(`${site.url}#/quran/113`);
+    await page.waitForSelector('#ayah-4');
+    await page.waitForFunction(() => /تعذّر تحميل أحكام التجويد/.test(document.getElementById('tajweedStatus').textContent));
+    assert.equal(await page.locator('#readingText .tj').count(), 0);
+    s.errors.splice(0);
+    await close(s);
+  });
+});

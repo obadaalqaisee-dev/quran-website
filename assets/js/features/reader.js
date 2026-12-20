@@ -43,7 +43,7 @@ function ayahNode(ayah, index) {
     class: 'ayah-span', id: `ayah-${index}`, dataset: { index, id: ayah.id },
     attrs: { role: 'button', tabindex: '0' }, // its accessible name is the ayah text itself
   },
-  stripBasmala(ayah.text, state.surah, ayah.numberInSurah), ' ',
+  h('span', { class: 'ayah-text', text: stripBasmala(ayah.text, state.surah, ayah.numberInSurah) }), ' ',
   h('span', { class: 'ayah-number', text: `﴿${ayah.numberInSurah}﴾` }),
   isSajda(state.surah, ayah.numberInSurah) ? h('span', { class: 'sajda-mark', title: t('reader_sajda'), attrs: { 'aria-label': t('reader_sajda') }, text: '۩' }) : null);
 }
