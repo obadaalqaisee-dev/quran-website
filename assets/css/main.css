@@ -1647,3 +1647,19 @@ body { background: var(--atmos); background-attachment: fixed; background-color:
 :root.dark-mode .card, :root.dark-mode .home-card { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, var(--shadow-sm); }
 .reading-box { background-color: var(--surface); }
 @media (max-width: 760px) { body, .app-content { background-attachment: scroll; } } /* fixed backgrounds are costly on phones */
+
+/* 27. Sidebar and header with one icon system (assets/img/icons.svg: 24-px grid, 1.75 stroke, currentColor). */
+.side-ico.ico { flex: 0 0 22px; width: 22px; height: 22px; color: var(--muted); transition: color .15s; }
+.side-link:hover .side-ico, .side-link[aria-current="page"] .side-ico { color: var(--primary); }
+.side-link[aria-current="page"] { font-weight: 800; }
+.side-list--top { padding-bottom: 6px; }
+.side-group-btn { text-transform: none; letter-spacing: .01em; }
+.header-tools .icon-btn .ico, .menu-btn .ico { width: 22px; height: 22px; }
+.header-tools .icon-btn, .menu-btn { color: var(--header-text, #fff); }
+.lang-wrap .lang-icon.ico { width: 18px; height: 18px; }
+.sidebar .icon-btn .ico { width: 20px; height: 20px; }
+:root.sidebar-collapsed .sidebar-collapse .ico { transform: scaleX(-1); }
+[dir="rtl"] .sidebar-collapse .ico { transform: scaleX(-1); }
+[dir="rtl"]:root.sidebar-collapsed .sidebar-collapse .ico, :root.sidebar-collapsed[dir="rtl"] .sidebar-collapse .ico { transform: none; }
+.quick-action .ico { width: 28px; height: 28px; color: var(--primary); }
+.assistant-fab .ico { width: 22px; height: 22px; }

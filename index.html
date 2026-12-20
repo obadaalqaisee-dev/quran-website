@@ -169,15 +169,15 @@
   <header class="site-header" id="siteHeader">
     <div class="header-bar">
       <button class="icon-btn menu-btn" id="sidebarToggle" type="button" data-open="sideMenu" aria-controls="sidebar" aria-expanded="false" data-i18n-aria-label="menu_open" aria-label="فتح القائمة">
-        <span aria-hidden="true">☰</span>
+        <svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#menu"/></svg>
       </button>
       <a href="#/" class="logo" data-i18n="logo_text">القرآن <span>الكريم</span></a>
       <div class="header-tools">
         <button class="icon-btn" type="button" data-open="islamicSearchModal" data-i18n-aria-label="dash_btn_search" aria-label="البحث الإسلامي" data-i18n-title="dash_btn_search" title="البحث الإسلامي">
-          <span aria-hidden="true">🔎</span>
+          <svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#search"/></svg>
         </button>
         <label class="lang-wrap">
-          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <svg class="lang-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#globe"/></svg>
           <span class="visually-hidden" data-i18n="lang_label">اللغة</span>
           <select id="langSelect" class="lang-select">
             <option value="ar" lang="ar">العربية</option>
@@ -187,10 +187,10 @@
           </select>
         </label>
         <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-pressed="false" data-i18n-aria-label="theme_toggle" aria-label="تبديل الوضع الليلي" data-i18n-title="theme_toggle" title="تبديل الوضع الليلي">
-          <span aria-hidden="true" class="theme-icon">🌙</span>
+          <svg class="theme-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg>
         </button>
         <a class="icon-btn" href="#/settings" data-i18n-aria-label="settings_title" aria-label="الإعدادات" data-i18n-title="settings_title" title="الإعدادات">
-          <span aria-hidden="true">⚙️</span>
+          <svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#gear"/></svg>
         </a>
       </div>
     </div>
@@ -201,80 +201,70 @@
     <aside class="sidebar" id="sidebar" data-i18n-aria-label="main_nav" aria-label="التنقل الرئيسي">
       <div class="sidebar-head">
         <span class="sidebar-title" data-i18n="side_menu_title">القائمة</span>
-        <button class="icon-btn sidebar-collapse" id="sidebarCollapse" type="button" aria-pressed="false" data-i18n-aria-label="sb_collapse" aria-label="طي القائمة" data-i18n-title="sb_collapse" title="طي القائمة"><span aria-hidden="true">⇤</span></button>
-        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+        <button class="icon-btn sidebar-collapse" id="sidebarCollapse" type="button" aria-pressed="false" data-i18n-aria-label="sb_collapse" aria-label="طي القائمة" data-i18n-title="sb_collapse" title="طي القائمة"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#collapse"/></svg></button>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" data-i18n-aria-label="close" aria-label="إغلاق"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#close"/></svg></button>
       </div>
       <nav class="side-nav" data-i18n-aria-label="main_nav" aria-label="التنقل الرئيسي">
-        <ul class="side-list">
-          <li><a class="side-link" href="#/" data-route="home"><span class="side-ico" aria-hidden="true">🏠</span><span class="side-label" data-i18n="sb_home">الرئيسية</span></a></li>
-          <li><a class="side-link" href="#/journey" data-route="journey"><span class="side-ico" aria-hidden="true">🧭</span><span class="side-label" data-i18n="sb_journey">رحلتي مع القرآن</span></a></li>
-          <li><a class="side-link" href="#/assistant" data-route="assistant"><span class="side-ico" aria-hidden="true">💬</span><span class="side-label" data-i18n="sb_assistant">المساعد</span></a></li>
+        <ul class="side-list side-list--top">
+            <li><a class="side-link" href="#/" data-route="home"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#home"/></svg><span class="side-label" data-i18n="sb_home">الرئيسية</span></a></li>
+            <li><a class="side-link" href="#/journey" data-route="journey"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#route"/></svg><span class="side-label" data-i18n="sb_journey">رحلتي مع القرآن</span></a></li>
+            <li><a class="side-link" href="#/assistant" data-route="assistant"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg><span class="side-label" data-i18n="sb_assistant">المساعد</span></a></li>
         </ul>
 
         <div class="side-group" data-group="quran">
           <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgQuran"><span class="side-label" data-i18n="sbg_quran">القرآن الكريم</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgQuran">
-            <li><a class="side-link" href="#/quran" data-route="quran"><span class="side-ico" aria-hidden="true">📖</span><span class="side-label" data-i18n="sb_quran">المصحف وفهرس السور</span></a></li>
-            <li><a class="side-link" href="#/read" data-route="read"><span class="side-ico" aria-hidden="true">🔖</span><span class="side-label" data-i18n="sb_continue">متابعة القراءة</span></a></li>
-            <li><a class="side-link" href="#/tafsir" data-route="tafsir"><span class="side-ico" aria-hidden="true">📚</span><span class="side-label" data-i18n="sb_tafsir">التفسير والترجمات</span></a></li>
-            <li><a class="side-link" href="#/audio" data-route="audio"><span class="side-ico" aria-hidden="true">🎧</span><span class="side-label" data-i18n="sb_audio">التلاوات الصوتية</span></a></li>
-            <li><button type="button" class="side-link" data-open="ayahSearchModal"><span class="side-ico" aria-hidden="true">🔍</span><span class="side-label" data-i18n="sb_ayah_search">البحث في الآيات</span></button></li>
-            <li><a class="side-link" href="#/favorites" data-route="favorites"><span class="side-ico" aria-hidden="true">⭐</span><span class="side-label" data-i18n="side_favorites">المفضلة</span></a></li>
-          </ul>
-        </div>
-
-        <div class="side-group" data-group="memo">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgMemo"><span class="side-label" data-i18n="sbg_memo">الحفظ والتعلم</span><span class="chev" aria-hidden="true"></span></button>
-          <ul class="side-list" id="sgMemo">
-            <li><a class="side-link" href="#/memorize" data-route="memorize"><span class="side-ico" aria-hidden="true">🎙️</span><span class="side-label" data-i18n="sb_memorize">التسميع والحفظ</span></a></li>
-            <li><a class="side-link" href="#/memorize/plan" data-route="memorize/plan"><span class="side-ico" aria-hidden="true">🔄</span><span class="side-label" data-i18n="sb_revision">خطتي ومراجعاتي</span></a></li>
+            <li><a class="side-link" href="#/quran" data-route="quran"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#book"/></svg><span class="side-label" data-i18n="sb_quran">المصحف وفهرس السور</span></a></li>
+            <li><a class="side-link" href="#/read" data-route="read"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#bookmark"/></svg><span class="side-label" data-i18n="sb_continue">متابعة القراءة</span></a></li>
+            <li><a class="side-link" href="#/tafsir" data-route="tafsir"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#tafsir"/></svg><span class="side-label" data-i18n="sb_tafsir">التفسير والترجمات</span></a></li>
+            <li><a class="side-link" href="#/audio" data-route="audio"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#headphones"/></svg><span class="side-label" data-i18n="sb_audio">التلاوات الصوتية</span></a></li>
+            <li><button type="button" class="side-link" data-open="ayahSearchModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#search"/></svg><span class="side-label" data-i18n="sb_ayah_search">البحث في الآيات</span></button></li>
+            <li><a class="side-link" href="#/favorites" data-route="favorites"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg><span class="side-label" data-i18n="side_favorites">المفضلة</span></a></li>
           </ul>
         </div>
 
         <div class="side-group" data-group="learn">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgLearn"><span class="side-label" data-i18n="sbg_learn">التعليم الإسلامي</span><span class="chev" aria-hidden="true"></span></button>
+          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgLearn"><span class="side-label" data-i18n="sbg_memo">الحفظ والتعلم</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgLearn">
-            <li><a class="side-link" href="#/learn-prayer" data-route="learn-prayer"><span class="side-ico" aria-hidden="true">🕋</span><span class="side-label" data-i18n="sb_learn_prayer">تعلم الصلاة الصحيحة</span></a></li>
-            <li><a class="side-link" href="#/learn-prayer/wudu" data-route="learn-prayer/wudu"><span class="side-ico" aria-hidden="true">💧</span><span class="side-label" data-i18n="sb_wudu">تعلم الوضوء</span></a></li>
-            <li><a class="side-link" href="#/academy" data-route="academy"><span class="side-ico" aria-hidden="true">🎓</span><span class="side-label" data-i18n="sb_academy">الأكاديمية الإسلامية</span></a></li>
-            <li><a class="side-link" href="#/islam" data-route="islam"><span class="side-ico" aria-hidden="true">🕌</span><span class="side-label" data-i18n="sb_islam">رسالة الإسلام</span></a></li>
-            <li><button type="button" class="side-link" data-open="islamicSearchModal"><span class="side-ico" aria-hidden="true">🔎</span><span class="side-label" data-i18n="dash_btn_search">البحث الإسلامي</span></button></li>
+            <li><a class="side-link" href="#/memorize" data-route="memorize"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span class="side-label" data-i18n="sb_memorize">التسميع والحفظ</span></a></li>
+            <li><a class="side-link" href="#/memorize/plan" data-route="memorize/plan"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg><span class="side-label" data-i18n="sb_revision">خطتي ومراجعاتي</span></a></li>
+            <li><a class="side-link" href="#/academy/tutor" data-route="academy/tutor"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#letters"/></svg><span class="side-label" data-i18n="sb_tutor">المعلّم القرآني</span></a></li>
+            <li><a class="side-link" href="#/academy" data-route="academy"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#cap"/></svg><span class="side-label" data-i18n="sb_academy">الأكاديمية الإسلامية</span></a></li>
+            <li><a class="side-link" href="#/learn-prayer" data-route="learn-prayer"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mosque"/></svg><span class="side-label" data-i18n="sb_learn_prayer">تعلم الصلاة الصحيحة</span></a></li>
+            <li><a class="side-link" href="#/learn-prayer/wudu" data-route="learn-prayer/wudu"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#drop"/></svg><span class="side-label" data-i18n="sb_wudu">تعلم الوضوء</span></a></li>
+            <li><a class="side-link" href="#/islam" data-route="islam"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#crescent"/></svg><span class="side-label" data-i18n="sb_islam">رسالة الإسلام</span></a></li>
+            <li><button type="button" class="side-link" data-open="islamicSearchModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#search-plus"/></svg><span class="side-label" data-i18n="dash_btn_search">البحث الإسلامي</span></button></li>
           </ul>
         </div>
 
         <div class="side-group" data-group="worship">
           <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgWorship"><span class="side-label" data-i18n="sbg_worship">العبادات اليومية</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgWorship">
-            <li><a class="side-link" href="#/adhkar" data-route="adhkar"><span class="side-ico" aria-hidden="true">📿</span><span class="side-label" data-i18n="sb_adhkar">الأذكار وحصن المسلم</span></a></li>
-            <li><a class="side-link" href="#/tasbih" data-route="tasbih"><span class="side-ico" aria-hidden="true">🧮</span><span class="side-label" data-i18n="sb_tasbih">المسبحة الإلكترونية</span></a></li>
-            <li><a class="side-link" href="#/journey/reminders" data-route="journey/reminders"><span class="side-ico" aria-hidden="true">⏰</span><span class="side-label" data-i18n="sb_reminders">التذكيرات اليومية</span></a></li>
-          </ul>
-        </div>
-
-        <div class="side-group" data-group="time">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgTime"><span class="side-label" data-i18n="sbg_time">الصلاة والوقت</span><span class="chev" aria-hidden="true"></span></button>
-          <ul class="side-list" id="sgTime">
-            <li><a class="side-link" href="#/prayer" data-route="prayer"><span class="side-ico" aria-hidden="true">🕰️</span><span class="side-label" data-i18n="sb_prayer">مواقيت الصلاة والتقويم الهجري</span></a></li>
+            <li><a class="side-link" href="#/prayer" data-route="prayer"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#clock"/></svg><span class="side-label" data-i18n="sb_prayer">مواقيت الصلاة والتقويم الهجري</span></a></li>
+            <li><a class="side-link" href="#/prayer/qibla" data-route="prayer/qibla"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg><span class="side-label" data-i18n="sb_qibla">اتجاه القبلة</span></a></li>
+            <li><a class="side-link" href="#/adhkar" data-route="adhkar"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#beads"/></svg><span class="side-label" data-i18n="sb_adhkar">الأذكار وحصن المسلم</span></a></li>
+            <li><a class="side-link" href="#/tasbih" data-route="tasbih"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#counter"/></svg><span class="side-label" data-i18n="sb_tasbih">المسبحة الإلكترونية</span></a></li>
+            <li><a class="side-link" href="#/journey/reminders" data-route="journey/reminders"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg><span class="side-label" data-i18n="sb_reminders">التذكيرات اليومية</span></a></li>
           </ul>
         </div>
 
         <div class="side-group" data-group="me">
           <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgMe"><span class="side-label" data-i18n="sbg_me">لوحتي الشخصية</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgMe">
-            <li><a class="side-link" href="#/progress" data-route="progress"><span class="side-ico" aria-hidden="true">📊</span><span class="side-label" data-i18n="sb_progress">تقدمي والورد اليومي</span></a></li>
-            <li><a class="side-link" href="#/notes" data-route="notes"><span class="side-ico" aria-hidden="true">📝</span><span class="side-label" data-i18n="notes_tool">ملاحظاتي</span></a></li>
-            <li><a class="side-link" href="#/profile" data-route="profile"><span class="side-ico" aria-hidden="true">👤</span><span class="side-label" data-i18n="side_profile">حسابي</span></a></li>
-            <li><a class="side-link" href="#/settings" data-route="settings"><span class="side-ico" aria-hidden="true">⚙️</span><span class="side-label" data-i18n="side_settings">الإعدادات</span></a></li>
+            <li><a class="side-link" href="#/progress" data-route="progress"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#chart"/></svg><span class="side-label" data-i18n="sb_progress">تقدمي والورد اليومي</span></a></li>
+            <li><a class="side-link" href="#/notes" data-route="notes"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#note"/></svg><span class="side-label" data-i18n="notes_tool">ملاحظاتي</span></a></li>
+            <li><a class="side-link" href="#/profile" data-route="profile"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#user"/></svg><span class="side-label" data-i18n="side_profile">حسابي</span></a></li>
+            <li><a class="side-link" href="#/settings" data-route="settings"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#gear"/></svg><span class="side-label" data-i18n="side_settings">الإعدادات</span></a></li>
           </ul>
         </div>
 
         <div class="side-group" data-group="more">
           <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgMore"><span class="side-label" data-i18n="sbg_more">المزيد</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgMore" hidden>
-            <li><a class="side-link" href="about.html"><span class="side-ico" aria-hidden="true">🕊️</span><span class="side-label" data-i18n="side_about">من أنا</span></a></li>
-            <li><button type="button" class="side-link" data-open="contactModal"><span class="side-ico" aria-hidden="true">✉️</span><span class="side-label" data-i18n="side_contact">تواصل معنا</span></button></li>
-            <li><button type="button" class="side-link" data-open="donateModal"><span class="side-ico" aria-hidden="true">💖</span><span class="side-label" data-i18n="side_donate">تبرع</span></button></li>
-            <li><button type="button" class="side-link" data-open="loginModal"><span class="side-ico" aria-hidden="true">🔑</span><span class="side-label" data-i18n="side_login">تسجيل دخول</span></button></li>
+            <li><a class="side-link" href="about.html"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#info"/></svg><span class="side-label" data-i18n="side_about">من أنا</span></a></li>
+            <li><button type="button" class="side-link" data-open="contactModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span class="side-label" data-i18n="side_contact">تواصل معنا</span></button></li>
+            <li><button type="button" class="side-link" data-open="donateModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#heart"/></svg><span class="side-label" data-i18n="side_donate">تبرع</span></button></li>
+            <li><button type="button" class="side-link" data-open="loginModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#key"/></svg><span class="side-label" data-i18n="side_login">تسجيل دخول</span></button></li>
           </ul>
         </div>
       </nav>
@@ -366,12 +356,12 @@
 
       <!-- Essential quick actions (every other tool is in the sidebar) -->
       <nav class="container quick-actions" data-i18n-aria-label="home_quick_title" aria-label="اختصارات">
-        <a class="quick-action" href="#/quran"><span aria-hidden="true">📖</span><span data-i18n="qa_quran">قراءة القرآن</span></a>
-        <a class="quick-action" href="#/audio"><span aria-hidden="true">🎧</span><span data-i18n="qa_audio">الاستماع</span></a>
-        <a class="quick-action" href="#/memorize"><span aria-hidden="true">🎙️</span><span data-i18n="qa_memorize">الحفظ والتسميع</span></a>
-        <a class="quick-action" href="#/adhkar"><span aria-hidden="true">📿</span><span data-i18n="qa_adhkar">الأذكار</span></a>
-        <a class="quick-action" href="#/journey"><span aria-hidden="true">🧭</span><span data-i18n="qa_journey">رحلتي مع القرآن</span></a>
-        <a class="quick-action" href="#/assistant"><span aria-hidden="true">💬</span><span data-i18n="qa_assistant">المساعد</span></a>
+        <a class="quick-action" href="#/quran"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#book"/></svg><span data-i18n="qa_quran">قراءة القرآن</span></a>
+        <a class="quick-action" href="#/audio"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#headphones"/></svg><span data-i18n="qa_audio">الاستماع</span></a>
+        <a class="quick-action" href="#/memorize"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span data-i18n="qa_memorize">الحفظ والتسميع</span></a>
+        <a class="quick-action" href="#/adhkar"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#beads"/></svg><span data-i18n="qa_adhkar">الأذكار</span></a>
+        <a class="quick-action" href="#/journey"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#route"/></svg><span data-i18n="qa_journey">رحلتي مع القرآن</span></a>
+        <a class="quick-action" href="#/assistant"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg><span data-i18n="qa_assistant">المساعد</span></a>
       </nav>
 
       <!-- Personal progress: the current Quran Journey path (rendered by features/journey.js) -->
@@ -1304,7 +1294,7 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <button id="assistantFab" class="assistant-fab" type="button" data-open="assistantModal" data-i18n-aria-label="asst_open_label" aria-label="افتح مساعد الموقع" data-i18n-title="asst_open_label" title="افتح مساعد الموقع"><span aria-hidden="true">💬</span> <span class="assistant-fab-label" data-i18n="asst_open">المساعد</span></button>
+  <button id="assistantFab" class="assistant-fab" type="button" data-open="assistantModal" data-i18n-aria-label="asst_open_label" aria-label="افتح مساعد الموقع" data-i18n-title="asst_open_label" title="افتح مساعد الموقع"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg> <span class="assistant-fab-label" data-i18n="asst_open">المساعد</span></button>
   <button id="topButton" class="top-button" type="button" data-i18n-aria-label="back_to_top" aria-label="العودة إلى الأعلى" hidden><span aria-hidden="true">↑</span></button>
   <!-- ======================================================================
        Dialogs

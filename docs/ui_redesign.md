@@ -68,9 +68,22 @@ No framework, no build step. New JS modules (≈ 45 KB unminified in total) are 
 
 ## 6. Not done in this pass (honest list)
 
-* The sidebar keeps its existing grouping and emoji icons; the new SVG icon set is used for the new controls only.
 * No page-by-page re-layout of the Journey, Academy, Assistant, Dashboard, Insights, Notes, Settings and About
   pages beyond the new palette and atmosphere.
 * No new illustrations; existing prayer diagrams are unchanged (they remain consistent with the palette's gold).
 * No external link audit could be run: the link checker (`scripts/check_links.py`) needs hosts this environment's
   network does not allow.
+
+## 7. Sidebar and icons (follow-up, 2026-12-20)
+
+* Seven groups became five, by intent: **القرآن الكريم** (Mushaf, continue reading, tafsir, recitations, ayah search,
+  favourites), **الحفظ والتعلّم** (memorisation, plan and revisions, the new Quran tutor entry, academy, prayer and
+  wudu lessons, message of Islam, Islamic search), **العبادات اليومية** (prayer times and Hijri calendar, the new
+  Qibla entry `#/prayer/qibla`, adhkar, rosary, reminders), **لوحتي الشخصية** (progress, notes, account, settings),
+  **المزيد** (about, contact, donate, login). Home, Journey and Assistant stay at the top. All 28 previous entries
+  kept with the same `data-route`/`data-open`/`href`; 2 added (30).
+* Every sidebar, header, quick-action and assistant-button emoji replaced by the SVG sprite (`icons.svg`, now 51
+  original symbols, one stroke weight); the theme button swaps moon/sun. The symbols match the ones the assistant's
+  answers mention (🌙, 🌐, ⚙️, 🔎), so those answers stay accurate.
+* Tests: `redesign.test.mjs` § sidebar (5 groups, 30 entries with one SVG and no emoji, every former destination,
+  tutor and Qibla routes, theme icon). Two expectations updated for the icon change (theme icon, «من أنا» link text).

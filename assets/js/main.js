@@ -177,6 +177,7 @@ function boot() {
   registerRouteAction('adhkar', (param) => { if (param) document.getElementById(`tab_${param}`)?.click(); });
   registerRouteAction('journey', (param) => showJourney(param));
   registerRouteAction('academy', (param) => { if (param === 'tutor') showTutor(); });
+  registerRouteAction('prayer', (param) => { if (param === 'qibla') document.getElementById('qiblaSection')?.scrollIntoView({ block: 'start' }); });
   registerRouteAction('reminders', () => showJourney('reminders'));
   safely('trackAudio', () => trackAudio(document.getElementById('audioPlayer'), () => document.getElementById('reciterSelect').value));
   safely('trackAudio', () => trackAudio(document.getElementById('ayahPlayer'), () => 'ayah'));

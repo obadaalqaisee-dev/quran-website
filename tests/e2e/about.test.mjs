@@ -49,7 +49,8 @@ describe('«من أنا» page', () => {
     const { page } = s;
     await page.waitForSelector('#surahGrid .surah-card');
     await page.click('.side-group[data-group="more"] .side-group-btn');
-    assert.equal((await page.textContent('.sidebar a[href="about.html"]')).trim(), '🕊️من أنا');
+    assert.equal((await page.textContent('.sidebar a[href="about.html"]')).trim(), 'من أنا'); // icon is now an SVG (redesign icon set)
+    assert.equal(await page.locator('.sidebar a[href="about.html"] svg.side-ico').count(), 1);
     await page.click('.sidebar a[href="about.html"]');
     await page.waitForURL(/about\.html$/);
     assert.equal(await page.locator('dialog[open]').count(), 0, 'not a modal');

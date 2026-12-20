@@ -3,6 +3,8 @@
 
 export const REDESIGN = {
   ar: {
+    sb_tutor: "المعلّم القرآني",
+    sb_qibla: "اتجاه القبلة",
     tu_title: "المعلّم القرآني: من الحروف إلى التلاوة",
     tu_intro: "ثماني مراحل مرتبة لمن يبدأ تعلّم قراءة القرآن: الحروف، الحركات، وصل الحروف، قراءة كلمات من المصحف، قراءة آيات قصيرة، الاستماع والترديد، التدرّب على التسميع، ثم مدخل إلى التجويد. يمكنك إعادة أي تمرين متى شئت، ويُحفظ تقدمك على جهازك.",
     tu_disclaimer: "التمارين تساعدك على التعرّف على الحروف والكلمات. أما التعرّف على الكلام في مختبر التسميع فيقارن الكلمات فقط ولا يقيّم أحكام التجويد أو مخارج الحروف؛ والتجويد يؤخذ بالتلقي من معلّم متقن.",
@@ -245,6 +247,8 @@ export const REDESIGN = {
     gp_reader_listen: 'استمع إلى السورة', gp_reader_playing: 'قيد التشغيل — إيقاف مؤقت',
   },
   en: {
+    sb_tutor: "Quran tutor",
+    sb_qibla: "Qibla direction",
     tu_title: "Quran tutor: from letters to recitation",
     tu_intro: "Eight ordered stages for beginners: the letters, vowel marks, joining letters, reading words from the Mushaf, reading short verses, listening and repeating, recitation practice, then an introduction to tajweed. Repeat any exercise whenever you like; your progress is saved on this device.",
     tu_disclaimer: "The exercises help you recognise letters and words. Speech recognition in the recitation lab compares words only: it does not assess tajweed or the articulation of letters. Tajweed is learnt from a qualified teacher.",
@@ -487,6 +491,8 @@ export const REDESIGN = {
     gp_reader_listen: 'Listen to this surah', gp_reader_playing: 'Playing — pause',
   },
   es: {
+    sb_tutor: "Tutor del Corán",
+    sb_qibla: "Dirección de la Qibla",
     tu_title: "Tutor del Corán: de las letras a la recitación",
     tu_intro: "Ocho etapas ordenadas para principiantes: las letras, las vocales, la unión de letras, leer palabras del Mushaf, leer aleyas cortas, escuchar y repetir, practicar la recitación y una introducción al tajwid. Repite cualquier ejercicio cuando quieras; tu progreso se guarda en este dispositivo.",
     tu_disclaimer: "Los ejercicios te ayudan a reconocer letras y palabras. El reconocimiento de voz del laboratorio compara solo palabras: no evalúa el tajwid ni la articulación. El tajwid se aprende con un maestro cualificado.",
@@ -729,6 +735,8 @@ export const REDESIGN = {
     gp_reader_listen: 'Escuchar esta sura', gp_reader_playing: 'Sonando — pausar',
   },
   fr: {
+    sb_tutor: "Tuteur coranique",
+    sb_qibla: "Direction de la Qibla",
     tu_title: "Tuteur coranique : des lettres à la récitation",
     tu_intro: "Huit étapes ordonnées pour débutants : les lettres, les voyelles, la liaison des lettres, lire des mots du Mushaf, lire des versets courts, écouter et répéter, s’exercer à la récitation, puis une introduction au tajwid. Refaites un exercice quand vous voulez ; votre progression reste sur cet appareil.",
     tu_disclaimer: "Les exercices aident à reconnaître lettres et mots. La reconnaissance vocale du laboratoire compare seulement les mots : elle n’évalue ni le tajwid ni l’articulation. Le tajwid s’apprend auprès d’un maître qualifié.",
