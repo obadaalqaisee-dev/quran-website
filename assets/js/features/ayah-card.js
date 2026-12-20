@@ -14,9 +14,9 @@ import { fixSurahName } from '../core/arabic.js';
 import { toast } from '../core/toast.js';
 
 export const THEMES = Object.freeze({
-  emerald: { bg: ['#0b3b30', '#0f5c4a'], text: '#fffdf7', accent: '#e6c98a', sub: '#d9e8e1' },
-  ivory: { bg: ['#fbf7ee', '#efe6d2'], text: '#14201b', accent: '#7a5a1e', sub: '#4f5a54' },
-  night: { bg: ['#0d1513', '#182723'], text: '#f3eee0', accent: '#d4b46a', sub: '#a9b5ae' },
+  lapis: { bg: ['#102a5c', '#1f4e96'], text: '#fffdf7', accent: '#e6c98a', sub: '#dbe4f3' },
+  ivory: { bg: ['#fbf7ee', '#efe6d2'], text: '#141c2a', accent: '#7a5a1e', sub: '#4f5868' },
+  night: { bg: ['#0b1120', '#17233b'], text: '#f3eee0', accent: '#d4b46a', sub: '#a9b4c6' },
   sand: { bg: ['#efe2c6', '#e2cfa6'], text: '#2a2217', accent: '#6b4d17', sub: '#4d4232' },
 });
 export const SIZES = Object.freeze({ square: [1080, 1080], story: [1080, 1920], wide: [1200, 675] });
@@ -41,7 +41,7 @@ function draw(canvas, opts) {
   const [w, h0] = SIZES[opts.size] || SIZES.square;
   canvas.width = w; canvas.height = h0;
   const ctx = canvas.getContext('2d');
-  const theme = THEMES[opts.theme] || THEMES.emerald;
+  const theme = THEMES[opts.theme] || THEMES.lapis;
   const grad = ctx.createLinearGradient(0, 0, w, h0);
   grad.addColorStop(0, theme.bg[0]); grad.addColorStop(1, theme.bg[1]);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h0);
