@@ -18,7 +18,8 @@ Legend: ✅ verified working · 🔧 was broken in the original and is now fixed
 | Surah list (filter, ☆/🎧/📖), bookmark banner, reader, tafsir, translations, basmala rules, juz/page, themes, range repeat | ✅ |
 | Prayer times: 5 prayer cards, countdown, place clock, method/Asr by country and settings, notifications, Hijri date | ✅ (+ Sunrise card, location choice, source, validation, fallback) |
 | Every page and route of `core/routes.js`; every dialog; four languages (i18n coverage test) | ✅ |
-| localStorage: no key renamed, no format changed; new keys `playerVolume`, `prayerLocation`, `hijriPrefs`, `hijriReminders` in backup/restore | ✅ |
+| localStorage: no key renamed, no format changed; new keys `playerVolume`, `prayerLocation`, `hijriPrefs`, `hijriReminders`, `tajweedMode`, `tutorProgress` in backup/restore | ✅ |
+| Reader text: the ayah text content is identical with tajweed colours on and off (all 6,236 ayahs, unit test) | ✅ |
 | Backend endpoints, schemas, ETag, CORS, headers, rate limits, datasets and integrity checks | ✅ (redirect handling stricter) |
 
 ## A. Reciters (القرّاء): all 16 must remain selectable and playable

@@ -21,6 +21,8 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - prayer times with a live countdown and notifications, an explicit location choice (Jordanian cities, any city or
   coordinates), validation and a labelled on-device fallback, a **Qibla finder** and a **Hijri calendar** with
   Islamic occasions; **ayah sharing cards** made in the browser;
+- a **Tajweed Mushaf**: optional tajweed colours (17 rules, legend with explanations) as a layer over the verified
+  Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;
 - Hisn al-Muslim adhkar with the electronic rosary (its own tab), the daily wird, favourites, settings and a local profile;
 - a «من أنا» page (`about.html`) introducing the developers and the site's dedication, with a silent looping video of Al-Aqsa and the nasheed «فردوس الرحمن ظلال» («تبصرة», محمد المقيط) playing in the background;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma

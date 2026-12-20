@@ -52,7 +52,15 @@ LIVE_URL=https://obadaalqaisee-dev.github.io/quran-website/ LIVE_MAP_TO=127.0.0.
 
 Set `SCREENSHOT_DIR=/some/dir` when running `quality.test.mjs` to save screenshots of every viewport.
 
-## Latest results (2026-12-20, redesign + prayer accuracy, `claude/blissful-hamilton-rpqs97`)
+## Latest results (2026-12-20, second pass: Tajweed Mushaf + Quran tutor)
+
+| Suite | Result |
+|---|---|
+| Backend pytest / ruff | 120 passed / clean (no backend change) |
+| Node unit | **119 passed** (+ `tajweed` 11 incl. all 6,236 ayahs unchanged, `tutor` 5, Aladhan method-23 comparison) |
+| Playwright e2e | **163 tests: 162 passed, 0 failed, 1 skipped** (live deployment test). The backend live prayer test now runs (Aladhan reachable). |
+
+## Results (2026-12-20, redesign + prayer accuracy, `claude/blissful-hamilton-rpqs97`)
 
 | Suite | Baseline (before any change, `d836574`) | After |
 |---|---|---|
