@@ -1614,3 +1614,35 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 .letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
 .letter-cell { display: grid; place-items: center; padding: 6px; border-radius: 10px; background: var(--surface); text-align: center; }
 .letter-glyph { font-family: var(--font-quran); font-size: 1.9rem; line-height: 1.5; }
+
+/* 26. Background atmosphere v2 (redesign follow-up): layered, warm, calm. Text always sits on solid cards or on the
+   plain reading surface; nothing decorative is behind the Mushaf text (.reading-box keeps its own surface). */
+:root {
+  --atmos:
+    radial-gradient(1100px 560px at 88% -10%, rgba(15, 92, 74, 0.13), transparent 66%),
+    radial-gradient(900px 640px at -5% 108%, rgba(176, 141, 60, 0.14), transparent 62%),
+    radial-gradient(700px 420px at 40% 45%, rgba(255, 253, 247, 0.55), transparent 70%),
+    linear-gradient(180deg, #f8f4eb 0%, #f2ecdf 55%, #efe7d6 100%);
+  --lattice-veil: 90%;
+}
+:root.dark-mode {
+  --atmos:
+    radial-gradient(1100px 560px at 88% -10%, rgba(111, 209, 176, 0.09), transparent 66%),
+    radial-gradient(900px 640px at -5% 108%, rgba(212, 180, 106, 0.07), transparent 62%),
+    linear-gradient(180deg, #0f1916 0%, #0c1412 60%, #0a110f 100%);
+  --lattice-veil: 94%;
+}
+body { background: var(--atmos); background-attachment: fixed; background-color: var(--bg); }
+:root:not(.dark-mode) .app-content, :root.dark-mode .app-content {
+  background-image: linear-gradient(color-mix(in srgb, var(--bg) var(--lattice-veil), transparent), color-mix(in srgb, var(--bg) var(--lattice-veil), transparent)), var(--pattern);
+  background-size: auto, 112px; background-attachment: fixed;
+}
+/* A soft tint at the top of some pages, so each area is recognisable while keeping one identity. */
+.page[data-page="prayer"], .page[data-page="adhkar"] { background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, transparent), transparent 360px); }
+.page[data-page="academy"], .page[data-page="journey"], .page[data-page="learn-prayer"] { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 360px); }
+.page[data-page="progress"], .page[data-page="notes"], .page[data-page="assistant"] { background: linear-gradient(180deg, color-mix(in srgb, var(--primary-strong) 5%, transparent), transparent 320px); }
+/* Cards float a little above the atmosphere. */
+.card, .home-card { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, var(--shadow-sm); }
+:root.dark-mode .card, :root.dark-mode .home-card { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, var(--shadow-sm); }
+.reading-box { background-color: var(--surface); }
+@media (max-width: 760px) { body, .app-content { background-attachment: scroll; } } /* fixed backgrounds are costly on phones */
