@@ -7,7 +7,9 @@
 //   * Numbered gold markers match the numbered legend that the page shows under the drawing (translated HTML,
 //     data in assets/js/data/prayer-lessons.js and wudu-steps.js). No text is baked into the drawings.
 //   * Light and dark: `file.svg` is the light drawing, `file.svg#dark` the dark one (same file, :target).
-//   * Washed areas in the wudu drawings are tinted water-blue; wiped areas are hatched.
+//   * Every solid form is shaded: its darker tone, then the lighter one shifted towards the light (top left), both
+//     clipped to one outline. Parts joined in one solid() (arm, palm, fingers) share a single contour.
+//   * Washed areas in the wudu drawings have a water-blue contour, with splashes and drops where the water falls.
 
 const n = (v) => Number(v.toFixed(1));
 
@@ -24,11 +26,26 @@ function smooth(pts, closed = true, k = 0.17) {
   }
   return closed ? `${d}Z` : d;
 }
-const shape = (cls, pts, k) => `<path class="${cls}" d="${smooth(pts, true, k)}"/>`;
+const area = (pts) => pts.reduce((sum, p, i) => { const q = pts[(i + 1) % pts.length]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0);
+/** Overlapping outlines fill as one form only when they all turn the same way. */
+const joined = (parts, k) => parts.map((p) => smooth(area(p) < 0 ? [...p].reverse() : p, true, k)).join('');
+const SHADED = new Set(['skin', 'cloth', 'hair', 'beard', 'cap', 'metal', 'basin']);
+let ids = 0;
+/** One shaded form made of one or more overlapping outlines. */
+function solid(cls, parts, { k, shift } = {}) {
+  ids += 1;
+  const id = `f${ids}`;
+  const xs = parts.flat().map((p) => p[0]);
+  const ys = parts.flat().map((p) => p[1]);
+  const depth = shift ?? Math.min(5, Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 0.16);
+  return `<defs><path id="${id}" vector-effect="non-scaling-stroke" d="${joined(parts, k)}"/><clipPath id="c${id}"><use href="#${id}"/></clipPath></defs>`
+    + `<use href="#${id}" class="edge"/><use href="#${id}" class="${cls}-dark"/><g clip-path="url(#c${id})"><use href="#${id}" class="${cls}" transform="translate(${n(-depth)} ${n(-depth * 0.7)})"/></g>`;
+}
+const shape = (cls, pts, k) => (SHADED.has(cls) ? solid(cls, [pts], { k }) : `<path class="${cls}" d="${smooth(pts, true, k)}"/>`);
 const line = (cls, pts, k) => `<path class="${cls}" d="${smooth(pts, false, k)}"/>`;
 
-/** A tapered limb along joints: [[x, y, halfWidth], …], with rounded ends. */
-function limb(cls, joints) {
+/** A tapered limb along joints: [[x, y, halfWidth], …], with rounded ends, as an outline. */
+function limbOutline(joints) {
   const left = [];
   const right = [];
   joints.forEach(([x, y, w], i) => {
@@ -48,7 +65,33 @@ function limb(cls, joints) {
   const [qx, qy] = joints[1];
   const sl = Math.hypot(sx - qx, sy - qy);
   const start = [sx + ((sx - qx) / sl) * sw * 0.8, sy + ((sy - qy) / sl) * sw * 0.8];
-  return shape(cls, [start, ...left, tip, ...right]);
+  return [start, ...left, tip, ...right];
+}
+const limb = (cls, joints) => shape(cls, limbOutline(joints));
+
+/** Points moved to (x, y), turned by rot degrees, scaled, and mirrored when flip is −1. */
+const place = (pts, x, y, rot = 0, scale = 1, flip = 1) => {
+  const [c, d] = [Math.cos((rot * Math.PI) / 180) * scale, Math.sin((rot * Math.PI) / 180) * scale];
+  return pts.map(([px, py, ...rest]) => [x + px * c - py * flip * d, y + px * d + py * flip * c, ...rest]);
+};
+
+/**
+ * A hand with five fingers seen from its back: origin at the wrist, fingers to the right, thumb up.
+ * Returns { parts, lines, nails } so that it can be joined with a forearm in one solid().
+ */
+const HAND = {
+  parts: [
+    [[-8, -9], [4, -10.5], [18, -12.5], [26, -8], [28, 1], [25, 10], [12, 12], [-8, 9]],
+    ...[[[20, -8, 4.3], [35, -10, 4], [48, -10.6, 3.3]], [[22, -2.4, 4.3], [39, -3, 4.1], [54, -2.6, 3.3]], [[22, 3.2, 4.2], [38, 4, 3.9], [51, 5, 3.2]], [[19, 8.6, 3.8], [31, 10.8, 3.4], [41, 12.6, 2.8]]].map(limbOutline),
+    limbOutline([[2, -7, 5], [13, -17, 4.7], [25, -22, 3.7]]),
+  ],
+  lines: [[[27, -5.6], [36, -6.4], [46, -6.8]], [[28, 0.6], [38, 0.7], [49, 1.2]], [[26, 6.2], [33, 7.4], [41, 8.8]], [[8, -10], [15, -12.4]]],
+  nails: [[49, -10.8], [55, -2.7], [52, 5.1], [42, 12.8], [26, -22.6]],
+};
+function handAt(x, y, rot = 0, scale = 1, flip = 1, { arm = null, fingers = true } = {}) {
+  const lines = HAND.lines.map((l) => line('skin-line', place(l, x, y, rot, scale, flip)));
+  const nails = HAND.nails.map((p) => { const [[a, b]] = place([p], x, y, rot, scale, flip); return `<ellipse class="nail" cx="${n(a)}" cy="${n(b)}" rx="${n(2.3 * scale)}" ry="${n(1.6 * scale)}" transform="rotate(${rot} ${n(a)} ${n(b)})"/>`; });
+  return solid('skin', [...(arm ? [limbOutline(arm)] : []), ...HAND.parts.map((p) => place(p, x, y, rot, scale, flip))], { shift: 3 * scale }) + (fingers ? lines.join('') + nails.join('') : '');
 }
 
 const at = (x, y, rot, body, scale = 1) => `<g transform="translate(${x} ${y}) rotate(${rot})${scale === 1 ? '' : ` scale(${scale})`}">${body}</g>`;
@@ -56,19 +99,19 @@ const at = (x, y, rot, body, scale = 1) => `<g transform="translate(${x} ${y}) r
 // ------------------------------------------------------------------ shared parts (drawn around their own origin)
 /** Head in profile, facing right; origin at the base of the skull / neck joint, y up is negative. */
 const headProfile = (x, y, rot = 0) => at(x, y, rot, [
-  shape('skin', [[-8, 6], [-8, -6], [4, -4], [9, 4], [7, 12], [-6, 13]]), // neck
-  shape('skin', [[-13, -18], [-9, -32], [3, -37], [13, -31], [15, -22], [18.5, -16.5], [15.5, -14], [15, -8], [9, -1], [-1, -2], [-9, -7]]),
-  shape('beard', [[1, -12], [6, -11], [15, -11.5], [15, -6], [9, 2], [1, 0], [-4, -8], [-3, -15]]),
-  '<ellipse class="skin-line" cx="-1.5" cy="-16.5" rx="2.8" ry="4"/>',
-  shape('hair', [[-14, -20], [-13.5, -26], [-5, -25], [-4.5, -19], [-6, -12], [-9, -7.5], [-13, -12]]),
-  shape('cap', [[-14.5, -25, 1], [-13, -35], [-2, -41], [10, -37], [14.8, -27.5, 1], [0, -26]]),
-  line('trim', [[-14, -26.2], [0, -27.4], [14.3, -28.6]]),
+  solid('skin', [[[-8, 6], [-8, -6], [4, -4], [9, 4], [7, 12], [-6, 13]]]), // neck
+  solid('skin', [[[-13, -18], [-9, -32], [3, -37], [13, -31], [15, -23], [19, -16.5], [15.5, -14], [15.5, -8], [9, -1], [-1, -2], [-9, -7]]]),
+  solid('beard', [[[1, -14], [6, -11.5], [11, -12.5], [15, -9], [15, -5], [9, 2.5], [1, 0.5], [-4, -8], [-3.5, -16]]]),
+  solid('hair', [[[-14.5, -20], [-13.5, -27], [-5, -26], [-3.6, -20], [-5.5, -12], [-9, -7.5], [-13.5, -12]]]),
+  solid('skin', [[[-4.6, -17], [-3, -21], [0.6, -20.4], [1.2, -16.4], [-1.2, -12.6], [-3.6, -13.4]]], { shift: 0.6 }),
+  solid('cap', [[[-15, -25, 1], [-13.5, -36], [-2, -42], [10, -38], [15.2, -28, 1], [0, -26]]]),
+  line('trim', [[-14.6, -27], [0, -28.2], [14.8, -29.6]]),
 ].join(''));
 
 /** Head seen from the front, without facial features. */
 const headFront = (x, y, scale = 1, rot = 0) => at(x, y, rot, [
   shape('skin', [[-7, -2], [7, -2], [8, 13], [-8, 13]]),
-  '<ellipse class="skin" cx="-14.5" cy="-19" rx="3" ry="4.6"/><ellipse class="skin" cx="14.5" cy="-19" rx="3" ry="4.6"/>',
+  ...[-1, 1].map((k) => shape('skin', [[13 * k, -24], [17 * k, -24], [17.5 * k, -18], [13 * k, -14]])),
   shape('skin', [[-14, -22], [-11, -35], [0, -39], [11, -35], [14, -22], [11, -7], [0, 1], [-11, -7]]),
   shape('beard', [[-13.6, -19], [-10, -14], [0, -13], [10, -14], [13.6, -19], [11.5, -5], [0, 4], [-11.5, -5]]),
   shape('cap', [[-14.5, -27, 1], [-12.5, -37], [0, -43], [12.5, -37], [14.5, -27, 1], [0, -28.5]]),
@@ -78,8 +121,9 @@ const headFront = (x, y, scale = 1, rot = 0) => at(x, y, rot, [
 /** Foot flat on the ground, pointing right; origin at the ankle. */
 const foot = (x, y, rot = 0) => at(x, y, rot, shape('skin', [[-6, -10], [5, -10], [7, -1], [19, 4], [22, 8.5], [18, 10, 1], [-6, 10, 1], [-8.5, 5]]));
 /** Hand with the fingers together, pointing right; origin at the wrist. */
-const hand = (x, y, rot = 0, s = 1) => at(x, y, rot, shape('skin', [[-2, -4.4], [6, -5], [15, -4], [19.5, -0.8], [15, 3], [6, 4.6], [-2, 4.2]]) + shape('skin', [[3, -3], [8, -8.4], [11, -7.8], [9, -3]]), s);
-const cuff = (x, y, rot = 0) => at(x, y, rot, '<rect class="trim-fill" x="-2" y="-6.6" width="3.4" height="13.2" rx="1.4"/>');
+const hand = (x, y, rot = 0, s = 1) => at(x, y, rot, solid('skin', [[[-2, -4.4], [6, -5], [15, -4], [19.5, -0.8], [15, 3], [6, 4.6], [-2, 4.2]], limbOutline([[3, -3, 2], [8, -7, 1.9], [12, -8, 1.5]])], { shift: 1.4 })
+  + '<path class="skin-line" d="M9-2.2H17.5M9 .6H18M9 2.9H15" style="stroke-width:1"/>', s);
+const cuff = (x, y, rot = 0) => at(x, y, rot, '<rect class="trim-fill" x="-2" y="-6.8" width="3.6" height="13.6" rx="1.4"/>');
 
 const mark = (i, x, y) => `<g class="mark" transform="translate(${x} ${y})"><circle r="10"/>${DIGITS[i]}</g>`;
 // Digits as strokes, so the drawings need no font.
@@ -95,41 +139,46 @@ const callout = (i, mx, my, tx, ty) => {
   const s = [mx + ((tx - mx) / l) * 12, my + ((ty - my) / l) * 12];
   return `<path class="lead" d="M${n(s[0])} ${n(s[1])}L${tx} ${ty}"/><circle class="lead-dot" cx="${tx}" cy="${ty}" r="2.6"/>${mark(i, mx, my)}`;
 };
-/** Water tint over a washed part (one group, so overlapping shapes do not darken each other). */
-const washed = (...parts) => `<g class="washed">${parts.join('')}</g>`;
+/** Red arrow: the movement that leads into a position. */
+const move = (pts, rot) => { const e = pts[pts.length - 1]; return `${line('move', pts)}<path class="move-head" d="M9 0-5-7-5 7Z" transform="translate(${e[0]} ${e[1]}) rotate(${rot})"/>`; };
 const arrow = (pts, rot) => { const e = pts[pts.length - 1]; return `${line('arrow', pts)}<path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(${e[0]} ${e[1]}) rotate(${rot})"/>`; };
 
 const kaaba = '<g transform="translate(276 20)"><rect class="kaaba" width="24" height="24" rx="2"/><path class="trim" d="M0 8H24"/></g><path class="arrow" d="M240 32H262"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(264 32)"/>';
 const mat = '<path class="mat" d="M34 208H286L300 222H20Z"/><path class="mat-line" d="M42 212H278M31 218H289"/>';
 
 const STYLE = `<style>
-svg{--bg:#f4eee0;--halo:#eae1cc;--cloth:#fffefa;--fold:#c9d3e2;--edge:#41597f;--skin:#d9a47c;--skin-edge:#99603e;--hair:#4a352a;--cap:#1f4e96;--gold:#b08d3c;--mark:#14336b;--mat:#1f4e96;--water:#2f7fc4;--wash:#a9d6f5;--metal:#8f9db3}
-svg:target{--bg:#14203a;--halo:#1c2c4d;--cloth:#e6eaf2;--fold:#a3b1c9;--edge:#0c1528;--skin:#cf9a72;--skin-edge:#7a4a30;--hair:#33241c;--cap:#5d8fe0;--gold:#d4b46a;--mark:#e8c97f;--mat:#33589c;--water:#69b1ee;--wash:#7fbdea;--metal:#8391ab}
-path,ellipse,circle,rect{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.bg{fill:var(--bg)}.halo{fill:var(--halo)}
-.cloth{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}.fold{fill:none;stroke:var(--fold);stroke-width:2}
-.shade{fill:var(--fold);opacity:.45}
-.skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.3}.skin-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3}
-.hair,.beard{fill:var(--hair)}.cap{fill:var(--cap);stroke:var(--edge);stroke-width:1.2}
-.trim{fill:none;stroke:var(--gold);stroke-width:2.2}.trim-fill{fill:var(--gold)}
-.mat{fill:var(--mat)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.8}
-.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:.8}
-.arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:2 6}
-.lead{fill:none;stroke:var(--mark);stroke-width:1.4}.lead-dot{fill:var(--mark)}
-.mark circle{fill:var(--mark)}.mark path{fill:none;stroke:var(--bg);stroke-width:2}
-.touch{fill:var(--gold);stroke:var(--bg);stroke-width:1.6}
-.wash{fill:var(--wash)}.washed{opacity:.78}.ring{fill:none;stroke:var(--mark);stroke-width:2.2}.water{fill:none;stroke:var(--water);stroke-width:3.4}.drop{fill:var(--water)}
-.wipe{fill:none;stroke:var(--water);stroke-width:2.4;opacity:.85}
-.metal{fill:var(--metal);stroke:var(--edge);stroke-width:1.4}.basin{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}
+svg{--bg:#dcebf2;--halo:#c9dfe9;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#1b2536;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
+svg:target{--bg:#14233f;--halo:#1d3157;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#070c16;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
+path,ellipse,circle,rect{vector-effect:non-scaling-stroke}
+path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
+.bg{fill:var(--bg)}.halo{fill:var(--halo)}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:3.4}
+.cloth,.basin{fill:var(--cloth)}.cloth-dark,.basin-dark{fill:var(--cloth-dark)}.fold{fill:none;stroke:var(--fold);stroke-width:2}
+.skin{fill:var(--skin)}.skin-dark{fill:var(--skin-dark)}.skin-line{fill:none;stroke:var(--line);stroke-width:1.5}.nail{fill:var(--nail)}
+.hair,.beard{fill:var(--hair)}.hair-dark,.beard-dark{fill:var(--hair-dark)}.cap{fill:var(--cap)}.cap-dark{fill:var(--cap-dark)}
+.metal{fill:var(--metal)}.metal-dark{fill:var(--metal-dark)}.pipe{fill:none;stroke:var(--edge);stroke-width:7}
+.trim{fill:none;stroke:var(--gold);stroke-width:2.4}.trim-fill{fill:var(--gold);stroke:var(--edge);stroke-width:1}
+.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.85}
+.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:1}
+.arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:2 6}
+.move{fill:none;stroke:var(--move);stroke-width:4}.move-head{fill:var(--move)}
+.lead{fill:none;stroke:var(--mark);stroke-width:1.6}.lead-dot{fill:var(--mark)}
+.mark circle{fill:var(--mark)}.mark path{fill:none;stroke:var(--mark-text);stroke-width:2.2}
+.touch{fill:var(--gold);stroke:var(--edge);stroke-width:1.6}
+.zone{fill:none;stroke:var(--water);stroke-width:2.6;stroke-dasharray:7 5}
+.water{fill:var(--water-light);stroke:var(--water);stroke-width:1.8}.drop{fill:var(--water-light);stroke:var(--water);stroke-width:1.4}
+.wipe{fill:none;stroke:var(--water-light);stroke-width:2.6}
 </style>`;
 
 const frame = (title, body, { ground = true, qibla = true } = {}) => `<svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="${title}">
 <title>${title}</title>
 ${STYLE}
-<rect class="bg" width="320" height="240" rx="18"/>
+<clipPath id="card"><rect width="320" height="240" rx="18"/></clipPath>
+<g clip-path="url(#card)">
+<rect class="bg" width="320" height="240"/>
 <circle class="halo" cx="160" cy="118" r="98"/>
 ${ground ? mat : ''}${qibla ? kaaba : ''}
 ${body.join('\n')}
+</g>
 </svg>
 `;
 
@@ -166,8 +215,7 @@ export const PRAYER_ART = {
     callout(1, 242, 51, 226, 51), callout(2, 242, 80, 226, 80), callout(3, 222, 140, 186, 74),
   ]),
   qabd: frame('وضع اليد اليمنى على اليسرى في القيام (منظر أمامي)', [
-    foot(147, 198, 0).replace('<g ', '<g opacity="0" '),
-    '<ellipse class="skin" cx="145" cy="203" rx="9" ry="6"/><ellipse class="skin" cx="175" cy="203" rx="9" ry="6"/>',
+    ...[145, 175].map((cx) => shape('skin', [[cx - 9, 203], [cx - 5, 196], [cx + 5, 196], [cx + 9, 203], [cx + 6, 209], [cx - 6, 209]])),
     shape('cloth', [[150, 74], [170, 74], [190, 84], [194, 110], [191, 150], [196, 192, 1], [160, 196], [124, 192, 1], [129, 150], [126, 110], [130, 84]]),
     line('fold', [[145, 188], [147, 160], [146, 140]]), line('fold', [[175, 188], [173, 160], [174, 140]]),
     line('trim', [[160, 80], [160, 96]]), headFront(160, 68), line('trim', [[150, 75.5], [160, 80], [170, 75.5]]),
@@ -182,13 +230,13 @@ export const PRAYER_ART = {
     line('fold', [[116, 186], [118, 160], [115, 134]]), line('fold', [[134, 187], [133, 162], [131, 144]]), line('fold', [[150, 118], [168, 113], [180, 113]]),
     headProfile(200, 104, 78),
     limb('cloth', [[184, 104, 9], [170, 128, 8], [152, 144, 6.5]]), cuff(149, 146, 140), hand(148, 147, 128, 1.05),
-    '<path class="guide" d="M96 80H246"/>',
+    '<path class="guide" d="M96 80H246"/>', move([[196, 34], [222, 44], [236, 68]], 72),
     callout(1, 144, 58, 144, 80), callout(2, 250, 128, 232, 108), callout(3, 192, 164, 148, 156),
   ]),
   itidal: frame('الرفع من الركوع والاعتدال قائمًا', [
     ...standing([limb('cloth', [[150, 88, 9], [147, 114, 8], [150, 136, 6.5]]), hand(151, 142, 84)]),
-    arrow([[106, 150], [106, 92]], -90),
-    callout(1, 80, 120, 100, 120), callout(2, 196, 164, 152, 154),
+    move([[216, 132], [226, 104], [214, 74], [190, 56]], 214),
+    callout(1, 84, 100, 138, 104), callout(2, 196, 164, 152, 154),
   ]),
   sujud: frame('السجود على الأعضاء السبعة', [
     // toes, shin, raised hips, sloping back; forehead AND nose rest on the mat (y = 208), elbow off the ground
@@ -199,7 +247,7 @@ export const PRAYER_ART = {
     limb('cloth', [[184, 168, 8.5], [164, 184, 7.5], [176, 199, 6]]), cuff(179, 202, 30), hand(180, 204, 3, 1.1),
     '<circle class="touch" cx="221" cy="209" r="5"/><circle class="touch" cx="192" cy="210" r="5"/><circle class="touch" cx="132" cy="209" r="5"/><circle class="touch" cx="73" cy="210" r="5"/>',
     callout(1, 272, 180, 226, 206), callout(2, 168, 226, 188, 213), callout(3, 108, 226, 128, 212), callout(4, 44, 178, 69, 206),
-    arrow([[150, 202], [150, 184]], -90),
+    arrow([[150, 202], [150, 184]], -90), move([[196, 74], [226, 98], [238, 134]], 78),
   ]),
   jalsa: frame('الجلوس بين السجدتين مفترشًا', [
     ...seated([limb('cloth', [[131, 116, 9], [134, 142, 8], [156, 160, 6.5]]), cuff(161, 163, 28), hand(163, 164, 24, 1.05)]),
@@ -236,110 +284,147 @@ export const PRAYER_ART = {
 };
 
 // ------------------------------------------------------------------ wudu steps
-const tap = (x, y) => `<path class="metal" d="M${x - 46} ${y - 8}H${x - 4}Q${x + 8} ${y - 8} ${x + 8} ${y + 4}V${y + 12}H${x - 6}V${y + 6}H${x - 46}Z"/><path class="metal" d="M${x - 28} ${y - 8}V${y - 18}M${x - 40} ${y - 20}H${x - 16}" style="fill:none;stroke-width:5"/>`;
-const drops = (...ps) => ps.map(([x, y]) => `<path class="drop" d="M${x} ${y - 6}C${x + 5} ${y} ${x + 3.6} ${y + 5} ${x} ${y + 5}S${x - 5} ${y} ${x} ${y - 6}Z"/>`).join('');
-const stream = (x, y1, y2) => `<path class="water" d="M${x} ${y1}V${y2}M${x + 4.5} ${y1}V${y2 - 3}"/>`;
-const basin = '<path class="basin" d="M60 200H260Q254 226 226 226H94Q66 226 60 200Z"/><path class="water" d="M76 207H244" style="opacity:.6"/>';
+const drops = (...ps) => ps.map(([x, y, s = 1]) => `<path class="drop" d="M${x} ${n(y - 7 * s)}C${n(x + 5.6 * s)} ${y} ${n(x + 4 * s)} ${n(y + 5.4 * s)} ${x} ${n(y + 5.4 * s)}S${n(x - 5.6 * s)} ${y} ${x} ${n(y - 7 * s)}Z"/>`).join('');
+/** Water bursting on the skin. */
+const splash = (x, y, s = 1) => {
+  const r = [15, 7, 12, 6.5, 17, 7, 12.5, 6, 15.5, 7, 12, 6.5, 16, 7];
+  return `<path class="water" d="${smooth(r.map((v, i) => { const a = (i / r.length) * 2 * Math.PI; return [x + Math.cos(a) * v * s * 1.35, y + Math.sin(a) * v * s * 0.8]; }), true, 0.1)}"/>`;
+};
+const tap = (x, y, foot) => `<path class="pipe" d="M${x - 26} ${y - 9}V${y - 20}M${x - 40} ${y - 21}H${x - 12}"/>${solid('metal', [[[x - 52, y - 11, 1], [x - 8, y - 11], [x + 7, y - 4], [x + 9, y + 12, 1], [x - 7, y + 12, 1], [x - 9, y + 5], [x - 52, y + 5, 1]]], { k: 0.12 })}`
+  + `<path class="water" d="M${x - 4} ${y + 13}C${x - 5} ${y + 30} ${x - 3} ${foot - 20} ${x - 5} ${foot}H${x + 7}C${x + 5} ${foot - 20} ${x + 7} ${y + 30} ${x + 6} ${y + 13}Z"/>`;
+const basin = solid('basin', [[[54, 204, 1], [266, 204, 1], [252, 222], [224, 231], [96, 231], [68, 222]]], { k: 0.12 }) + '<path class="water" d="M74 211H246" style="stroke-width:3"/>';
+const zone = (pts, k) => `<path class="zone" d="${smooth(pts, true, k)}"/>`;
 
-// Large open hand (palm side), pointing right; origin at the wrist.
-const bigHand = (cls) => shape(cls, [[-6, -15], [14, -18], [34, -19], [60, -21], [65, -17], [60, -13], [42, -11], [68, -10], [73, -6], [68, -2], [44, -2], [68, 0], [72, 4], [67, 8], [44, 6], [58, 9], [61, 13], [56, 16], [34, 16], [14, 16], [-6, 14]], 0.12)
-  + shape(cls, [[10, -15], [20, -29], [32, -36], [38, -32], [33, -24], [30, -16]]);
-// Large head in profile / front for close-ups (the same head as the prayer figure, enlarged).
-const bust = (scale, x, y, { wet = '' } = {}) => at(x, y, 0, [
-  shape('cloth', [[-12, 7], [10, 8], [26, 17], [32, 40, 1], [-34, 40, 1], [-27, 16]]), headProfile(0, 0), line('trim', [[-9, 7.6], [0, 11.5], [10, 9]]), wet,
-].join(''), scale);
+/** Upper body in profile, facing right (large). Origin: neck. */
+const profile = (x, y, scale, { cap = true, wet = false } = {}) => {
+  const p = (pts) => place(pts, x, y, 0, scale);
+  return [
+    solid('skin', [p([[-9, 10], [-9, -6], [4, -4], [9, 4], [9, 14], [-6, 16]])]),
+    solid('cloth', [p([[-14, 8], [0, 13], [12, 9], [27, 17], [35, 32], [38, 60, 1], [-44, 60, 1], [-41, 32], [-30, 16]])]),
+    line('trim', p([[-13, 9], [0, 13.8], [11, 10]])), line('fold', p([[22, 24], [16, 38], [18, 56]])), line('fold', p([[-26, 26], [-20, 40], [-22, 56]])),
+    solid('skin', [p([[-13, -18], [-9, -32], [3, -37], [13, -31], [15, -23], [19, -16.5], [15.5, -14], [16, -11], [14.5, -9.5], [15, -6], [9, -1], [-1, -2], [-9, -7]])]),
+    solid('beard', [p([[1, -14], [6, -11.5], [11, -12.5], [14.5, -9], [15, -5], [9, 2.5], [1, 0.5], [-4, -8], [-3.5, -16]])]),
+    line('skin-line', p([[11.5, -10.4], [15, -9.8]])),
+    solid('hair', [p(cap ? [[-14.5, -20], [-13.5, -27], [-5, -26], [-3.6, -20], [-5.5, -12], [-9, -7.5], [-13.5, -12]] : [[-14.8, -18], [-13.5, -32], [0, -40.5], [11.5, -36.5], [15, -28.5], [9, -29.5], [3, -28], [-2.5, -23], [-4, -15], [-8.5, -7.5], [-13.5, -11]])]),
+    solid('skin', [p([[-4.6, -17], [-3, -21], [0.6, -20.4], [1.2, -16.4], [-1.2, -12.6], [-3.6, -13.4]])]), line('skin-line', p([[-2.6, -18.4], [-0.6, -18.2], [-1.2, -15]])),
+    cap ? solid('cap', [p([[-15, -25, 1], [-13.5, -36], [-2, -42], [10, -38], [15.2, -28, 1], [0, -26]])]) + line('trim', p([[-14.6, -27], [0, -28.2], [14.8, -29.6]])) : '',
+    wet ? line('wipe', p([[-11, -20], [-10, -30], [-1, -36]])) + line('wipe', p([[-7.5, -20], [-6, -29], [3, -34]])) : '',
+  ].join('');
+};
 
-const armShape = (cls) => shape(cls, [[70, 116], [108, 112], [150, 118], [196, 126], [196, 146], [150, 154], [108, 156], [70, 152]], 0.14);
+/** Head and shoulders from the front, without facial features. Origin: chin. */
+const front = (x, y, scale) => {
+  const p = (pts) => place(pts, x, y, 0, scale);
+  return [
+    solid('skin', [p([[-9, -4], [9, -4], [10, 12], [0, 17], [-10, 12]])]),
+    solid('cloth', [p([[-13, 9], [0, 15], [13, 9], [32, 16], [46, 28], [50, 60, 1], [-50, 60, 1], [-46, 28], [-32, 16]])]), line('trim', p([[-12.5, 9.6], [0, 16], [12.5, 9.6]])), line('trim', p([[0, 16], [0, 30]])),
+    line('fold', p([[-30, 26], [-26, 40], [-28, 56]])), line('fold', p([[30, 26], [26, 40], [28, 56]])),
+    ...[-1, 1].map((k) => solid('skin', [p([[17 * k, -25], [20.5 * k, -26], [20.5 * k, -19], [17 * k, -14]])])),
+    solid('skin', [p([[-17, -22], [-14.5, -36], [0, -42], [14.5, -36], [17, -22], [13, -6], [0, 3], [-13, -6]])]),
+    solid('beard', [p([[-17, -21], [-13, -12], [-7, -10.5], [0, -12], [7, -10.5], [13, -12], [17, -21], [14, -4], [0, 6], [-14, -4]])]), line('skin-line', p([[-4, -7], [0, -8], [4, -7]])),
+    solid('hair', [p([[-18, -22], [-18, -38], [-8, -48], [8, -48], [18, -38], [18, -22], [14, -31], [5, -36], [-6, -35.5], [-14, -31]])]),
+  ].join('');
+};
+
+/** The same drawing for the other side of the body: everything but the markers is mirrored. */
+const mirrored = (parts, marks) => [`<g transform="translate(320 0) scale(-1 1)">${parts.join('')}</g>`, ...marks.map(([i, mx, my, tx, ty]) => callout(i, 320 - mx, my, 320 - tx, ty))];
+const bothSides = (parts, marks) => ({ first: () => [...parts(), ...marks.map((m) => callout(...m))], second: () => mirrored(parts(), marks) });
+
+// The forearm lies across, elbow at the left; the other hand comes from below and rubs it.
+const armScene = bothSides(() => [
+  tap(238, 40, 96),
+  solid('skin', [limbOutline([[160, 262, 17], [158, 214, 15], [158, 178, 14]]), ...[[-20, -2], [-7, -7], [7, -6], [20, 0]].map(([dx, up]) => limbOutline([[158 + dx * 0.7, 176, 7], [158 + dx, 132, 7], [158 + dx * 1.1, 102 + up, 5.6]]))], { shift: 4 }),
+  solid('cloth', [[[-6, 20, 1], [34, 26], [58, 60], [74, 98], [60, 122], [26, 128], [-6, 110, 1]]]), line('fold', [[14, 44], [34, 70], [40, 100]]), line('trim', [[29, 125.5], [58, 119], [71, 99]]),
+  handAt(222, 134, 3, 1.18, 1, { arm: [[52, 118, 25], [88, 128, 22], [140, 131, 17], [196, 133, 13], [226, 134, 12.5]] }),
+  line('skin-line', [[44, 134], [52, 141], [63, 140]]),
+  zone([[36, 116], [60, 98], [90, 104], [140, 111], [200, 117], [232, 108], [252, 100], [262, 112], [288, 120], [292, 138], [280, 152], [236, 154], [196, 149], [140, 151], [86, 153], [48, 148], [34, 134]]),
+  solid('skin', [limbOutline([[150, 184, 13], [146, 166, 9], [132, 144, 6.6], [122, 130, 5.4]]), limbOutline([[158, 200, 15], [158, 176, 15]])], { shift: 3 }), '<ellipse class="nail" cx="121" cy="129" rx="3.4" ry="2.4" transform="rotate(50 121 129)"/>',
+  splash(238, 104, 0.9), drops([98, 172], [206, 176, 1.1], [250, 176], [76, 186, 0.8]),
+], [[1, 286, 84, 284, 118], [2, 30, 172, 48, 142]]);
+
+// The foot rests on its heel, toes to the right; the other hand passes its fingers between the toes.
+const footScene = bothSides(() => [
+  tap(170, 38, 122),
+  solid('skin', [[[74, 40, 1], [118, 40, 1], [122, 96], [140, 124], [178, 142], [216, 158], [226, 172], [222, 188], [196, 194], [150, 188], [112, 194], [82, 194], [70, 178], [72, 146], [78, 100]],
+    ...[[232, 163, 9.5], [230, 175, 7], [225, 184, 6], [217, 190, 5.5]].map(([cx, cy, r]) => limbOutline([[cx - 14, cy - 1, r], [cx, cy, r], [cx + 4, cy + 0.6, r * 0.92]]))], { shift: 5 }),
+  line('skin-line', [[216, 168], [226, 169], [236, 171]]), line('skin-line', [[214, 180], [224, 180], [232, 181]]), line('skin-line', [[208, 188], [218, 187.5], [226, 188]]), '<ellipse class="nail" cx="240" cy="159" rx="3.8" ry="2.6" transform="rotate(30 240 159)"/>',
+  line('skin-line', [[92, 132], [102, 128], [110, 134], [108, 146], [96, 148]]),
+  solid('cloth', [[[60, -4, 1], [132, -4, 1], [130, 40], [128, 58], [96, 64], [64, 58], [62, 40]]]), line('trim', [[65, 57], [96, 63], [127, 57]]), line('fold', [[82, 8], [80, 28], [84, 48]]),
+  zone([[74, 100], [122, 98], [140, 122], [180, 140], [220, 152], [244, 158], [244, 174], [228, 194], [196, 198], [150, 192], [110, 198], [78, 198], [66, 178], [68, 146]]),
+  handAt(296, 158, 172, 1.06, -1, { arm: [[346, 150, 17], [318, 154, 14], [292, 158, 11]] }),
+  splash(171, 132, 1), drops([140, 212], [186, 214, 1.1], [214, 212], [60, 206, 0.8]),
+], [[1, 36, 132, 92, 140], [2, 272, 112, 238, 158], [3, 34, 192, 72, 184]]);
 
 export const WUDU_ART = {
   niyyah: frame('النية في القلب ثم التسمية', [
-    bust(2.4, 156, 144),
-    '<circle class="halo" cx="172" cy="196" r="19" style="opacity:.9"/><path class="trim-fill" d="M172 208C158 198 157 187 164 185 168 184 171 187 172 190 173 187 176 184 180 185 187 187 186 198 172 208Z"/>',
-    '<path class="arrow" d="M212 112Q220 118 212 124M221 105Q234 118 221 131"/>',
-    callout(1, 248, 196, 192, 196), callout(2, 260, 118, 232, 118),
+    profile(150, 142, 2.3),
+    '<circle cx="168" cy="196" r="20" style="fill:var(--bg);stroke:var(--edge);stroke-width:1.6"/><path class="trim-fill" d="M168 209C153 198 152 186 160 184 164 183 167 186 168 190 169 186 172 183 176 184 184 186 183 198 168 209Z"/>',
+    '<path class="arrow" d="M206 114Q214 120 206 126M215 106Q229 120 215 134"/>',
+    callout(1, 262, 196, 189, 196), callout(2, 262, 120, 226, 120),
   ], { ground: false, qibla: false }),
   hands: frame('غسل الكفين ثلاثًا', [
-    basin, tap(170, 52), stream(169, 66, 112),
-    at(112, 146, -8, limb('cloth', [[-60, 6, 17], [-30, 2, 16], [-8, 0, 15]]) + bigHand('skin') + washed(bigHand('wash'))),
-    at(214, 128, 172, limb('cloth', [[-60, 6, 17], [-30, 2, 16], [-8, 0, 15]]) + bigHand('skin') + washed(bigHand('wash'))),
-    drops([150, 180], [172, 188], [188, 178]),
-    callout(1, 92, 100, 146, 128), callout(2, 262, 168, 214, 142),
+    basin, tap(168, 38, 92),
+    handAt(118, 140, -4, 1.6, 1, { arm: [[-14, 164, 24], [40, 154, 21], [84, 146, 17], [124, 140, 15.5]] }),
+    handAt(222, 118, 171, 1.6, -1, { arm: [[340, 92, 24], [290, 102, 21], [254, 110, 17], [216, 119, 15.5]] }),
+    splash(168, 100, 1.25), drops([128, 184, 1.1], [160, 192], [196, 184, 1.2], [226, 172]),
+    callout(1, 62, 86, 132, 116), callout(2, 280, 160, 236, 126),
   ], { ground: false, qibla: false }),
-  mouth: frame('المضمضة والاستنشاق والاستنثار ثلاثًا', [
-    bust(2.8, 128, 142),
-    washed('<ellipse class="wash" cx="168" cy="110" rx="9" ry="7"/><ellipse class="wash" cx="174" cy="95" rx="8" ry="7"/>'),
-    // cupped right hand bringing water to the mouth and nose
-    limb('cloth', [[262, 220, 20], [246, 190, 18], [232, 164, 15]]),
-    shape('skin', [[240, 152], [230, 134], [212, 122], [192, 117], [182, 112], [179, 117], [184, 128], [198, 142], [212, 158], [226, 164]]),
-    '<path class="drop" d="M186 116Q206 114 222 132 208 136 196 130Z" style="opacity:.75"/>', line('skin-line', [[196, 132], [208, 138], [222, 138]]),
-    drops([184, 144], [194, 160], [178, 166]),
-    callout(1, 222, 70, 176, 109), callout(2, 196, 46, 178, 92),
+  mouth: frame('المضمضة ثلاثًا', [
+    profile(118, 142, 2.7),
+    solid('cloth', [limbOutline([[300, 262, 34], [276, 214, 28], [262, 190, 24]])]), line('trim', [[240, 196], [262, 178], [284, 180]]),
+    // the right hand, cupped under the mouth, thumb on the near side
+    solid('skin', [limbOutline([[262, 192, 17], [242, 164, 14], [228, 146, 13]]), [[240, 158], [232, 132], [208, 118], [184, 112], [168, 108], [165, 113], [172, 124], [186, 140], [206, 156], [226, 166]], limbOutline([[226, 138, 7], [208, 122, 6], [194, 106, 4.6]])], { shift: 5 }),
+    line('skin-line', [[176, 122], [196, 134], [216, 140]]), line('skin-line', [[184, 134], [200, 145], [216, 150]]), '<ellipse class="nail" cx="193" cy="104" rx="3" ry="2.2" transform="rotate(50 193 104)"/>',
+    '<path class="water" d="M168 109Q182 118 200 119 188 109 176 105 170 105 168 109Z"/>',
+    drops([176, 146], [190, 166, 1.1], [168, 172, 0.9]),
+    callout(1, 226, 68, 164, 112), callout(2, 286, 128, 236, 146),
+  ], { ground: false, qibla: false }),
+  nose: frame('الاستنشاق باليمين والاستنثار باليسار ثلاثًا', [
+    profile(118, 142, 2.7),
+    solid('cloth', [limbOutline([[312, 250, 34], [286, 196, 28], [270, 168, 24]])]), line('trim', [[250, 176], [270, 156], [292, 156]]),
+    // the left hand: thumb and index finger at the nostrils, the others folded
+    solid('skin', [limbOutline([[270, 170, 17], [250, 142, 14], [236, 124, 13]]), [[222, 104], [244, 104], [256, 120], [250, 142], [230, 146], [216, 130]], limbOutline([[232, 110, 8], [206, 96, 6.6], [178, 95, 5.4]]), limbOutline([[226, 132, 8], [204, 124, 6.8], [178, 106, 5.4]]), limbOutline([[236, 134, 8], [218, 140, 7], [214, 130, 5.5]]), limbOutline([[242, 142, 7.5], [226, 149, 6.5], [221, 140, 5]])], { shift: 4 }),
+    line('skin-line', [[214, 133], [224, 134], [234, 130]]), line('skin-line', [[222, 143], [232, 142], [240, 138]]), '<ellipse class="nail" cx="178" cy="93" rx="3.4" ry="2.2"/><ellipse class="nail" cx="178" cy="107" rx="3.2" ry="2.2" transform="rotate(40 178 107)"/>',
+    drops([184, 124], [174, 140, 1.1], [190, 152], [170, 162, 0.8]),
+    callout(1, 212, 52, 172, 92), callout(2, 290, 104, 254, 120),
   ], { ground: false, qibla: false }),
   face: frame('غسل الوجه من منابت الشعر إلى الذقن ومن الأذن إلى الأذن', [
-    // front view, cap removed so that the hairline is visible
-    shape('cloth', [[128, 190], [192, 190], [226, 206], [240, 232, 1], [80, 232, 1], [94, 206]]),
-    shape('skin', [[140, 164], [180, 164], [184, 198], [160, 206], [136, 198]]),
-    '<ellipse class="skin" cx="112" cy="116" rx="9" ry="15"/><ellipse class="skin" cx="208" cy="116" rx="9" ry="15"/>',
-    shape('hair', [[110, 104], [116, 58], [160, 38], [204, 58], [210, 104], [196, 92], [160, 78], [124, 92]]),
-    shape('skin', [[115, 106], [128, 76], [160, 68], [192, 76], [205, 106], [196, 150], [160, 178], [124, 150]]),
-    shape('beard', [[116, 124], [130, 138], [160, 140], [190, 138], [204, 124], [195, 156], [160, 184], [125, 156]]),
-    '<path class="skin-line" d="M150 150Q160 146 170 150"/>',
-    washed(shape('wash', [[115, 106], [128, 76], [160, 68], [192, 76], [205, 106], [197, 152], [160, 184], [123, 152]])),
-    '<path class="guide" d="M160 66V186M112 112H208"/>',
-    '<path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(160 72) rotate(-90)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(160 178) rotate(90)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(201 112)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(119 112) rotate(180)"/>',
-    callout(1, 236, 48, 166, 69), callout(2, 238, 176, 168, 182), callout(3, 58, 112, 104, 112),
+    front(160, 168, 2.5),
+    zone([[118, 112], [124, 80], [160, 70], [196, 80], [202, 112], [194, 152], [160, 182], [126, 152]]),
+    ...[-1, 1].map((k) => solid('cloth', [limbOutline([[160 + k * 150, 262, 32], [160 + k * 118, 226, 27], [160 + k * 100, 208, 23]])]) + line('trim', [[160 + k * 118, 192], [160 + k * 96, 204], [160 + k * 82, 222]])
+      + handAt(160 + k * 74, 176, k === 1 ? -112 : -68, 1.36, k, { arm: [[160 + k * 104, 212, 17], [160 + k * 88, 194, 14.5], [160 + k * 72, 172, 13]] })),
+    drops([84, 96], [96, 72, 0.9], [236, 96], [224, 70, 0.9], [160, 206, 1.1]),
+    '<path class="arrow" d="M160 82V168"/><path class="arrow-head" d="M8 0-4-6-4 6Z" transform="translate(160 80) rotate(-90)"/><path class="arrow-head" d="M8 0-4-6-4 6Z" transform="translate(160 172) rotate(90)"/>',
+    callout(1, 250, 34, 178, 74), callout(2, 160, 224, 160, 184), callout(3, 44, 122, 109, 114),
   ], { ground: false, qibla: false }),
-  arms: frame('غسل اليدين إلى المرفقين، اليمنى ثم اليسرى', [
-    basin, tap(150, 44), stream(149, 58, 114),
-    // upper arm in the rolled-up sleeve, elbow at the left, fingertips at the right
-    limb('cloth', [[40, 62, 25], [52, 96, 24], [60, 118, 22]]),
-    shape('skin', [[42, 118], [62, 108], [84, 112], [120, 118], [160, 124], [204, 128], [206, 150], [160, 154], [118, 158], [78, 160], [52, 154], [42, 138]], 0.14),
-    at(208, 140, 2, bigHand('skin')),
-    washed(shape('wash', [[42, 128], [62, 108], [84, 112], [120, 118], [160, 124], [204, 128], [206, 150], [160, 154], [118, 158], [78, 160], [52, 154], [42, 140]], 0.14), at(208, 140, 2, bigHand('wash'))),
-    '<path class="guide" d="M56 172H282"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(56 172) rotate(180)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(280 172)"/>',
-    drops([130, 186], [186, 190]),
-    callout(1, 280, 100, 266, 132), callout(2, 24, 176, 50, 146),
-  ], { ground: false, qibla: false }),
-  head: frame('مسح الرأس مرة واحدة: من مقدمه إلى قفاه ثم الرجوع', [
-    at(150, 156, 0, [
-      shape('cloth', [[-12, 7], [10, 8], [26, 17], [32, 40, 1], [-34, 40, 1], [-27, 16]]),
-      shape('skin', [[-8, 6], [-8, -6], [4, -4], [9, 4], [7, 12], [-6, 13]]),
-      shape('skin', [[-13, -18], [-9, -32], [3, -37], [13, -31], [15, -22], [18.5, -16.5], [15.5, -14], [15, -8], [9, -1], [-1, -2], [-9, -7]]),
-      shape('beard', [[1, -12], [6, -11], [15, -11.5], [15, -6], [9, 2], [1, 0], [-4, -8], [-3, -15]]),
-      shape('hair', [[-14.5, -18], [-13, -32], [0, -39.5], [11, -35.5], [14, -28.5], [6, -27.5], [-3, -23], [-5, -14], [-9, -7], [-13, -11]]),
-      '<ellipse class="skin" cx="-1.5" cy="-16.5" rx="2.8" ry="4"/>',
-    ].join(''), 2.7),
-    '<path class="wipe" d="M116 116Q112 70 148 58M126 126Q122 82 160 64M136 104Q138 82 170 72"/>',
-    // the hand on the front of the head
-    limb('cloth', [[270, 176, 19], [262, 136, 17], [238, 104, 14]]), shape('skin', [[244, 96], [226, 78], [204, 60], [180, 47], [158, 45], [154, 51], [172, 57], [188, 68], [204, 84], [214, 100], [230, 110]]),
-    arrow([[176, 32], [134, 30], [100, 62], [92, 112]], 96), arrow([[74, 126], [76, 76], [106, 36]], -46),
-    callout(1, 210, 30, 184, 48), callout(2, 58, 158, 112, 134),
+  'arm-right': frame('غسل اليد اليمنى إلى المرفق', armScene.first(), { ground: false, qibla: false }),
+  'arm-left': frame('غسل اليد اليسرى إلى المرفق', armScene.second(), { ground: false, qibla: false }),
+  head: frame('مسح الرأس مرة واحدة باليدين: من مقدمه إلى قفاه ثم الرجوع', [
+    // far hand behind the head, then the head, then the near arm
+    handAt(196, 74, 196, 1.1, -1),
+    profile(138, 168, 2.6, { cap: false, wet: true }),
+    solid('cloth', [limbOutline([[222, 236, 30], [262, 196, 27], [268, 168, 23]])]), line('trim', [[246, 164], [268, 158], [290, 166]]), line('fold', [[236, 226], [256, 204]]),
+    handAt(222, 96, 212, 1.42, -1, { arm: [[268, 170, 17], [256, 132, 15], [222, 98, 13]] }),
+    move([[196, 26], [150, 16], [104, 34], [82, 74]], 112), move([[64, 104], [58, 62], [82, 24]], -58),
+    callout(1, 268, 44, 178, 66), callout(2, 44, 148, 104, 132),
   ], { ground: false, qibla: false }),
   ears: frame('مسح الأذنين: السبابة في باطن الأذن والإبهام على ظاهرها', [
-    shape('hair', [[60, 40], [120, 24], [190, 34], [214, 62], [168, 58], [130, 76], [108, 120], [84, 150], [56, 120]]),
-    shape('skin', [[168, 48], [128, 58], [106, 92], [104, 134], [122, 172], [150, 190], [178, 172], [186, 146], [206, 120], [210, 82]]),
-    line('skin-line', [[178, 72], [146, 72], [124, 98], [122, 134], [136, 164]]), line('skin-line', [[176, 96], [154, 94], [144, 114], [148, 138], [166, 146]]),
-    washed(shape('wash', [[168, 48], [128, 58], [106, 92], [104, 134], [122, 172], [150, 190], [178, 172], [186, 146], [206, 120], [210, 82]])),
-    // hand from below: index finger inside, thumb behind
-    limb('cloth', [[250, 236, 26], [240, 222, 24]]),
-    shape('skin', [[256, 206], [246, 172], [222, 148], [196, 128], [172, 112], [165, 119], [180, 138], [198, 158], [184, 178], [154, 190], [118, 186], [98, 172], [91, 179], [106, 200], [146, 212], [184, 212], [216, 222]]),
-    line('skin-line', [[222, 148], [236, 156], [250, 160]]), line('skin-line', [[198, 158], [210, 170], [216, 186]]),
-    arrow([[112, 156], [98, 120], [110, 74]], -62),
-    callout(1, 246, 84, 172, 114), callout(2, 52, 196, 96, 176),
+    solid('skin', [[[-10, 250, 1], [-10, 10, 1], [330, 10, 1], [330, 250, 1]]], { shift: 0 }),
+    solid('hair', [[[-10, -10, 1], [330, -10, 1], [330, 40], [250, 46], [200, 40], [150, 34], [104, 62], [86, 110], [88, 170], [70, 210], [30, 250, 1], [-10, 250, 1]]], { shift: 6 }),
+    solid('skin', [[[172, 44], [132, 54], [108, 88], [106, 132], [124, 170], [150, 192], [178, 176], [188, 148], [208, 122], [212, 82]]], { shift: 6 }),
+    line('skin-line', [[186, 68], [152, 66], [128, 94], [126, 132], [140, 164]]), line('skin-line', [[180, 92], [158, 90], [146, 112], [150, 136], [168, 146]]), line('skin-line', [[166, 108], [160, 118], [166, 128]]),
+    zone([[172, 38], [126, 48], [100, 86], [98, 134], [118, 176], [150, 200], [184, 180], [196, 150], [216, 124], [220, 80]]),
+    solid('skin', [limbOutline([[330, 260, 40], [292, 214, 32], [268, 186, 28]]), limbOutline([[264, 170, 13], [226, 140, 11], [178, 118, 8.5]]), limbOutline([[256, 210, 15], [204, 226, 13], [150, 214, 11], [112, 184, 9]]), limbOutline([[284, 164, 13], [254, 152, 12], [250, 172, 10]]), limbOutline([[296, 178, 12], [272, 170, 11], [264, 188, 9]])], { shift: 6 }),
+    line('skin-line', [[246, 176], [262, 178], [276, 168]]), line('skin-line', [[260, 192], [274, 192], [288, 182]]), '<ellipse class="nail" cx="178" cy="115" rx="5.5" ry="3.4" transform="rotate(24 178 115)"/><ellipse class="nail" cx="110" cy="182" rx="5" ry="3.4" transform="rotate(42 110 182)"/>',
+    move([[86, 190], [76, 130], [98, 62]], -64),
+    callout(1, 262, 78, 178, 112), callout(2, 44, 214, 104, 190),
   ], { ground: false, qibla: false }),
-  feet: frame('غسل الرجلين إلى الكعبين، اليمنى ثم اليسرى', [
-    basin, tap(196, 48), stream(195, 62, 146),
-    ...['skin', 'wash'].map((cls) => (cls === 'wash' ? washed : String)(shape(cls, [[cls === 'wash' ? 95 : 92, cls === 'wash' ? 112 : 64, 1], [cls === 'wash' ? 135 : 134, cls === 'wash' ? 112 : 64, 1], [138, 120], [160, 138], [204, 148], [240, 160], [252, 172], [246, 184], [226, 188, 1], [104, 188, 1], [88, 176], [88, 152], [94, 128]]))),
-    shape('cloth', [[80, 34, 1], [146, 34, 1], [146, 74], [112, 80], [80, 74]]), line('trim', [[81, 72], [112, 78], [145, 72]]),
-    '<ellipse class="ring" cx="116" cy="138" rx="9" ry="9.5"/>',
-    line('skin-line', [[222, 178], [232, 174], [246, 176]]), line('skin-line', [[214, 184], [220, 178], [230, 180]]),
-    '<path class="guide" d="M70 112H158"/>', drops([176, 200], [150, 198]),
-    callout(1, 52, 140, 106, 138), callout(2, 280, 140, 240, 170), callout(3, 58, 186, 92, 178),
-  ], { ground: false, qibla: false }),
+  'foot-right': frame('غسل الرجل اليمنى إلى الكعبين', footScene.first(), { ground: false, qibla: false }),
+  'foot-left': frame('غسل الرجل اليسرى إلى الكعبين', footScene.second(), { ground: false, qibla: false }),
   dhikr: frame('الذكر بعد الوضوء', [
-    bust(2.4, 146, 144), drops([84, 92], [96, 66], [74, 122]),
-    '<path class="arrow" d="M202 112Q210 118 202 124M211 105Q224 118 211 131"/>',
-    '<path class="trim" d="M262 60l5.4 9.4 10.6-2.2-2.2 10.6 9.4 5.4-9.4 5.4 2.2 10.6-10.6-2.2-5.4 9.4-5.4-9.4-10.6 2.2 2.2-10.6-9.4-5.4 9.4-5.4-2.2-10.6 10.6 2.2Z"/>',
-    callout(1, 252, 134, 222, 118),
+    profile(136, 142, 2.3), drops([74, 92], [88, 62, 1.1], [66, 124, 0.9], [206, 60, 0.9]),
+    '<path class="arrow" d="M192 114Q200 120 192 126M201 106Q215 120 201 134"/>',
+    '<path class="trim-fill" d="M262 42l6 10.5 11.8-2.5-2.5 11.8 10.5 6-10.5 6 2.5 11.8-11.8-2.5-6 10.5-6-10.5-11.8 2.5 2.5-11.8-10.5-6 10.5-6-2.5-11.8 11.8 2.500Z"/>',
+    callout(1, 262, 120, 212, 120),
   ], { ground: false, qibla: false }),
 };

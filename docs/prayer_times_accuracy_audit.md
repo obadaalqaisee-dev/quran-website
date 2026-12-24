@@ -1,3 +1,6 @@
+> Superseded on 2026-12-24 by [prayer_times_verification.md](prayer_times_verification.md): the times are now calculated on the device and
+> the comparison with the Jordanian Ministry's table (section 3 below, "not completed") has been made for Amman.
+
 # Prayer times — accuracy audit (2026-12-20)
 
 Prayer times affect worship, so this audit was done before any cosmetic work. It records what the site

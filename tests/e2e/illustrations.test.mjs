@@ -23,20 +23,20 @@ const loaded = (page, selector) => page.waitForFunction((s) => { const i = docum
 
 describe('illustrated steps', () => {
   for (const [lang, width, first, last] of [['ar', 1366, /النية والتسمية/, /الذكر بعد الوضوء/], ['en', 390, /Intention/, /The words after wudu/], ['es', 768, /La intención/, /Las palabras tras el wudu/], ['fr', 1920, /L’intention/, /Les paroles après/]]) {
-    test(`wudu: nine steps by button, in ${lang} at ${width}px, without overflow`, async () => {
+    test(`wudu: twelve steps by button, in ${lang} at ${width}px, without overflow`, async () => {
       const s = await open('learn-prayer', { lang, width });
       const root = s.page.locator('#wuduTutorial');
       await root.scrollIntoViewIfNeeded();
       assert.match(await root.locator('.stepper-title').textContent(), first);
       const seen = new Set();
-      for (let i = 0; i < 9; i += 1) {
-        await loaded(s.page, '#wuduTutorial img');
-        seen.add(await root.locator('img').getAttribute('src'));
+      for (let i = 0; i < 12; i += 1) {
+        await loaded(s.page, '#wuduTutorial .stepper-figure img');
+        seen.add(await root.locator('.stepper-figure img').getAttribute('src'));
         assert.ok((await root.locator('.stepper-legend li').count()) >= 1);
-        assert.ok((await root.locator('img').getAttribute('alt')).length > 10);
-        if (i < 8) await root.locator('.stepper-nav .btn-primary').click();
+        assert.ok((await root.locator('.stepper-figure img').getAttribute('alt')).length > 10);
+        if (i < 11) await root.locator('.stepper-nav .btn-primary').click();
       }
-      assert.equal(seen.size, 9);
+      assert.equal(seen.size, 12);
       assert.match(await root.locator('.stepper-title').textContent(), last);
       assert.ok(await root.locator('.stepper-nav .btn-primary').isDisabled());
       assert.ok(await s.page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
@@ -48,31 +48,41 @@ describe('illustrated steps', () => {
   test('keyboard arrows follow the reading direction; numbered buttons jump to a step', async () => {
     const s = await open('learn-prayer');
     const root = s.page.locator('#wuduTutorial');
-    await root.locator('.stepper-dot').nth(5).click();
-    assert.match(await root.locator('.stepper-title').textContent(), /6\. مسح الرأس/);
+    await root.locator('.stepper-dot').nth(7).click();
+    assert.match(await root.locator('.stepper-title').textContent(), /8\. مسح الرأس/);
     await s.page.keyboard.press('ArrowLeft'); // RTL: left is forward
-    assert.match(await root.locator('.stepper-title').textContent(), /7\. مسح الأذنين/);
-    assert.equal(await root.locator('.stepper-dot[aria-current="step"]').textContent(), '7');
+    assert.match(await root.locator('.stepper-title').textContent(), /9\. مسح الأذنين/);
+    assert.equal(await root.locator('.stepper-dot[aria-current="step"]').textContent(), '9');
     await s.close();
   });
 
   test('the drawing follows the theme', async () => {
     const s = await open('learn-prayer');
-    const src = () => s.page.locator('#postureTutorial img').getAttribute('src');
+    const src = () => s.page.locator('#postureTutorial .stepper-figure img').getAttribute('src');
     assert.equal(await src(), 'assets/img/prayer/qiyam.svg');
     await s.page.click('#themeToggle');
     assert.equal(await src(), 'assets/img/prayer/qiyam.svg#dark');
-    await s.page.locator('#postureTutorial img').scrollIntoViewIfNeeded();
-    await loaded(s.page, '#postureTutorial img');
+    await s.page.locator('#postureTutorial .stepper-figure img').scrollIntoViewIfNeeded();
+    await loaded(s.page, '#postureTutorial .stepper-figure img');
     await s.page.locator('#postureTutorial .stepper-nav .btn-primary').click();
     assert.equal(await src(), 'assets/img/prayer/takbir.svg#dark');
     await s.close();
   });
 
+  test('every step at a glance: twelve wudu pictures and one rak‘ah in order; a picture opens its step', async () => {
+    const s = await open('learn-prayer');
+    assert.equal(await s.page.locator('#wuduTutorial .overview-card').count(), 12);
+    await s.page.locator('#wuduTutorial .overview-card').nth(4).click();
+    assert.match(await s.page.locator('#wuduTutorial .stepper-title').textContent(), /5\. غسل الوجه/);
+    const srcs = await s.page.locator('#postureTutorial .overview-card img').evaluateAll((all) => all.map((i) => i.dataset.art.replace(/.*\/|\.svg/g, '')));
+    assert.deepEqual(srcs, ['takbir', 'qabd', 'ruku', 'itidal', 'sujud', 'jalsa', 'sujud', 'tashahhud', 'tawarruk', 'tasleem']);
+    await s.close();
+  });
+
   test('#/wudu opens the lesson with the illustrated steps, and closing it leaves no errors', async () => {
     const s = await open('wudu');
-    await loaded(s.page, '#lessonBody .stepper img');
-    assert.equal(await s.page.locator('#lessonBody .stepper-dot').count(), 9);
+    await loaded(s.page, '#lessonBody .stepper-figure img');
+    assert.equal(await s.page.locator('#lessonBody .stepper-dot').count(), 12);
     assert.deepEqual(s.errors, []);
     await s.close();
   });

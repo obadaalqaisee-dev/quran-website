@@ -1,4 +1,4 @@
-// Illustrated steps: the numbered legends of the prayer drawings and the nine steps of wudu.
+// Illustrated steps: the numbered legends of the prayer drawings and the twelve steps of wudu.
 //
 // The numbers match the gold/blue markers in assets/img/prayer/*.svg and assets/img/wudu/*.svg
 // (scripts/illustrations.mjs). Every text exists in the four site languages.
@@ -63,7 +63,17 @@ export const POSTURE_POINTS = {
 
 const img = (id) => `assets/img/wudu/${id}.svg`;
 
-/** The nine steps of a complete wudu. times: 3 | 1 | 0 (0: no count). */
+const ARM_POINTS = [
+  l('من أطراف الأصابع', 'From the fingertips', 'Desde la punta de los dedos', 'Du bout des doigts'),
+  l('إلى المرفق، وهو داخل في الغسل', 'to the elbow, which is included', 'hasta el codo, incluido', 'jusqu’au coude inclus'),
+];
+const FOOT_POINTS = [
+  l('الكعب (العظم الناتئ)، وهو داخل في الغسل', 'The ankle bone, which is included', 'El hueso del tobillo, incluido', 'L’os de la cheville, inclus'),
+  l('تخليل ما بين الأصابع', 'Between the toes', 'Entre los dedos', 'Entre les orteils'),
+  l('العقب', 'The heel', 'El talón', 'Le talon'),
+];
+
+/** The twelve steps of a complete wudu. times: 3 | 1 | 0 (0: no count). */
 export const WUDU_STEPS = [
   {
     id: 'niyyah', img: img('niyyah'), times: 0,
@@ -95,18 +105,30 @@ export const WUDU_STEPS = [
   },
   {
     id: 'mouth', img: img('mouth'), times: 3,
-    title: l('المضمضة والاستنشاق', 'Rinsing the mouth and nose', 'Enjuagar la boca y la nariz', 'Rincer la bouche et le nez'),
-    ...l('يأخذ الماء بيمينه فيدير بعضه في فمه ويستنشق بعضه، ثم يستنثر (يخرج الماء من أنفه) بيساره. ثلاث مرات. ولا يبالغ الصائم في الاستنشاق.',
-      'Take water in the right hand, swirl some in the mouth and sniff some into the nose, then blow it out using the left hand. Three times. A fasting person does not sniff deeply.',
-      'Con la mano derecha se toma agua, se enjuaga la boca y se aspira por la nariz, y se expulsa con la izquierda. Tres veces. Quien ayuna no aspira con fuerza.',
-      'Prendre l’eau de la main droite, se rincer la bouche et aspirer par le nez, puis souffler en s’aidant de la gauche. Trois fois. Le jeûneur n’aspire pas profondément.'),
+    title: l('المضمضة', 'Rinsing the mouth', 'Enjuagar la boca', 'Rincer la bouche'),
+    ...l('يأخذ الماء بكفه اليمنى فيدخله فمه ويديره فيه ثم يخرجه، ثلاث مرات.',
+      'Take water in the right hand, put it in the mouth, swirl it round and spit it out, three times.',
+      'Se toma agua con la mano derecha, se introduce en la boca, se mueve dentro y se expulsa, tres veces.',
+      'Prendre de l’eau dans la main droite, la mettre en bouche, la faire tourner puis la rejeter, trois fois.'),
     note: l('المضمضة والاستنشاق واجبان عند الحنابلة (لأنهما من الوجه)، وسنة في الوضوء عند الحنفية والمالكية والشافعية.',
       'Rinsing the mouth and nose is obligatory for the Hanbalis (as part of the face) and a sunnah in wudu for the Hanafis, Malikis and Shafi‘is.',
       'Enjuagar boca y nariz es obligatorio para los hanbalíes (parte del rostro) y sunna en el wudu para hanafíes, malikíes y shafiíes.',
       'Rincer la bouche et le nez est obligatoire chez les hanbalites (partie du visage) et une sunna des ablutions chez les hanafites, malékites et chaféites.'),
     points: [
-      l('المضمضة: الفم', 'The mouth', 'La boca', 'La bouche'),
-      l('الاستنشاق والاستنثار: الأنف', 'The nose: sniffing in and blowing out', 'La nariz: aspirar y expulsar', 'Le nez : aspirer puis souffler'),
+      l('إدارة الماء في الفم ثم إخراجه', 'Swirl the water in the mouth, then spit it out', 'Mover el agua en la boca y expulsarla', 'Faire tourner l’eau en bouche, puis la rejeter'),
+      l('الماء بالكف اليمنى', 'Water in the right hand', 'El agua con la mano derecha', 'L’eau dans la main droite'),
+    ],
+  },
+  {
+    id: 'nose', img: img('nose'), times: 3,
+    title: l('الاستنشاق والاستنثار', 'Rinsing the nose', 'Enjuagar la nariz', 'Rincer le nez'),
+    ...l('يجذب الماء بأنفه من كفه اليمنى (الاستنشاق)، ثم يخرجه ممسكًا أنفه بأصابع يده اليسرى (الاستنثار)، ثلاث مرات. ويجوز أن يكون مع المضمضة من غَرفة واحدة. ولا يبالغ الصائم في الاستنشاق.',
+      'Sniff water into the nose from the right hand, then blow it out while holding the nose with the fingers of the left hand, three times. It may be done with the mouth from one handful. A fasting person does not sniff deeply.',
+      'Se aspira agua por la nariz desde la mano derecha y se expulsa sujetando la nariz con los dedos de la izquierda, tres veces. Puede hacerse junto con la boca con un solo puñado. Quien ayuna no aspira con fuerza.',
+      'Aspirer l’eau par le nez depuis la main droite, puis la rejeter en tenant le nez avec les doigts de la main gauche, trois fois. On peut le faire avec la bouche d’une seule poignée. Le jeûneur n’aspire pas profondément.'),
+    points: [
+      l('إخراج الماء من الأنف', 'Blow the water out of the nose', 'Expulsar el agua de la nariz', 'Rejeter l’eau du nez'),
+      l('بأصابع اليد اليسرى', 'with the fingers of the left hand', 'con los dedos de la mano izquierda', 'avec les doigts de la main gauche'),
     ],
   },
   {
@@ -123,16 +145,16 @@ export const WUDU_STEPS = [
     ],
   },
   {
-    id: 'arms', img: img('arms'), times: 3,
-    title: l('غسل اليدين إلى المرفقين', 'Washing the arms to the elbows', 'Lavar los brazos hasta los codos', 'Laver les bras jusqu’aux coudes'),
-    ...l('يغسل يده اليمنى من أطراف الأصابع إلى المرفق، ثم اليسرى كذلك. ويدخل المرفقان في الغسل، ويُغسل الكفان مع الذراعين هنا أيضًا. الواجب مرة، والثلاث سنة.',
-      'Wash the right arm from the fingertips to the elbow, then the left. The elbows are included, and the hands are washed again with the arms. Once is obligatory; three times is a sunnah.',
-      'Se lava el brazo derecho desde la punta de los dedos hasta el codo, y luego el izquierdo. Los codos se incluyen y las manos se lavan otra vez con los brazos. Una vez es obligatorio; tres, sunna.',
-      'Laver le bras droit du bout des doigts jusqu’au coude, puis le gauche. Les coudes sont inclus et les mains sont lavées de nouveau avec les bras. Une fois est obligatoire, trois fois est une sunna.'),
-    points: [
-      l('من أطراف الأصابع', 'From the fingertips', 'Desde la punta de los dedos', 'Du bout des doigts'),
-      l('إلى المرفق، وهو داخل في الغسل', 'to the elbow, which is included', 'hasta el codo, incluido', 'jusqu’au coude inclus'),
-    ],
+    id: 'arm-right', img: img('arm-right'), times: 3,
+    title: l('غسل اليد اليمنى إلى المرفق', 'Washing the right arm to the elbow', 'Lavar el brazo derecho hasta el codo', 'Laver le bras droit jusqu’au coude'),
+    ...l('يغسل يده اليمنى من أطراف الأصابع إلى المرفق، ويدلكها باليسرى. ويدخل المرفق في الغسل، ويُغسل الكف مع الذراع هنا أيضًا. الواجب مرة، والثلاث سنة.', 'Wash the right arm from the fingertips to the elbow, rubbing it with the left hand. The elbow is included, and the hand is washed again with the arm. Once is obligatory; three times is a sunnah.', 'Se lava el brazo derecho desde la punta de los dedos hasta el codo, frotándolo con la mano izquierda. El codo se incluye y la mano se lava otra vez con el brazo. Una vez es obligatorio; tres, sunna.', 'Laver le bras droit du bout des doigts jusqu’au coude en le frottant avec la main gauche. Le coude est inclus et la main est lavée de nouveau avec le bras. Une fois est obligatoire, trois fois est une sunna.'),
+    points: ARM_POINTS,
+  },
+  {
+    id: 'arm-left', img: img('arm-left'), times: 3,
+    title: l('غسل اليد اليسرى إلى المرفق', 'Washing the left arm to the elbow', 'Lavar el brazo izquierdo hasta el codo', 'Laver le bras gauche jusqu’au coude'),
+    ...l('ثم يغسل يده اليسرى كذلك من أطراف الأصابع إلى المرفق. والبدء باليمنى سنة.', 'Then wash the left arm in the same way, from the fingertips to the elbow. Starting with the right is a sunnah.', 'Después se lava igual el brazo izquierdo, desde la punta de los dedos hasta el codo. Empezar por el derecho es sunna.', 'Laver ensuite de même le bras gauche, du bout des doigts jusqu’au coude. Commencer par le droit est une sunna.'),
+    points: ARM_POINTS,
   },
   {
     id: 'head', img: img('head'), times: 1,
@@ -167,17 +189,16 @@ export const WUDU_STEPS = [
     ],
   },
   {
-    id: 'feet', img: img('feet'), times: 3,
-    title: l('غسل الرجلين إلى الكعبين', 'Washing the feet to the ankles', 'Lavar los pies hasta los tobillos', 'Laver les pieds jusqu’aux chevilles'),
-    ...l('يغسل رجله اليمنى إلى الكعبين ثم اليسرى، ويخلّل بين الأصابع، ويتعاهد العقب (مؤخر القدم) حتى لا يبقى موضع لم يصله الماء. الواجب مرة، والثلاث سنة.',
-      'Wash the right foot up to the ankles, then the left, passing the water between the toes and taking care of the heel so that no spot stays dry. Once is obligatory; three times is a sunnah.',
-      'Se lava el pie derecho hasta los tobillos y luego el izquierdo, entre los dedos y cuidando el talón para que nada quede seco. Una vez es obligatorio; tres, sunna.',
-      'Laver le pied droit jusqu’aux chevilles, puis le gauche, entre les orteils et en veillant au talon pour qu’aucun endroit ne reste sec. Une fois est obligatoire, trois fois est une sunna.'),
-    points: [
-      l('الكعب (العظم الناتئ)، وهو داخل في الغسل', 'The ankle bone, which is included', 'El hueso del tobillo, incluido', 'L’os de la cheville, inclus'),
-      l('ما بين الأصابع', 'Between the toes', 'Entre los dedos', 'Entre les orteils'),
-      l('العقب', 'The heel', 'El talón', 'Le talon'),
-    ],
+    id: 'foot-right', img: img('foot-right'), times: 3,
+    title: l('غسل الرجل اليمنى إلى الكعبين', 'Washing the right foot to the ankles', 'Lavar el pie derecho hasta los tobillos', 'Laver le pied droit jusqu’aux chevilles'),
+    ...l('يغسل رجله اليمنى إلى الكعبين، ويخلّل بين الأصابع، ويتعاهد العقب (مؤخر القدم) حتى لا يبقى موضع لم يصله الماء. الواجب مرة، والثلاث سنة.', 'Wash the right foot up to the ankles, passing the water between the toes and taking care of the heel so that no spot stays dry. Once is obligatory; three times is a sunnah.', 'Se lava el pie derecho hasta los tobillos, entre los dedos y cuidando el talón para que nada quede seco. Una vez es obligatorio; tres, sunna.', 'Laver le pied droit jusqu’aux chevilles, entre les orteils et en veillant au talon pour qu’aucun endroit ne reste sec. Une fois est obligatoire, trois fois est une sunna.'),
+    points: FOOT_POINTS,
+  },
+  {
+    id: 'foot-left', img: img('foot-left'), times: 3,
+    title: l('غسل الرجل اليسرى إلى الكعبين', 'Washing the left foot to the ankles', 'Lavar el pie izquierdo hasta los tobillos', 'Laver le pied gauche jusqu’aux chevilles'),
+    ...l('ثم يغسل رجله اليسرى كذلك إلى الكعبين.', 'Then wash the left foot in the same way, up to the ankles.', 'Después se lava igual el pie izquierdo, hasta los tobillos.', 'Laver ensuite de même le pied gauche, jusqu’aux chevilles.'),
+    points: FOOT_POINTS,
   },
   {
     id: 'dhikr', img: img('dhikr'), times: 0,
@@ -192,4 +213,21 @@ export const WUDU_STEPS = [
       'L’ordre et la continuité : tous deux obligatoires chez les hanbalites ; l’ordre chez les chaféites ; la continuité chez les malékites ; tous deux sunna chez les hanafites. Le plus prudent est de respecter les deux.'),
     points: [l('الشهادتان', 'The two testimonies', 'Los dos testimonios', 'Les deux attestations')],
   },
+];
+
+/**
+ * One rak‘ah at a glance, then the end of the prayer: [posture id, what is said]. The words are the ones already taught in
+ * the lessons; the caption tells which takbir or phrase accompanies the movement.
+ */
+export const RAKAH_SEQUENCE = [
+  ['takbir', l('«الله أكبر»', '“Allahu akbar”', '«Allahu akbar»', '« Allahu akbar »')],
+  ['qabd', l('الفاتحة ثم ما تيسر من القرآن', 'Al-Fatihah, then some Quran', 'Al-Fatiha y algo del Corán', 'Al-Fatiha puis un passage du Coran')],
+  ['ruku', l('«الله أكبر» ثم «سبحان ربي العظيم»', '“Allahu akbar”, then “Subhana rabbiyal-‘azim”', '«Allahu akbar» y «Subhana rabbiyal-‘azim»', '« Allahu akbar », puis « Subhana rabbiyal-‘azim »')],
+  ['itidal', l('«سمع الله لمن حمده، ربنا ولك الحمد»', '“Sami‘a Allahu liman hamidah, rabbana wa lakal-hamd”', '«Sami‘a Allahu liman hamidah, rabbana wa lakal-hamd»', '« Sami‘a Allahu liman hamidah, rabbana wa lakal-hamd »')],
+  ['sujud', l('«الله أكبر» ثم «سبحان ربي الأعلى»', '“Allahu akbar”, then “Subhana rabbiyal-a‘la”', '«Allahu akbar» y «Subhana rabbiyal-a‘la»', '« Allahu akbar », puis « Subhana rabbiyal-a‘la »')],
+  ['jalsa', l('«الله أكبر» ثم «رب اغفر لي»', '“Allahu akbar”, then “Rabbighfir li”', '«Allahu akbar» y «Rabbighfir li»', '« Allahu akbar », puis « Rabbighfir li »')],
+  ['sujud', l('السجدة الثانية كالأولى، ثم القيام للركعة التالية', 'Second prostration, then stand for the next rak‘ah', 'Segunda postración y de pie para la siguiente rak‘a', 'Seconde prosternation, puis debout pour la rak‘a suivante')],
+  ['tashahhud', l('بعد الركعة الثانية: التشهد', 'After the second rak‘ah: the tashahhud', 'Tras la segunda rak‘a: el tashahhud', 'Après la deuxième rak‘a : le tashahhud')],
+  ['tawarruk', l('في الأخيرة: التشهد والصلاة الإبراهيمية', 'In the last: the tashahhud and the Ibrahimi prayer', 'En la última: tashahhud y salat ibrahimiyya', 'Dans la dernière : tashahhud et prière ibrahimienne')],
+  ['tasleem', l('«السلام عليكم ورحمة الله»', '“As-salamu ‘alaykum wa rahmatullah”', '«As-salamu ‘alaykum wa rahmatullah»', '« As-salamu ‘alaykum wa rahmatullah »')],
 ];

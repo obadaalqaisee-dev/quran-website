@@ -16,11 +16,11 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const LANGS = ['ar', 'en', 'es', 'fr'];
 const STEPS = [...POSTURES, ...WUDU_STEPS];
 
-test('ten prayer positions and nine wudu steps, in order', () => {
+test('ten prayer positions and twelve wudu steps, in order', () => {
   assert.deepEqual(POSTURES.map((p) => p.id), ['qiyam', 'takbir', 'qabd', 'ruku', 'itidal', 'sujud', 'jalsa', 'tashahhud', 'tawarruk', 'tasleem']);
   // Quran 5:6: face, arms, head, feet — with the sunnah acts around them.
-  assert.deepEqual(WUDU_STEPS.map((s) => s.id), ['niyyah', 'hands', 'mouth', 'face', 'arms', 'head', 'ears', 'feet', 'dhikr']);
-  assert.deepEqual(WUDU_STEPS.map((s) => s.times), [0, 3, 3, 3, 3, 1, 1, 3, 0]);
+  assert.deepEqual(WUDU_STEPS.map((s) => s.id), ['niyyah', 'hands', 'mouth', 'nose', 'face', 'arm-right', 'arm-left', 'head', 'ears', 'foot-right', 'foot-left', 'dhikr']);
+  assert.deepEqual(WUDU_STEPS.map((s) => s.times), [0, 3, 3, 3, 3, 3, 3, 1, 1, 3, 3, 0]);
   assert.equal(LESSONS.find((l) => l.id === 'wudu').blocks.filter((b) => b.type === 'wudu').length, 1);
 });
 
@@ -38,10 +38,10 @@ test('every step is written in the four languages and its legend matches the mar
 test('illustrations are small, self-contained, accessible and have a dark drawing', () => {
   for (const { id, img } of STEPS) {
     const svg = read(img);
-    assert.ok(statSync(join(ROOT, img)).size < 12_000, `${id}: under 12 kB`);
+    assert.ok(statSync(join(ROOT, img)).size < 40_000, `${id}: under 40 kB`);
     assert.match(svg, /^<svg id="dark"[^>]*viewBox="0 0 320 240" role="img" aria-label="[^"]+"/);
     assert.match(svg, /svg:target\{--bg/);
-    assert.doesNotMatch(svg, /NaN|undefined|<text|<image|<script|href=/);
+    assert.doesNotMatch(svg, /NaN|undefined|<text|<image|<script|href="[^#]/);
   }
 });
 

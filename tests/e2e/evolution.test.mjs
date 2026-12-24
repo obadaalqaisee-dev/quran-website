@@ -78,8 +78,8 @@ describe('learn the correct prayer', () => {
     assert.ok(await page.locator('#postureTutorial .stepper-nav .btn-primary').isDisabled());
     // The diagrams load (offline-capable local files). Wait for the load instead of checking the instant the
     // step changes: on a slow CI runner the image may still be decoding (this was a flaky failure in CI).
-    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial img'); return img.complete && img.naturalWidth > 0; }, null, { timeout: 10_000 });
-    assert.ok(await page.locator('#postureTutorial img').evaluate((img) => img.complete && img.naturalWidth > 0));
+    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial .stepper-figure img'); return img.complete && img.naturalWidth > 0; }, null, { timeout: 10_000 });
+    assert.ok(await page.locator('#postureTutorial .stepper-figure img').evaluate((img) => img.complete && img.naturalWidth > 0));
 
     // Lesson: wudu — the Quran citation is the verified text of 5:6.
     await page.click('#lessonGrid [data-id="wudu"]');
@@ -522,8 +522,8 @@ describe('preservation, accessibility and PWA', () => {
     await page.reload();
     await page.waitForSelector('#lessonGrid .lesson-card');
     assert.ok(await page.locator('.hero-bg').evaluate((img) => img.complete && img.naturalWidth > 0), 'hero artwork offline');
-    await page.locator('#postureTutorial img').scrollIntoViewIfNeeded(); // loading="lazy"
-    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial img'); return img.complete && img.naturalWidth > 0; });
+    await page.locator('#postureTutorial .stepper-figure img').scrollIntoViewIfNeeded(); // loading="lazy"
+    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial .stepper-figure img'); return img.complete && img.naturalWidth > 0; });
     const manifest = await page.evaluate(async () => (await fetch('manifest.json')).json());
     assert.equal(manifest.theme_color, '#102a5c');
     assert.ok(manifest.shortcuts.some((x) => x.url.endsWith('#learnSection')));

@@ -14,6 +14,7 @@ import { surahName } from '../core/quran.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
 import { ACADEMY_LESSONS, COURSES, findLesson } from '../data/academy.js';
+import { RAKAH_SEQUENCE } from '../data/lesson-steps.js';
 import { LESSONS, LESSON_SOURCE_NOTE, POSTURES, WUDU_STEPS, allQuestions, dorarSearch } from '../data/prayer-lessons.js';
 import { lessonText, lessonTranslation } from '../data/lesson-i18n.js';
 import { QUIZ_I18N } from '../data/prayer-quiz-i18n.js';
@@ -128,11 +129,26 @@ function stepper(steps, { remember = false, titleKey = 'learn_tutorial_title', l
   show(i, { store: false });
   return root;
 }
+/** Every step at a glance: numbered pictures that open the step below. `items`: [{ index, title, img, say? }]. */
+function overview(stepperEl, items, labelKey) {
+  const list = h('ol', { class: 'steps-overview', attrs: { 'aria-label': t(labelKey) } }, ...items.map((item, k) => h('li', {}, h('button', {
+    type: 'button', class: 'overview-card',
+    on: { click: () => { stepperEl.querySelectorAll('.stepper-dot')[item.index].click(); stepperEl.scrollIntoView({ block: 'nearest' }); } },
+  }, artImage(item.img, { alt: '' }), h('span', { class: 'overview-num', text: String(k + 1) }), h('strong', { text: loc(item.title) }), item.say ? h('span', { class: 'overview-say', text: loc(item.say) }) : null))));
+  return h('div', { class: 'illustrated' }, list, stepperEl);
+}
+const wuduOverview = () => overview(wuduStepper(), WUDU_STEPS.map((s, index) => ({ index, title: s.title, img: s.img })), 'wudu_steps_label');
+function prayerOverview(options) {
+  return overview(stepper(POSTURES, options), RAKAH_SEQUENCE.map(([id, say]) => {
+    const index = POSTURES.findIndex((p) => p.id === id);
+    return { index, title: POSTURES[index].title, img: POSTURES[index].img, say };
+  }), 'learn_steps_label');
+}
 const wuduStepper = () => stepper(WUDU_STEPS, { titleKey: 'wudu_tutorial_title', labelKey: 'wudu_steps_label' });
 
 function renderTutorials() {
-  $('#wuduTutorial').replaceChildren(wuduStepper());
-  $('#postureTutorial').replaceChildren(stepper(POSTURES, { remember: true }));
+  $('#wuduTutorial').replaceChildren(wuduOverview());
+  $('#postureTutorial').replaceChildren(prayerOverview({ remember: true }));
 }
 
 function renderBlock(block) {
@@ -145,7 +161,7 @@ function renderBlock(block) {
     case 'quran': return quranBlock(block);
     case 'hadith': return hadithBlock(block);
     case 'tutorial': return stepper(POSTURES.slice(block.from, block.to + 1));
-    case 'wudu': return wuduStepper();
+    case 'wudu': return wuduOverview();
     case 'facts': return h('dl', { class: 'facts' }, ...block.items.flatMap(([k, v]) => [h('dt', { text: tx(k) }), h('dd', { text: tx(v) })]));
     case 'action': return h('p', {}, h('button', {
       class: 'btn btn-soft btn-small', type: 'button', text: tx(block.label),

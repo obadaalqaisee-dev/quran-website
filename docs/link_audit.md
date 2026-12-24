@@ -1,3 +1,17 @@
+# External link audit
+
+## 2026-12-24: could not be re-run
+
+The environment of this session blocks every external site, so **no link was re-verified on this date** and nothing is claimed about them.
+
+- `scripts/check_links.py` now checks YouTube videos through oEmbed, which tells a public video from a deleted, private or wrong one
+  and prints its title and channel. (A watch page answers 200 even for a deleted video.) It also separates "refused or broken" from
+  "unverified (no answer)".
+- **Open:** video `W-jX2kY0vR8` (academy, `kham-video`). Its title, speaker and availability have never been confirmed. A web search did not find it.
+- To run it where the network allows: `python3 scripts/check_links.py`
+
+The results below are from the previous audit.
+
 # External link audit (2026-12-20)
 
 Run with `python3 scripts/check_links.py` (needs internet). The checker now covers `index.html`, `about.html`,
