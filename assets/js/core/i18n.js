@@ -9,6 +9,9 @@ const listeners = new Set();
 export const getLang = () => current;
 export const isArabic = () => current === 'ar';
 
+/** An ayah number after a surah name: ﴿5﴾ in Arabic, (5) elsewhere (the ornate brackets look reversed in left-to-right text). */
+export const ayahMark = (n) => (isArabic() ? `﴿${n}﴾` : `(${n})`);
+
 /** Translate a key, substituting {placeholders}. Falls back to Arabic, then to the key. */
 export function t(key, vars) {
   let value = translations[current]?.[key] ?? translations.ar[key] ?? key;

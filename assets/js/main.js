@@ -34,11 +34,11 @@ import { PAGE_DIALOGS } from './core/routes.js';
 import { initSidebar, openSidebar } from './features/sidebar.js';
 import { initHome } from './features/home.js';
 import { initGlobalPlayer } from './features/global-player.js';
-import { initQibla } from './features/qibla.js';
 import { initHijriCalendar } from './features/hijri-calendar.js';
 import { initAyahCard, openAyahCard } from './features/ayah-card.js';
 import { _readerState, activeAyah } from './features/reader.js';
 import { initTajweed } from './features/tajweed.js';
+import { initTour } from './features/tour.js';
 import { initTutor, showTutor } from './features/tutor.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
 import { askAssistant } from './features/assistant.js';
@@ -147,9 +147,9 @@ function boot() {
   safely('initAssistant', () => initAssistant({ readSurah: openReader, openPlan, navigate, openMenu: openSidebar }));
   safely('initHome', () => initHome({ readSurah: openReader }));
   safely('initGlobalPlayer', () => initGlobalPlayer());
-  safely('initQibla', () => initQibla());
   safely('initHijriCalendar', () => initHijriCalendar());
   safely('initTajweed', () => initTajweed({ getAyahs: () => _readerState.ayahs }));
+  safely('initTour', () => initTour());
   safely('initTutor', () => initTutor({
     readSurah: openReader, openLesson,
     practiceAyah: (surah, ayah) => { openLab(); practiceAyah(surah, ayah); },
@@ -180,7 +180,6 @@ function boot() {
   registerRouteAction('adhkar', (param) => { if (param) document.getElementById(`tab_${param}`)?.click(); });
   registerRouteAction('journey', (param) => showJourney(param));
   registerRouteAction('academy', (param) => { if (param === 'tutor') showTutor(); });
-  registerRouteAction('prayer', (param) => { if (param === 'qibla') document.getElementById('qiblaSection')?.scrollIntoView({ block: 'start' }); });
   registerRouteAction('reminders', () => showJourney('reminders'));
   safely('trackAudio', () => trackAudio(document.getElementById('audioPlayer'), () => document.getElementById('reciterSelect').value));
   safely('trackAudio', () => trackAudio(document.getElementById('ayahPlayer'), () => 'ayah'));

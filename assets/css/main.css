@@ -1453,7 +1453,7 @@ html { scroll-padding-bottom: calc(var(--gp-h) + 16px); }
 @media (prefers-reduced-motion: reduce) { .is-loading .gp-spinner { animation-duration: 3s; } }
 @media print { .global-player { display: none !important; } }
 
-/* 23. Redesign: atmosphere, prayer accuracy panel, Qibla, Hijri calendar ---------------------------------- */
+/* 23. Redesign: atmosphere, prayer accuracy panel, Hijri calendar ---------------------------------- */
 /* A faint geometric lattice behind the pages (never behind the Mushaf text, whose box has its own surface). */
 body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 70%) no-repeat; }
 .app-content { background-image: var(--pattern); background-size: 120px; background-attachment: fixed; background-blend-mode: normal; }
@@ -1478,26 +1478,7 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 .sunrise-card h3 { font-size: 1rem; color: var(--accent-text); }
 .sunrise-card p { font-weight: 800; color: var(--text); }
 
-.time-tools { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
-.qibla-dial {
-  --heading: 0deg; position: relative; width: min(240px, 70vw); aspect-ratio: 1; margin: 16px auto 6px; border-radius: 50%;
-  background: radial-gradient(circle, var(--surface) 55%, var(--surface-2) 56%); border: 2px solid var(--border);
-  transform: rotate(var(--heading)); transition: transform .25s var(--ease);
-}
-.qibla-dial > span:not(.qibla-needle) { position: absolute; font-weight: 800; font-size: .8rem; color: var(--muted); }
-.qd-n { top: 6px; left: 50%; transform: translateX(-50%); color: var(--danger) !important; }
-.qd-s { bottom: 6px; left: 50%; transform: translateX(-50%); }
-.qd-e { right: 8px; top: 50%; transform: translateY(-50%); }
-.qd-w { left: 8px; top: 50%; transform: translateY(-50%); }
-.qibla-needle { --qibla: 0deg; position: absolute; inset: 14%; transform: rotate(var(--qibla)); transition: transform .4s var(--ease); opacity: .25; }
-.has-bearing .qibla-needle { opacity: 1; }
-.qibla-needle::before { content: ""; position: absolute; left: calc(50% - 3px); top: 4%; height: 46%; width: 6px; border-radius: 3px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 30%, transparent)); }
-.qibla-kaaba { position: absolute; left: calc(50% - 11px); top: -6%; width: 22px; height: 22px; border-radius: 4px; background: #1b1b1b; box-shadow: inset 0 5px 0 0 var(--accent); }
-.qibla-bearing { text-align: center; font-size: 2rem; font-weight: 800; color: var(--primary-strong); line-height: 1.2; }
-.is-facing .qibla-dial { border-color: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent); }
-.qibla-live { font-weight: 700; color: var(--primary); min-height: 1.5em; }
-.qibla-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-block: 8px; }
-
+.time-tools { display: grid; gap: 20px; max-width: 760px; }
 .hc-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block: 10px; }
 .hc-head { display: grid; text-align: center; line-height: 1.4; }
 .hc-head strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--primary-strong); }
@@ -1515,7 +1496,6 @@ body { background: var(--bg) radial-gradient(1200px 600px at 100% -10%, color-mi
 .hc-settings { margin-block: 12px; }
 .hc-settings summary { cursor: pointer; font-weight: 700; color: var(--primary); }
 .hc-settings .field { margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { .qibla-dial, .qibla-needle { transition: none; } }
 
 /* Ayah sharing card editor */
 .card-editor { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
@@ -1725,3 +1705,16 @@ summary:has(> .emo), .btn:has(> .emo) { gap: 8px; }
 .overview-say { font-size: .85rem; color: var(--muted); line-height: 1.6; }
 .lesson-content .steps-overview { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 @media (max-width: 480px) { .steps-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* 33. Video tour (features/tour.js): the player, subtitle choice and chapters */
+.tour-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b1d42; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.tour-video::cue { font-family: "Cairo", system-ui, sans-serif; font-size: 1.05em; line-height: 1.5; color: #fff; background: rgba(7, 13, 26, .82); }
+.tour-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 6px; padding: 0; border: 0; min-width: 0; }
+.tour-subs legend { float: inline-start; padding: 0; margin-inline-end: 6px; font-weight: 700; }
+.tour-subs .chip-btn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.tour-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tour-chapter { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-weight: 600; text-align: start; }
+.tour-chapter:hover { border-color: var(--primary); }
+.tour-chapter[aria-current="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-strong); }
+.tour-chapter time { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.tour-card { margin-top: 18px; }

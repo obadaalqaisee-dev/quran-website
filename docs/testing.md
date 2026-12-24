@@ -1,6 +1,6 @@
 # Testing
 
-> Latest run (2026-12-24): 136 pytest, 163 unit, 191 end-to-end passed (1 live test skipped). Details and changed tests:
+> Latest run (2026-12-24, video tour added and Qibla finder removed): 136 pytest, 162 unit, 193 end-to-end passed (1 live test skipped). Details and changed tests:
 > [transformation_2026-12-24.md](transformation_2026-12-24.md).
 
 ## Strategy

@@ -4,7 +4,7 @@
 // Ayahs that have a note are marked in the reading view. Data: core/notes.js (key "ayahNotes", this device only).
 
 import { h, localDateKey } from '../core/dom.js';
-import { onLanguageChange, t } from '../core/i18n.js';
+import { ayahMark, onLanguageChange, t } from '../core/i18n.js';
 import { onDialogOpen } from '../core/modal.js';
 import {
   BUILTIN_COLLECTIONS, MAX_NOTE, addCollection, collectionCounts, listNotes, loadNotes, noteFor, onNotesChange, removeNote, saveNote,
@@ -68,7 +68,7 @@ function renderList() {
   }
   el.list.replaceChildren(...items.map((item) => h('li', { class: 'note-item' },
     h('div', { class: 'note-head' },
-      h('strong', { text: `${surahName(item.surah)} ﴿${item.ayah}﴾` }),
+      h('strong', { text: `${surahName(item.surah)} ${ayahMark(item.ayah)}` }),
       h('span', { class: 'badge note-badge', text: collectionLabel(item.collection) })),
     item.note ? h('p', { class: 'note-text', text: item.note }) : null,
     h('div', { class: 'note-actions' },

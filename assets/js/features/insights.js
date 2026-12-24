@@ -6,7 +6,7 @@
 // the section says so instead of showing zeros as achievements. Text from storage is inserted with textContent.
 
 import { localDateKey, h } from '../core/dom.js';
-import { getLang, locale, onLanguageChange, t } from '../core/i18n.js';
+import { ayahMark, getLang, locale, onLanguageChange, t } from '../core/i18n.js';
 import {
   accuracyTrend, activityDays, frequentMissedWords, khatmaPlan, listeningSummary, recentAverage, recommendations,
   revisionPriority, streaks, weakAyahs, TOTAL_AYAHS,
@@ -73,7 +73,7 @@ function nextActions(today) {
   };
   const vars = {
     revise: { surah: due[0] ? surahName(due[0].surah) : '', n: due.length },
-    weak: weak ? { ref: `${surahName(weak.surah)} ﴿${weak.ayah}﴾` } : {},
+    weak: weak ? { ref: `${surahName(weak.surah)} ${ayahMark(weak.ayah)}` } : {},
     lesson: nextLesson ? { lesson: nextLesson.title[getLang()] || nextLesson.title.ar } : {},
   };
   return h('ol', { class: 'next-list' }, ...list.map((r) => h('li', { class: 'next-item' },
@@ -172,7 +172,7 @@ function memoInsights(today) {
   parts.push(h('h4', { class: 'insight-sub', text: t('insight_weak_ayahs') }));
   parts.push(weak.length
     ? h('ul', { class: 'insight-list', id: 'weakAyahs' }, ...weak.map((w) => h('li', {},
-      h('span', {}, h('strong', { text: `${surahName(w.surah)} ﴿${w.ayah}﴾` }), ' ',
+      h('span', {}, h('strong', { text: `${surahName(w.surah)} ${ayahMark(w.ayah)}` }), ' ',
         h('span', { class: 'small muted', text: t('insight_weak_detail', { mistakes: w.mistakes, ok: w.ok }) })),
       h('span', { class: 'insight-actions' },
         h('button', { class: 'btn btn-soft btn-small', type: 'button', text: t('insight_open'), on: { click: () => actions.readSurah(w.surah, w.ayah - 1) } }),

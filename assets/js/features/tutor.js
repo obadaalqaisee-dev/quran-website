@@ -176,7 +176,7 @@ function quizView(stage, questions) {
       h('p', { class: 'small muted', text: t('tu_question', { n: qz.index + 1, total: qz.questions.length }) }),
       h('p', { class: 'tutor-prompt', text: q.prompt }),
       h('p', { class: 'tutor-display', lang: 'ar', dir: 'rtl', text: q.display }),
-      q.ref ? h('p', { class: 'small muted', text: t('tu_from', { ref: q.ref }) }) : null,
+      ...(q.ref ? [h('p', { class: 'small muted', text: t('tu_from', { ref: q.ref }) })] : []),
       h('div', { class: 'tutor-options' }, ...buttons), feedback, next,
     );
   };

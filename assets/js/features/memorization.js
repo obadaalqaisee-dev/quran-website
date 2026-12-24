@@ -3,7 +3,7 @@
 // Every number shown is computed from what the user actually recited on this device.
 
 import { delegateActions, h, localDateKey } from '../core/dom.js';
-import { onLanguageChange, t } from '../core/i18n.js';
+import { ayahMark, onLanguageChange, t } from '../core/i18n.js';
 import {
   ayahsMastered, dueRevisions, loadMemo, memoTotals, saveMemo, setMemorized, streak, todayCount, upcomingRevisions,
 } from '../core/memorization-store.js';
@@ -86,7 +86,7 @@ export function render() {
   const mistakes = memo.mistakes.slice(-15).reverse();
   document.getElementById('mistakeList').replaceChildren(...(mistakes.length
     ? mistakes.map((m) => h('li', { class: 'mistake' },
-      h('strong', { text: `${surahName(m.surah)} ﴿${m.ayah}﴾` }), ' ',
+      h('strong', { text: `${surahName(m.surah)} ${ayahMark(m.ayah)}` }), ' ',
       h('span', { class: 'muted small', text: formatDate(m.date) }),
       m.missing?.length ? h('p', { class: 'small', lang: 'ar', text: `${t('mistake_missing')}: ${m.missing.join('، ')}` }) : null,
       m.substituted?.length ? h('p', { class: 'small', lang: 'ar', text: `${t('mistake_substituted')}: ${m.substituted.join('، ')}` }) : null))

@@ -14,7 +14,7 @@
 import { AYAH_AUDIO, getAyahEditions, getSurah } from '../core/api.js';
 import { stripBasmala } from '../core/arabic.js';
 import { h, scrollIntoViewSmart } from '../core/dom.js';
-import { getLang, isArabic, onLanguageChange, t } from '../core/i18n.js';
+import { ayahMark, getLang, isArabic, onLanguageChange, t } from '../core/i18n.js';
 import { PAGE_COUNT, isSajda, juzOf, juzStart, pageEnd, pageOf, pageStart } from '../core/mushaf.js';
 import { getSurahMeta, surahName } from '../core/quran.js';
 import { markRead } from '../core/reading-log.js';
@@ -273,7 +273,7 @@ export function playAyah(index, { audio = true } = {}) {
 
   span.after(el.details); // show tafsir and translation right under the ayah (original behaviour)
   el.details.hidden = false;
-  el.detailsTitle.textContent = `${t('ayah_label')} ﴿${ayah.numberInSurah}﴾`;
+  el.detailsTitle.textContent = `${t('ayah_label')} ${ayahMark(ayah.numberInSurah)}`;
   resetBookmarkButton();
   document.dispatchEvent(new CustomEvent('ayahselect', { detail: { surah: state.surah, ayah: ayah.numberInSurah } }));
   loadDetails();
@@ -489,7 +489,7 @@ export function initReader({ onBookmark }) {
     if (state.ayahs.length) { showPage(state.page ?? 0); if (!pagesView()) renderPosition(state.active ?? 0); }
     if (!state.range) stopRange();
     if (state.active !== null && !el.details.hidden) {
-      el.detailsTitle.textContent = `${t('ayah_label')} ﴿${state.ayahs[state.active].numberInSurah}﴾`;
+      el.detailsTitle.textContent = `${t('ayah_label')} ${ayahMark(state.ayahs[state.active].numberInSurah)}`;
       resetBookmarkButton();
       loadDetails();
     }

@@ -5,7 +5,7 @@
 import { getSurah } from '../core/api.js';
 import { stripBasmala } from '../core/arabic.js';
 import { h, localDateKey } from '../core/dom.js';
-import { getLang, onLanguageChange, t } from '../core/i18n.js';
+import { ayahMark, getLang, onLanguageChange, t } from '../core/i18n.js';
 import { dueRevisions, loadMemo, memoTotals, todayCount } from '../core/memorization-store.js';
 import { openDialog } from '../core/modal.js';
 import { getSurahMeta, surahName } from '../core/quran.js';
@@ -117,7 +117,7 @@ async function renderCompanion() {
   box.replaceChildren(
     h('article', { class: 'companion-card companion-card--verse' },
       h('h3', { text: t('companion_verse') }), verse,
-      h('button', { class: 'link-btn', type: 'button', text: `${surahName(s)} ﴿${a}﴾ — ${t('learn_open_in_mushaf')}`, on: { click: () => actions.readSurah(s, a - 1) } })),
+      h('button', { class: 'link-btn', type: 'button', text: `${surahName(s)} ${ayahMark(a)} — ${t('learn_open_in_mushaf')}`, on: { click: () => actions.readSurah(s, a - 1) } })),
     h('article', { class: 'companion-card' },
       h('h3', { text: t('companion_dhikr') }),
       h('p', { class: 'companion-dhikr', lang: 'ar', dir: 'rtl', text: dhikr.text }),
