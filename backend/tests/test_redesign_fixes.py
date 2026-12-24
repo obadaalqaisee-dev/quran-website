@@ -38,6 +38,12 @@ def test_malformed_or_out_of_order_timings_are_never_relayed(client, upstream, t
     assert r.status_code == 502
 
 
+def test_sunset_after_midnight_is_valid():
+    day = {"Fajr": "02:04", "Sunrise": "02:55", "Dhuhr": "13:30", "Asr": "18:23", "Maghrib": "00:04", "Isha": "00:52"}
+    assert prayer_service.valid_timings(day)  # Reykjavik, 21 June
+    assert not prayer_service.valid_timings(day | {"Maghrib": "09:00"})
+
+
 def test_isha_after_midnight_is_valid():
     t = {"Fajr": "01:40", "Sunrise": "04:43", "Dhuhr": "13:02", "Asr": "17:25", "Maghrib": "21:22", "Isha": "00:10"}
     assert prayer_service.valid_timings(t)

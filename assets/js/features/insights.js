@@ -20,7 +20,7 @@ import { onReadingChange, readToday, readTotal } from '../core/reading-log.js';
 import { getSettings, onSettingsChange } from '../core/settings.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { LESSONS } from '../data/prayer-lessons.js';
-import { loadLearning, onLearningChange, openLesson } from './learn.js';
+import { loadLearning, localQuestion, onLearningChange, openLesson } from './learn.js';
 import { reciterBySlug, reciterLabel } from './player.js';
 import { getToday } from './wird.js';
 
@@ -197,7 +197,8 @@ function memoInsights(today) {
 // ----------------------------------------------------------------------------- daily challenge
 export function challengeCard() {
   const today = localDateKey();
-  const question = questionOfDay(dayNumber());
+  const original = questionOfDay(dayNumber());
+  const question = original && { ...original, ...localQuestion(original, original.id.replace('#', ':')) };
   const card = h('article', { class: 'companion-card challenge-card', id: 'challengeCard' }, h('h3', { text: t('challenge_title') }));
   el.challenge = card;
   if (!question) { card.append(empty('challenge_none')); return card; }
@@ -205,7 +206,7 @@ export function challengeCard() {
   const feedback = h('p', { class: 'quiz-feedback small', attrs: { 'aria-live': 'polite' } });
   const lessonTitle = question.lessonTitle?.[getLang()] || question.lessonTitle?.ar || '';
   const options = h('div', { class: 'quiz-options' }, ...question.options.map((opt, i) => h('button', {
-    type: 'button', class: 'quiz-option', text: opt, dataset: { o: i }, lang: 'ar', dir: 'rtl',
+    type: 'button', class: 'quiz-option', text: opt, dataset: { o: i }, ...(question.lang ? { lang: 'ar', dir: 'rtl' } : {}),
     on: { click: () => reveal(answerChallenge(today, question, i)) },
   })));
   function reveal(entry) {
@@ -221,7 +222,7 @@ export function challengeCard() {
     card.append(h('p', { class: 'small muted challenge-stats', text: t('challenge_stats', { correct: stats.correct, answered: stats.answered }) }));
   }
   card.append(
-    h('p', { class: 'challenge-q', lang: 'ar', dir: 'rtl', text: question.q }),
+    h('p', { class: 'challenge-q', ...(question.lang ? { lang: 'ar', dir: 'rtl' } : {}), text: question.q }),
     options, feedback,
     h('button', { class: 'link-btn small', type: 'button', text: t('challenge_from', { lesson: `${question.icon || ''} ${lessonTitle}`.trim() }), on: { click: () => openLesson(question.lessonId) } }));
   if (done && done.q === question.id) reveal(done);

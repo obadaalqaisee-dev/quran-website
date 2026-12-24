@@ -78,8 +78,8 @@ describe('learn the correct prayer', () => {
     assert.ok(await page.locator('#postureTutorial .stepper-nav .btn-primary').isDisabled());
     // The diagrams load (offline-capable local files). Wait for the load instead of checking the instant the
     // step changes: on a slow CI runner the image may still be decoding (this was a flaky failure in CI).
-    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial img'); return img.complete && img.naturalWidth > 0; }, null, { timeout: 10_000 });
-    assert.ok(await page.locator('#postureTutorial img').evaluate((img) => img.complete && img.naturalWidth > 0));
+    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial .stepper-figure img'); return img.complete && img.naturalWidth > 0; }, null, { timeout: 10_000 });
+    assert.ok(await page.locator('#postureTutorial .stepper-figure img').evaluate((img) => img.complete && img.naturalWidth > 0));
 
     // Lesson: wudu — the Quran citation is the verified text of 5:6.
     await page.click('#lessonGrid [data-id="wudu"]');
@@ -111,7 +111,7 @@ describe('learn the correct prayer', () => {
     const { page } = s;
     assert.equal(await page.locator('#scholarGrid .scholar-card').count(), 3);
     const statuses = await page.locator('#scholarGrid .status-pill').allTextContents();
-    assert.ok(statuses.includes('موقع رسمي') && statuses.includes('نتائج بحث') && statuses.includes('رابط كان منشورًا في الموقع'));
+    assert.ok(statuses.includes('موقع رسمي') && statuses.includes('نتائج بحث') && statuses.includes('القناة الرسمية'));
     for (const a of await page.locator('#learnSection a[target="_blank"]').all()) assert.equal(await a.getAttribute('rel'), 'noopener noreferrer');
     assert.match(await text(page, '#learnSection'), /لا يعني ذكر عالم هنا أنه يزكّي هذا الموقع/);
     await close(s);
@@ -326,7 +326,7 @@ describe('reading and listening', () => {
     await page.selectOption('#juzSelect', { value: '30' });
     await page.waitForFunction(() => /\s78$/.test(document.getElementById('readingLabel').textContent));
     await page.click('#surahGrid [data-action="read"][data-surah="96"]');
-    await page.waitForSelector('#ayah-18');
+    await page.waitForSelector('#ayah-18', { state: 'attached' }); // on a later Mushaf page
     assert.equal(await page.locator('#readingText .sajda-mark').count(), 1, '96:19 is a sajda ayah');
     await page.selectOption('#readingTheme', 'sepia');
     assert.ok(await page.locator('.reading-box.reading-theme--sepia').count());
@@ -414,7 +414,7 @@ describe('dashboard, settings and search', () => {
     await page.selectOption('#setTranslation', 'fr.hamidullah');
     await page.selectOption('#setReciter', 'muaiqly');
     const settings = JSON.parse(await page.evaluate(() => localStorage.getItem('userSettings')));
-    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah', prayerMethod: 'auto', asrSchool: 'auto' });
+    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah', prayerMethod: 'auto', asrSchool: 'auto', highLatitude: 'angle', timeFormat: '12', prayerAdjust: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 } });
     assert.equal(await page.evaluate(() => localStorage.getItem('reciter')), 'muaiqly', 'original key reused');
     await page.keyboard.press('Escape');
     assert.match(await text(page, '#journeyGrid'), /من 25 آيات اليوم/);
@@ -522,8 +522,8 @@ describe('preservation, accessibility and PWA', () => {
     await page.reload();
     await page.waitForSelector('#lessonGrid .lesson-card');
     assert.ok(await page.locator('.hero-bg').evaluate((img) => img.complete && img.naturalWidth > 0), 'hero artwork offline');
-    await page.locator('#postureTutorial img').scrollIntoViewIfNeeded(); // loading="lazy"
-    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial img'); return img.complete && img.naturalWidth > 0; });
+    await page.locator('#postureTutorial .stepper-figure img').scrollIntoViewIfNeeded(); // loading="lazy"
+    await page.waitForFunction(() => { const img = document.querySelector('#postureTutorial .stepper-figure img'); return img.complete && img.naturalWidth > 0; });
     const manifest = await page.evaluate(async () => (await fetch('manifest.json')).json());
     assert.equal(manifest.theme_color, '#102a5c');
     assert.ok(manifest.shortcuts.some((x) => x.url.endsWith('#learnSection')));

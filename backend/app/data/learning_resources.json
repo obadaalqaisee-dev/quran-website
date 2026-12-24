@@ -63,13 +63,27 @@
    "scholar_name_ar": "الشيخ عثمان الخميس",
    "scholar_name_en": "Sheikh Othman Al-Khamees",
    "kind": "video",
-   "status": "existing",
-   "checked": false,
-   "url": "https://www.youtube.com/watch?v=W-jX2kY0vR8",
-   "title_ar": "شرح مرئي عملي لصفة صلاة النبي ﷺ",
-   "title_en": "Practical video on the Prophet’s ﷺ prayer",
+   "status": "official",
+   "checked": true,
+   "url": "https://www.youtube.com/watch?v=SKQ4wPM_nOA",
+   "title_ar": "تطبيق عملي لصلاة أربع ركعات (القناة الرسمية للشيخ)",
+   "title_en": "A four-rak‘ah prayer demonstrated (the sheikh’s official channel, Arabic)",
    "topic": "steps",
    "position": 100
+  },
+  {
+   "id": "kham-wudu",
+   "scholar": "khamees",
+   "scholar_name_ar": "الشيخ عثمان الخميس",
+   "scholar_name_en": "Sheikh Othman Al-Khamees",
+   "kind": "video",
+   "status": "official",
+   "checked": true,
+   "url": "https://www.youtube.com/watch?v=zWzAG0NWgBg",
+   "title_ar": "صفة وضوء النبي ﷺ (القناة الرسمية للشيخ)",
+   "title_en": "How the Prophet ﷺ made wudu (the sheikh’s official channel, Arabic)",
+   "topic": "wudu",
+   "position": 101
   },
   {
    "id": "kham-search",
@@ -83,7 +97,7 @@
    "title_ar": "دروس الشيخ في صفة الصلاة — بحث في يوتيوب",
    "title_en": "The sheikh’s lessons on the prayer — YouTube search",
    "topic": "steps",
-   "position": 101
+   "position": 102
   },
   {
    "id": "baz-site",

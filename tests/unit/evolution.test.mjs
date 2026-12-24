@@ -201,11 +201,12 @@ test('scholar resources: https only, honest status, no fabricated deep links; ba
   for (const r of all) {
     assert.match(r.url, /^https:\/\//);
     assert.ok(['existing', 'official', 'search'].includes(r.status), r.id);
-    assert.equal(r.checked, false, 'nothing claims a live check that did not happen');
+    assert.equal(r.checked, ['kham-video', 'kham-wudu'].includes(r.id), 'only links whose check is recorded in docs/link_audit.md claim one');
     if (r.status === 'search') assert.match(r.url, /search_query=|\/search\?/);
-    if (r.status === 'official') assert.match(r.url, /^https:\/\/[^/]+\/$/, 'official sites link to the home page only');
+    if (r.status === 'official' && r.kind === 'site') assert.match(r.url, /^https:\/\/[^/]+\/$/, 'official sites link to the home page only');
+    if (r.status === 'official' && r.kind === 'video') assert.ok(r.checked && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.url), 'a specific video only after its check');
   }
-  assert.deepEqual(all.filter((r) => r.status === 'existing').map((r) => r.url), ['https://www.youtube.com/watch?v=W-jX2kY0vR8']);
+  assert.deepEqual(all.filter((r) => r.status === 'existing').map((r) => r.url), [], 'the old video was deleted from YouTube; its replacement is on the official channel');
   const backend = loadJSON('learning_resources.json').resources;
   assert.deepEqual(backend.map((r) => [r.id, r.url, r.status]), [...all, ...VERIFY_TOOLS].map((r) => [r.id, r.url, r.status]));
 });
@@ -301,13 +302,16 @@ test('original storage keys are unchanged; new features only add new keys', asyn
 test('settings defaults keep the original behaviour (10-minute prayer warning, Sahih International)', async () => {
   store.delete('userSettings');
   const { getSettings, updateSettings } = await import('../../assets/js/core/settings.js');
-  assert.deepEqual(getSettings(), { dailyGoal: 10, notifyBefore: 10, alwaysTafsir: false, arTranslation: 'en.sahih', prayerMethod: 'auto', asrSchool: 'auto' });
+  assert.deepEqual(getSettings(), { dailyGoal: 10, notifyBefore: 10, alwaysTafsir: false, arTranslation: 'en.sahih', prayerMethod: 'auto', asrSchool: 'auto', highLatitude: 'angle', timeFormat: '12', prayerAdjust: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 } });
   updateSettings({ prayerMethod: '4', asrSchool: 1 });
   assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], [4, 1]);
   updateSettings({ prayerMethod: 6, asrSchool: 2 }); // 6 is not an aladhan method; 2 is no school → auto
   assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], ['auto', 'auto']);
-  updateSettings({ prayerMethod: 0, asrSchool: '0' }); // 0 (Shia Ithna-Ashari) and the standard Asr are real choices
-  assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], [0, 0]);
+  updateSettings({ prayerMethod: 0, asrSchool: '0' }); // 0 (Shia Ithna-Ashari) was removed (docs/content_policy.md) → auto; the standard Asr is a real choice
+  assert.deepEqual([getSettings().prayerMethod, getSettings().asrSchool], ['auto', 0]);
+  updateSettings({ highLatitude: 'nonsense', timeFormat: '24', prayerAdjust: { Fajr: 2, Isha: 99, Asr: 1.5 } });
+  assert.deepEqual([getSettings().highLatitude, getSettings().timeFormat], ['angle', '24']);
+  assert.deepEqual(getSettings().prayerAdjust, { Fajr: 2, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 });
   updateSettings({ prayerMethod: 'auto', asrSchool: 'auto' });
   updateSettings({ notifyBefore: 7 }); // not an allowed choice → default
   assert.equal(getSettings().notifyBefore, 10);

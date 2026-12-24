@@ -9,8 +9,11 @@
 //   last-resort default (the original behaviour) for a time zone the table does not know.
 // * A visitor can override the method and the Asr school in the settings.
 
-/** Aladhan method ids offered in the settings (6 is not used by aladhan.com). */
-export const METHODS = [3, 4, 5, 23, 8, 9, 10, 16, 1, 2, 7, 0, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22];
+/**
+ * Aladhan method ids offered in the settings. 6 is not used by aladhan.com; 0 and 7 are the Shia (Jafari) methods,
+ * left out by the site's content policy (docs/content_policy.md). A stored 0 or 7 falls back to 'auto' (core/settings.js).
+ */
+export const METHODS = [3, 4, 5, 23, 8, 9, 10, 16, 1, 2, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22];
 export const DEFAULT_METHOD = 3; // Muslim World League: the usual international default
 
 /** Country (ISO 3166-1 alpha-2) → aladhan method id. */
@@ -22,7 +25,6 @@ export const COUNTRY_METHOD = {
   EG: 5, SD: 5, LY: 5, SS: 5, // Egyptian General Authority of Survey
   TN: 18, DZ: 19, MA: 21, // Tunisia, Algeria, Morocco
   IQ: 3, SY: 3, LB: 3, MR: 3, SO: 3, DJ: 3, KM: 3, // Muslim World League
-  IR: 7, // Institute of Geophysics, University of Tehran
   TR: 13, AZ: 13, // Diyanet İşleri Başkanlığı
   PK: 1, IN: 1, BD: 1, AF: 1, LK: 1, NP: 1, // University of Islamic Sciences, Karachi
   MY: 17, SG: 11, BN: 11, ID: 20, // JAKIM, MUIS, KEMENAG

@@ -111,7 +111,7 @@ describe('global Quran player', () => {
     await page.waitForSelector('#surahGrid .surah-card');
     // Reading a surah while the player is idle selects it in the player (cued, not played).
     await page.click('#surahGrid [data-action="read"][data-surah="67"]');
-    await page.waitForSelector('#ayah-29');
+    await page.waitForSelector('#ayah-29', { state: 'attached' }); // on a later Mushaf page
     await page.waitForFunction(() => /Al-Mulk/.test(document.getElementById('gpSurahBtn').textContent));
     assert.equal(await page.evaluate(() => document.getElementById('audioPlayer').paused), true, 'not played by itself');
     assert.equal(await page.getAttribute('#surahGrid .surah-card[data-surah="67"]', 'aria-current'), 'true');
@@ -166,6 +166,9 @@ describe('global Quran player', () => {
 });
 
 // ===================================================================== prayer accuracy safeguards
+/** The comparison with aladhan.com (mocked) has finished; the calculated times are shown before it starts. */
+const compared = (page) => page.waitForFunction(async () => (await import('./assets/js/features/prayer.js'))._prayerState.checkState !== 'pending');
+
 describe('prayer times: location, validation and fallback', () => {
   const spyGeo = () => {
     window.__geoCalls = 0;
@@ -177,10 +180,14 @@ describe('prayer times: location, validation and fallback', () => {
     const s = await open({ hash: '#/prayer', init: [spyGeo] });
     const { page } = s;
     await page.waitForSelector('.prayer-card');
+    await compared(page);
     assert.equal(await page.evaluate(() => window.__geoCalls), 0, 'geolocation is not requested without permission');
     assert.equal(await page.locator('.prayer-card').count(), 5);
     assert.match(await page.textContent('.sunrise-card'), /الشروق/);
-    assert.match(await page.textContent('.sunrise-card'), /07:08 AM/);
+    // The calculated sunrise of Amman, not the fixed 07:08 of the mocked service: the service never replaces it.
+    const sunrise = await page.evaluate(async () => { const { _prayerState: st, formatTime } = await import('./assets/js/features/prayer.js'); return formatTime(st.days[1].timings.Sunrise); });
+    assert.ok((await page.textContent('.sunrise-card')).includes(sunrise));
+    assert.match(sunrise, /^0[5-7]:\d\d AM$/);
     assert.match(await page.textContent('#prayerSource'), /aladhan\.com/);
     assert.match(await page.textContent('#prayerMethodInfo'), /وزارة الأوقاف/);
     await close(s);
@@ -196,6 +203,7 @@ describe('prayer times: location, validation and fallback', () => {
     const before = calls.length;
     await page.click('#prayerPlaceForm button[type="submit"]');
     await page.waitForFunction(() => /إربد/.test(document.getElementById('prayerPlaceName').textContent));
+    await compared(page);
     assert.ok(calls.slice(before).some((c) => /timings\/\d\d-\d\d-\d{4}\?latitude=32\.56&longitude=35\.85&method=23$/.test(c)), calls.slice(before).join('\n'));
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('prayerLocation'))), { mode: 'city', id: 'jo-irbid' });
     assert.match(await page.textContent('#prayerLocation'), /إربد/);
@@ -221,6 +229,7 @@ describe('prayer times: location, validation and fallback', () => {
     const before = calls.length;
     await page.click('#prayerPlaceForm button[type="submit"]');
     await page.waitForFunction(() => /29\.53/.test(document.getElementById('prayerPlaceName').textContent));
+    await compared(page);
     assert.ok(calls.slice(before).some((c) => /latitude=29\.53&longitude=35\.01&method=23$/.test(c)), 'Aqaba: Jordanian method');
     await close(s);
   });
@@ -231,7 +240,9 @@ describe('prayer times: location, validation and fallback', () => {
     await context.route(/https:\/\/api\.aladhan\.com\/.*/, (route) => route.fulfill({ status: 503, body: 'down' }));
     await page.reload();
     await page.waitForSelector('.prayer-card');
+    await compared(page);
     assert.match(await page.textContent('#prayerSource'), /على جهازك/);
+    assert.doesNotMatch(await page.textContent('#prayerSource'), /aladhan/);
     assert.match(await page.textContent('#prayerWarning'), /تقريبية/);
     const times = await page.locator('.prayer-card p').allTextContents();
     assert.equal(times.length, 5);
@@ -264,6 +275,7 @@ describe('prayer times: location, validation and fallback', () => {
     const s = await open({ hash: '#/prayer', init: [spyGeo], permissions: ['geolocation'], geolocation: { latitude: 32.0728, longitude: 36.088 } });
     const { page, calls } = s;
     await page.waitForSelector('.prayer-card');
+    await compared(page);
     // Permission already granted by the visitor: the position is used (as before), with the Jordanian method.
     assert.ok(calls.some((c) => /latitude=32\.07&longitude=36\.09&method=23$/.test(c)), calls.join('\n'));
     assert.match(await page.textContent('#prayerLocation'), /موقعك الحالي/);
@@ -348,7 +360,7 @@ describe('tajweed Mushaf', () => {
   test('colouring is a layer: the text of every ayah is identical on and off; remembered; legend explains with a real example', async () => {
     const s = await open({ hash: '#/quran/2' });
     const { page } = s;
-    await page.waitForSelector('#ayah-285');
+    await page.waitForSelector('#ayah-285', { state: 'attached' }); // on a later Mushaf page
     const plain = await page.locator('#readingText .ayah-span').allTextContents();
     await page.check('#tajweedToggle');
     await page.waitForSelector('#readingText.tajweed-on .tj');

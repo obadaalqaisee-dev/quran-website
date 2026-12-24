@@ -140,4 +140,4 @@ class DataImport(Base):
     imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
-__all__ = ["Base", "Surah", "Ayah", "Edition", "AyahText", "Reciter", "Dhikr", "DataImport"]
+__all__ = ["Base", "Surah", "Ayah", "Edition", "AyahText", "Reciter", "Dhikr", "LearningResource", "DataImport"]

@@ -74,9 +74,12 @@ def test_learning_resources_have_honest_status_and_https(client):
         assert r["status"] in {"existing", "official", "search"}
         assert r["url"].startswith("https://")
         assert r["checked_at"] is None  # nothing is claimed as checked until a live link check runs
-    # The only video link presented as a specific video is the one that was already on the site.
+    # The videos presented as specific videos: both confirmed on the scholar's own channel (docs/link_audit.md).
     videos = [r for r in data if r["kind"] == "video" and r["status"] != "search"]
-    assert [r["url"] for r in videos] == ["https://www.youtube.com/watch?v=W-jX2kY0vR8"]
+    assert [r["url"] for r in videos] == [
+        "https://www.youtube.com/watch?v=SKQ4wPM_nOA",
+        "https://www.youtube.com/watch?v=zWzAG0NWgBg",
+    ]
     assert all("search_query=" in r["url"] for r in data if r["kind"] == "video" and r["status"] == "search")
 
 

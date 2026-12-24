@@ -1,0 +1,342 @@
+{
+ "note": "Times published by or attributed to prayer-time authorities, read through a web search index on 2026-12-24 (the sites themselves were not reachable). kind 'official': the authority's own site or dataset. kind 'attributed': a news or prayer site that names the authority. Order: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha; null where the source gave none.",
+ "tables": [
+  {
+   "place": "Amman",
+   "lat": 31.9539,
+   "lng": 35.9106,
+   "zone": "Asia/Amman",
+   "method": 23,
+   "kind": "official",
+   "authority": "Ministry of Awqaf, Jordan",
+   "source": "https://www.awqaf.gov.jo/ar/Pages/PrayerTime",
+   "limit": 1,
+   "days": {
+    "2026-11-10": [
+     "05:36",
+     "06:54",
+     "12:21",
+     "15:19",
+     "17:46",
+     "19:04"
+    ],
+    "2026-11-15": [
+     "05:40",
+     "06:58",
+     "12:21",
+     "15:17",
+     "17:43",
+     "19:01"
+    ],
+    "2026-11-16": [
+     "05:41",
+     "06:59",
+     "12:21",
+     "15:16",
+     "17:43",
+     "19:01"
+    ],
+    "2026-11-17": [
+     "05:42",
+     "07:00",
+     "12:22",
+     "15:16",
+     "17:42",
+     "19:01"
+    ],
+    "2026-11-18": [
+     "05:42",
+     "07:01",
+     "12:22",
+     "15:16",
+     "17:42",
+     "19:00"
+    ],
+    "2026-11-19": [
+     "05:43",
+     "07:02",
+     "12:22",
+     "15:15",
+     "17:41",
+     "19:00"
+    ]
+   }
+  },
+  {
+   "place": "Cairo",
+   "lat": 30.0444,
+   "lng": 31.2357,
+   "zone": "Africa/Cairo",
+   "method": 5,
+   "kind": "official",
+   "authority": "Egyptian General Authority of Survey",
+   "source": "https://www.esa.gov.eg/praytimes.aspx",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "05:15",
+     "06:48",
+     "11:54",
+     "14:42",
+     "17:01",
+     "18:24"
+    ]
+   }
+  },
+  {
+   "place": "Singapore",
+   "lat": 1.3521,
+   "lng": 103.8198,
+   "zone": "Asia/Singapore",
+   "method": 11,
+   "kind": "attributed",
+   "authority": "MUIS",
+   "source": "https://www.prayertime.sg/",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "05:40",
+     "07:04",
+     "13:06",
+     "16:30",
+     "19:07",
+     "20:22"
+    ]
+   }
+  },
+  {
+   "place": "Istanbul",
+   "lat": 41.0082,
+   "lng": 28.9784,
+   "zone": "Europe/Istanbul",
+   "method": 13,
+   "kind": "attributed",
+   "authority": "Diyanet",
+   "source": "https://www.cnnturk.com/namaz-vakitleri/istanbul-namaz-saati/",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "06:47",
+     "08:20",
+     "13:08",
+     "15:27",
+     "17:47",
+     "19:14"
+    ]
+   }
+  },
+  {
+   "place": "Kuala Lumpur",
+   "lat": 3.139,
+   "lng": 101.6869,
+   "zone": "Asia/Kuala_Lumpur",
+   "method": 17,
+   "kind": "attributed",
+   "authority": "JAKIM (zone WLY01)",
+   "source": "https://www.waktusolat.net/kawasan/wly01/default/2026-06-06",
+   "limit": 2,
+   "days": {
+    "2026-06-06": [
+     "05:50",
+     "07:02",
+     "13:15",
+     "16:40",
+     "19:23",
+     "20:39"
+    ],
+    "2026-12-24": [
+     "06:02",
+     "07:14",
+     "13:15",
+     "16:38",
+     "19:12",
+     "20:27"
+    ]
+   }
+  },
+  {
+   "place": "Jakarta",
+   "lat": -6.2088,
+   "lng": 106.8456,
+   "zone": "Asia/Jakarta",
+   "method": 20,
+   "kind": "attributed",
+   "authority": "Kemenag",
+   "source": "https://dataindonesia.id/varia/detail/jadwal-sholat-hari-ini-di-jakarta-dan-sekitarnya-kamis-24-desember-2026",
+   "limit": 1,
+   "days": {
+    "2026-06-21": [
+     "04:40",
+     "05:58",
+     "11:58",
+     "15:19",
+     "17:51",
+     "19:05"
+    ],
+    "2026-12-24": [
+     "04:15",
+     "05:34",
+     "11:56",
+     "15:22",
+     "18:10",
+     "19:26"
+    ]
+   }
+  },
+  {
+   "place": "Makkah",
+   "lat": 21.4225,
+   "lng": 39.8262,
+   "zone": "Asia/Riyadh",
+   "method": 4,
+   "kind": "attributed",
+   "authority": "Umm al-Qura",
+   "source": "https://prayertimessaudi.com/prayer-times-mecca.html",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "05:33",
+     "06:55",
+     "12:21",
+     "15:25",
+     "17:46",
+     "19:16"
+    ]
+   }
+  },
+  {
+   "place": "Rabat",
+   "lat": 34.0209,
+   "lng": -6.8416,
+   "zone": "Africa/Casablanca",
+   "method": 21,
+   "kind": "attributed",
+   "authority": "Ministry of Habous, Morocco",
+   "source": "https://en.yabiladi.com/prieres/details/95/rabat.html",
+   "limit": 1,
+   "days": {
+    "2026-06-21": [
+     "04:24",
+     null,
+     "13:34",
+     "17:15",
+     null,
+     "22:20"
+    ],
+    "2026-12-24": [
+     "05:55",
+     "07:27",
+     "12:32",
+     "15:06",
+     "17:28",
+     "18:49"
+    ]
+   }
+  },
+  {
+   "place": "Kuwait",
+   "lat": 29.3759,
+   "lng": 47.9774,
+   "zone": "Asia/Kuwait",
+   "method": 9,
+   "kind": "attributed",
+   "authority": "Kuwait (Al-Anba)",
+   "source": "https://www.alanba.com.kw/prayers/",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "05:14",
+     "06:39",
+     "11:47",
+     "14:37",
+     "16:55",
+     "18:17"
+    ]
+   }
+  },
+  {
+   "place": "Doha",
+   "lat": 25.2854,
+   "lng": 51.531,
+   "zone": "Asia/Qatar",
+   "method": 10,
+   "kind": "attributed",
+   "authority": "Qatar",
+   "source": "https://www.halaltrip.com/ar/prayer-tools/prayer-times/qatar/doha",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "04:55",
+     "06:16",
+     "11:33",
+     "14:31",
+     "16:50",
+     "18:20"
+    ]
+   }
+  },
+  {
+   "place": "Algiers",
+   "lat": 36.7538,
+   "lng": 3.0588,
+   "zone": "Africa/Algiers",
+   "method": 19,
+   "kind": "attributed",
+   "authority": "Algeria",
+   "source": "https://www.al-adkar.com/salat/algiers",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "06:25",
+     null,
+     "12:48",
+     "15:19",
+     "17:37",
+     "19:05"
+    ]
+   }
+  },
+  {
+   "place": "Dubai",
+   "lat": 25.2048,
+   "lng": 55.2708,
+   "zone": "Asia/Dubai",
+   "method": 16,
+   "kind": "attributed",
+   "authority": "IACAD",
+   "source": "https://globalprayertimes.org/uae/dubai/timetable/",
+   "limit": 1,
+   "days": {
+    "2026-12-24": [
+     "05:39",
+     "07:01",
+     "12:21",
+     "15:16",
+     "17:39",
+     "18:58"
+    ]
+   }
+  },
+  {
+   "place": "Tunis",
+   "lat": 36.8065,
+   "lng": 10.1815,
+   "zone": "Africa/Tunis",
+   "method": 18,
+   "kind": "attributed",
+   "authority": "Tunisia",
+   "source": "https://ar.assabile.com/prayer-times/tunisia/tunis",
+   "limit": 8,
+   "days": {
+    "2026-12-24": [
+     "05:56",
+     "07:29",
+     "12:26",
+     "14:50",
+     "17:11",
+     "18:42"
+    ]
+   }
+  }
+ ]
+}

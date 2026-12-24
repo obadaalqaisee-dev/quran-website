@@ -49,7 +49,7 @@ describe('responsive layout', () => {
       assert.ok((await overflow()) <= 0, `ar overflow ${await overflow()}px`);
       if (SHOTS) await page.screenshot({ path: join(SHOTS, `home-${width}.png`), fullPage: width <= 390 });
       await page.click('#surahGrid [data-action="read"][data-surah="2"]');
-      await page.waitForSelector('#ayah-10');
+      await page.waitForSelector('#ayah-10', { state: 'attached' }); // on the next Mushaf page
       await page.click('#ayah-4');
       assert.ok((await overflow()) <= 0, 'reading view overflow');
       if (SHOTS) await page.locator('#readingSection').screenshot({ path: join(SHOTS, `reading-${width}.png`) });

@@ -1,3 +1,20 @@
+# External link audit
+
+## 2026-12-24
+
+| Group | Result |
+|---|---|
+| **Broken and replaced** | YouTube `W-jX2kY0vR8` (academy lesson, scholars): deleted, 404 for the video and its thumbnail. Replaced by `SKQ4wPM_nOA`, "الشيخ د. عثمان الخميس تطبيق صلاة اربع ركعات تعليمية" |
+| Added | YouTube `zWzAG0NWgBg`, "صفة وضوء النبي - الشيخ عثمان الخميس", in the wudu lesson |
+| Verified working | Both videos (oEmbed: public, embeddable, on the sheikh's own channel `@othmanalkamees`; thumbnails load), 5 YouTube search pages, binothaimeen.net, binbaz.org.sa, dorar.net, sunnah.com, archive.org, the ayah audio, and the three APIs |
+| Reciters | 32/32 files answer with a redirect to `cdn.mp3quran.net`, which the site's security policy allows. The files behind the redirect were not fetched today (host not allowed here); the audit of 2026-12-20 did |
+| Not checked | Instagram and Facebook profiles, the site's own address (hosts not allowed here); playback inside a phone; regional blocking |
+
+The earlier audit called the deleted video "reachable" because a YouTube watch page answers 200 even for a deleted video. `scripts/check_links.py`
+now asks YouTube's oEmbed service, which gives the real state, the title and the channel.
+
+The results below are from the previous audit.
+
 # External link audit (2026-12-20)
 
 Run with `python3 scripts/check_links.py` (needs internet). The checker now covers `index.html`, `about.html`,

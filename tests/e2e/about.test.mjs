@@ -348,7 +348,7 @@ describe('rosary in Hisn al-Muslim; prayer learning in the academy', () => {
     assert.equal(steps.length, 5);
     assert.equal(steps[0], '1. الوضوء، النية، وتكبيرة الإحرام (القيام)');
     assert.equal(await page.locator('#lessonBody .prayer-step img[src^="assets/img/prayer/"]').count(), 5);
-    assert.equal(await page.getAttribute('#lessonBody .video-link', 'href'), 'https://www.youtube.com/watch?v=W-jX2kY0vR8');
+    assert.equal(await page.getAttribute('#lessonBody .video-link', 'href'), 'https://www.youtube.com/watch?v=SKQ4wPM_nOA');
     await page.click('#lessonDone');
     await page.keyboard.press('Escape');
     // The academy's prayer course lists it first; the original translations follow the language.

@@ -6,14 +6,17 @@
 //   * reading themes (paper, sepia, night) and the existing font-size controls;
 //   * reading progress: ayahs shown on screen are logged per day (daily goal, khatma progress);
 //   * continue playback to the next ayah, and repeat a range of ayahs N times;
+//   * Mushaf pages: the surah is split at the page boundaries of the Madinah Mushaf (604 pages) and shown one page at a time,
+//     with the parts of neighbouring surahs that share the page; the former continuous view remains as a choice.
+//     Line breaks follow the screen, not the printed lines; not a letter of the text changes;
 //   * sajda markers; optional tafsir in every interface language; choice of translation in Arabic UI.
 
 import { AYAH_AUDIO, getAyahEditions, getSurah } from '../core/api.js';
 import { stripBasmala } from '../core/arabic.js';
 import { h, scrollIntoViewSmart } from '../core/dom.js';
 import { getLang, isArabic, onLanguageChange, t } from '../core/i18n.js';
-import { isSajda, juzOf, juzStart, pageOf, pageStart } from '../core/mushaf.js';
-import { surahName } from '../core/quran.js';
+import { PAGE_COUNT, isSajda, juzOf, juzStart, pageEnd, pageOf, pageStart } from '../core/mushaf.js';
+import { getSurahMeta, surahName } from '../core/quran.js';
 import { markRead } from '../core/reading-log.js';
 import { getSettings, onSettingsChange } from '../core/settings.js';
 import { KEYS, getJSON, getString, setJSON, setString } from '../core/storage.js';
@@ -38,6 +41,129 @@ function renderHeader() {
   el.name.textContent = surahName(state.surah);
 }
 
+// ---------------------------------------------------------------- Mushaf pages
+const pagesView = () => getString(KEYS.readerView, 'pages') !== 'flow';
+const pageSheets = () => [...el.text.querySelectorAll('.mushaf-page')];
+
+/** The surah as page sheets: every ayah stays in the document, in order, exactly once. */
+function buildPages(ayahs) {
+  const fragment = document.createDocumentFragment();
+  let sheet = null;
+  ayahs.forEach((ayah, i) => {
+    const page = pageOf(state.surah, ayah.numberInSurah);
+    if (Number(sheet?.dataset.page) !== page) { sheet = h('div', { class: 'mushaf-page', dataset: { page } }); fragment.append(sheet); }
+    sheet.append(ayahNode(ayah, i), ' ');
+  });
+  return fragment;
+}
+
+/** Ayahs of a neighbouring surah on the shown page, as [surah, from, to] (inclusive). */
+function neighbours(page) {
+  const [s1, a1] = pageStart(page);
+  const end = pageEnd(page) ?? [115, 1];
+  const parts = [];
+  for (let s = s1; s <= Math.min(end[0], 114); s += 1) {
+    const from = s === s1 ? a1 : 1;
+    const to = s === end[0] ? end[1] - 1 : getSurahMeta(s).ayahCount;
+    if (to >= from && s !== state.surah) parts.push([s, from, to]);
+  }
+  return parts;
+}
+
+async function renderNeighbours(page) {
+  el.before.replaceChildren();
+  el.after.replaceChildren();
+  const surah = state.surah;
+  for (const [s, from, to] of neighbours(page)) {
+    const box = h('section', { class: 'page-neighbour', attrs: { 'aria-label': surahName(s) } });
+    (s < surah ? el.before : el.after).append(box);
+    getSurah(s).then((data) => {
+      if (state.page !== page || state.surah !== surah) return;
+      box.replaceChildren(
+        ...(from === 1 ? [h('p', { class: 'page-surah', text: surahName(s) }), ...(s === 1 || s === 9 ? [] : [h('p', { class: 'basmala', text: el.basmala.textContent })])] : []),
+        h('p', { class: 'quran-text' }, ...data.ayahs.filter((a) => a.numberInSurah >= from && a.numberInSurah <= to).flatMap((a) => [
+          h('span', {
+            class: 'page-ayah', attrs: { role: 'button', tabindex: '0' }, dataset: { surah: s, ayah: a.numberInSurah },
+          }, stripBasmala(a.text, s, a.numberInSurah), ' ', h('span', { class: 'ayah-number', text: `﴿${a.numberInSurah}﴾` })), ' '])),
+      );
+    }).catch(() => box.remove()); // the rest of the page is still complete for this surah
+  }
+}
+
+/** Show one page of the open surah. */
+function showPage(page, { scroll = false } = {}) {
+  const on = pagesView();
+  el.box.classList.toggle('is-paged', on);
+  el.pageHead.hidden = !on;
+  el.pageNav.hidden = !on;
+  const sheets = pageSheets();
+  if (!sheets.length) return;
+  const first = Number(sheets[0].dataset.page);
+  const target = Math.min(Number(sheets[sheets.length - 1].dataset.page), Math.max(first, page));
+  const changed = state.page !== target;
+  state.page = target;
+  for (const s of sheets) s.hidden = on && Number(s.dataset.page) !== target;
+  el.basmala.hidden = state.surah === 1 || state.surah === 9 || (on && target !== first);
+  if (!on) { el.before.replaceChildren(); el.after.replaceChildren(); el.banner.hidden = true; return; }
+  if (changed || !el.pageNumber.textContent) renderNeighbours(target);
+  const firstIndex = Number(sheets.find((s) => !s.hidden).querySelector('.ayah-span').dataset.index);
+  el.banner.hidden = target !== first || !neighbours(target).some(([s]) => s < state.surah);
+  el.banner.textContent = surahName(state.surah);
+  el.pageJuz.textContent = t('reader_juz_n', { n: juzOf(state.surah, state.ayahs[firstIndex].numberInSurah) });
+  el.pageSurah.textContent = surahName(state.surah);
+  el.pageNumber.textContent = String(target);
+  el.pageNumber.setAttribute('aria-label', t('reader_page_n', { n: target, total: PAGE_COUNT }));
+  el.pagePrev.disabled = target === 1;
+  el.pageNext.disabled = target === PAGE_COUNT;
+  renderPosition(state.active !== null && pageOf(state.surah, state.ayahs[state.active].numberInSurah) === target ? state.active : firstIndex);
+  if (scroll) scrollIntoViewSmart(el.pageHead);
+}
+
+/** Turn to any page of the Mushaf, opening the neighbouring surah when the page is outside this one. */
+function turnTo(page) {
+  if (page < 1 || page > PAGE_COUNT || !state.ayahs.length) return;
+  const inside = pageSheets().some((s) => Number(s.dataset.page) === page);
+  if (inside) { showPage(page, { scroll: true }); el.pageStatus.textContent = t('reader_page_n', { n: page, total: PAGE_COUNT }); return; }
+  goToPosition(pageStart(page));
+}
+
+function initPages() {
+  el.pageNext.addEventListener('click', () => turnTo(state.page + 1));
+  el.pagePrev.addEventListener('click', () => turnTo(state.page - 1));
+  el.viewCheck.checked = pagesView();
+  el.viewCheck.addEventListener('change', () => {
+    setString(KEYS.readerView, el.viewCheck.checked ? 'pages' : 'flow');
+    if (!state.ayahs.length) return;
+    const index = state.active ?? 0;
+    state.page = null;
+    showPage(pageOf(state.surah, state.ayahs[index].numberInSurah), { scroll: true });
+  });
+  const openNeighbour = (event) => {
+    const span = event.target.closest?.('.page-ayah');
+    if (!span || (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    readSurah(Number(span.dataset.surah), Number(span.dataset.ayah) - 1);
+  };
+  for (const box of [el.before, el.after]) { box.addEventListener('click', openNeighbour); box.addEventListener('keydown', openNeighbour); }
+  // Like the printed Mushaf in every interface language: the next page is to the left.
+  document.addEventListener('keydown', (event) => {
+    if (!pagesView() || el.section.hidden || !el.section.offsetParent || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target.closest?.('input, select, textarea, [role="listbox"], [role="combobox"], dialog, audio')) return;
+    event.preventDefault();
+    turnTo(state.page + (event.key === 'ArrowLeft' ? 1 : -1));
+  });
+  let start = null;
+  el.sheet.addEventListener('touchstart', (e) => { start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  el.sheet.addEventListener('touchend', (e) => {
+    if (!start || !pagesView()) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) turnTo(state.page + (dx > 0 ? 1 : -1));
+  }, { passive: true });
+}
+
 function ayahNode(ayah, index) {
   return h('span', {
     class: 'ayah-span', id: `ayah-${index}`, dataset: { index, id: ayah.id },
@@ -59,6 +185,12 @@ export async function readSurah(number, scrollToAyahIndex = null, { play = true,
   state.surah = n;
   state.active = null;
   state.ayahs = [];
+  state.page = null;
+  el.pageHead.hidden = true;
+  el.pageNav.hidden = true;
+  el.banner.hidden = true;
+  el.before.replaceChildren();
+  el.after.replaceChildren();
   el.section.hidden = false;
   el.controls.hidden = true;
   el.details.hidden = true;
@@ -72,14 +204,14 @@ export async function readSurah(number, scrollToAyahIndex = null, { play = true,
     const data = await getSurah(n);
     if (state.surah !== n) return; // another surah was opened meanwhile
     state.ayahs = data.ayahs;
-    const fragment = document.createDocumentFragment();
-    data.ayahs.forEach((ayah, i) => fragment.append(ayahNode(ayah, i), ' '));
-    el.text.replaceChildren(fragment);
+    el.text.replaceChildren(buildPages(data.ayahs));
+    const wanted = data.ayahs[scrollToAyahIndex ?? 0] ?? data.ayahs[0];
+    showPage(pageOf(n, wanted.numberInSurah));
     document.dispatchEvent(new CustomEvent('surahrendered', { detail: { surah: n } })); // notes mark their ayahs
     el.controls.hidden = false;
     populateRange();
     observeAyahs();
-    renderPosition(0);
+    if (!pagesView()) renderPosition(0);
     if (scrollToAyahIndex !== null && scrollToAyahIndex >= 0 && scrollToAyahIndex < data.ayahs.length) {
       requestAnimationFrame(() => {
         if (play) playAyah(scrollToAyahIndex);
@@ -128,6 +260,7 @@ export function playAyah(index, { audio = true } = {}) {
   const span = document.getElementById(`ayah-${index}`);
   if (!ayah || !span) return;
   state.active = index;
+  showPage(pageOf(state.surah, ayah.numberInSurah)); // the page turns with the recitation
   for (const s of el.text.querySelectorAll('.active-ayah')) s.classList.remove('active-ayah');
   span.classList.add('active-ayah');
 
@@ -299,6 +432,19 @@ export function initReader({ onBookmark }) {
     pageForm: document.getElementById('pageForm'),
     page: document.getElementById('pageInput'),
     position: document.getElementById('readingPosition'),
+    sheet: document.getElementById('mushafSheet'),
+    before: document.getElementById('pageBefore'),
+    after: document.getElementById('pageAfter'),
+    banner: document.getElementById('pageBanner'),
+    pageHead: document.getElementById('pageHead'),
+    pageJuz: document.getElementById('pageJuz'),
+    pageSurah: document.getElementById('pageSurah'),
+    pageNav: document.getElementById('pageNav'),
+    pagePrev: document.getElementById('pagePrev'),
+    pageNext: document.getElementById('pageNext'),
+    pageNumber: document.getElementById('pageNumber'),
+    pageStatus: document.getElementById('pageStatus'),
+    viewCheck: document.getElementById('readerPagesCheck'),
     rangeFrom: document.getElementById('rangeFrom'),
     rangeTo: document.getElementById('rangeTo'),
     rangeTimes: document.getElementById('rangeTimes'),
@@ -306,6 +452,7 @@ export function initReader({ onBookmark }) {
     rangeStatus: document.getElementById('rangeStatus'),
   });
 
+  initPages();
   el.text.addEventListener('click', (event) => {
     const span = event.target.closest('.ayah-span');
     if (span && el.text.contains(span)) { stopRange(); playAyah(Number(span.dataset.index)); }
@@ -339,7 +486,7 @@ export function initReader({ onBookmark }) {
   onLanguageChange(() => {
     renderHeader();
     populateJuz();
-    if (state.ayahs.length) renderPosition(state.active ?? 0);
+    if (state.ayahs.length) { showPage(state.page ?? 0); if (!pagesView()) renderPosition(state.active ?? 0); }
     if (!state.range) stopRange();
     if (state.active !== null && !el.details.hidden) {
       el.detailsTitle.textContent = `${t('ayah_label')} ﴿${state.ayahs[state.active].numberInSurah}﴾`;

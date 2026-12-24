@@ -5,6 +5,7 @@
 // Remote text is inserted with textContent only (h()).
 
 import { getSurah } from '../core/api.js';
+import { artImage, setArt } from '../core/art.js';
 import { stripBasmala } from '../core/arabic.js';
 import { $, delegateActions, h, localDateKey } from '../core/dom.js';
 import { applyTranslations, getLang, isArabic, onLanguageChange, t } from '../core/i18n.js';
@@ -13,7 +14,9 @@ import { surahName } from '../core/quran.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
 import { ACADEMY_LESSONS, COURSES, findLesson } from '../data/academy.js';
-import { LESSONS, LESSON_SOURCE_NOTE, POSTURES, allQuestions, dorarSearch } from '../data/prayer-lessons.js';
+import { RAKAH_SEQUENCE } from '../data/lesson-steps.js';
+import { LESSONS, LESSON_SOURCE_NOTE, POSTURES, WUDU_STEPS, allQuestions, dorarSearch } from '../data/prayer-lessons.js';
+import { lessonText, lessonTranslation } from '../data/lesson-i18n.js';
 import { QUIZ_I18N } from '../data/prayer-quiz-i18n.js';
 import { SCHOLARS, VERIFY_TOOLS } from '../data/scholar-resources.js';
 import { translations } from '../data/translations.js';
@@ -40,6 +43,7 @@ export function learningStats() {
 }
 
 // ----------------------------------------------------------------------------- helpers
+const tx = (text) => lessonText(text, getLang());
 const loc = (obj) => (obj ? obj[getLang()] ?? obj.en ?? obj.ar : '');
 let actions = { readSurah: () => {}, openLab: () => {}, openPlan: () => {}, openSettings: () => {} };
 
@@ -47,7 +51,7 @@ function quranBlock(block) {
   const [s, a] = block.ref.split(':').map(Number);
   const text = h('p', { class: 'cite-text', lang: 'ar', dir: 'rtl', text: '…' });
   const ref = h('button', {
-    class: 'cite-ref', type: 'button', text: `${surahName(s)} ﴿${a}﴾`,
+    class: 'cite-ref', type: 'button', text: isArabic() ? `${surahName(s)} ﴿${a}﴾` : `${surahName(s)} ${s}:${a}`, dir: isArabic() ? 'rtl' : 'ltr',
     on: { click: () => { closeDialog('lessonModal'); actions.readSurah(s, a - 1); } },
     attrs: { 'aria-label': `${t('learn_open_in_mushaf')}: ${surahName(s)} ${a}` },
   });
@@ -55,15 +59,16 @@ function quranBlock(block) {
     const ayah = data.ayahs.find((x) => x.numberInSurah === a);
     text.textContent = ayah ? `﴿${stripBasmala(ayah.text, s, a)}﴾` : t('learn_quran_unavailable');
   }).catch(() => { text.textContent = t('learn_quran_unavailable'); });
-  return h('figure', { class: 'cite cite--quran' }, text, h('figcaption', {}, ref, block.note ? h('span', { class: 'muted small', text: ` — ${block.note}` }) : null));
+  return h('figure', { class: 'cite cite--quran' }, text, h('figcaption', {}, ref, block.note ? h('span', { class: 'muted small', text: ` — ${tx(block.note)}` }) : null));
 }
 
 function hadithBlock(block) {
   return h('figure', { class: 'cite cite--hadith' },
     h('p', { class: 'cite-text', lang: 'ar', dir: 'rtl', text: block.text }),
+    lessonTranslation(block.text, getLang()) ? h('p', { class: 'cite-meaning', text: tx(block.text) }) : null,
     h('figcaption', {},
-      h('strong', { text: block.source }),
-      block.note ? h('span', { class: 'muted small', text: ` — ${block.note}` }) : null,
+      h('strong', { text: tx(block.source) }),
+      block.note ? h('span', { class: 'muted small', text: ` — ${tx(block.note)}` }) : null,
       ' ',
       h('a', {
         href: dorarSearch(block.search), target: '_blank', rel: 'noopener noreferrer', class: 'cite-link',
@@ -71,69 +76,102 @@ function hadithBlock(block) {
       })));
 }
 
-function stepper(from = 0, to = POSTURES.length - 1, { remember = false } = {}) {
-  const steps = POSTURES.slice(from, to + 1);
+/**
+ * Illustrated steps: one large drawing, its numbered legend and the text of the step.
+ * @param {Array} steps  POSTURES or WUDU_STEPS (data/prayer-lessons.js, data/lesson-steps.js)
+ */
+function stepper(steps, { remember = false, titleKey = 'learn_tutorial_title', labelKey = 'learn_steps_label' } = {}) {
   let i = remember ? Math.min(loadLearning().step, steps.length - 1) : 0;
-  const img = h('img', { width: 240, height: 200, decoding: 'async', loading: 'lazy' });
+  const img = artImage(steps[i].img);
   const title = h('h4', { class: 'stepper-title' });
+  const badge = h('span', { class: 'stepper-badge' });
   const desc = h('p', { class: 'stepper-desc' });
+  const legend = h('ol', { class: 'stepper-legend' });
+  const note = h('p', { class: 'stepper-note' });
   const counter = h('span', { class: 'stepper-count small muted' });
-  const dots = h('div', { class: 'stepper-dots', attrs: { role: 'group', 'aria-label': t('learn_steps_label') } });
+  const dots = h('div', { class: 'stepper-dots', attrs: { role: 'group', 'aria-label': t(labelKey) } });
   const prev = h('button', { class: 'btn btn-soft btn-small', type: 'button', text: t('learn_prev') });
   const next = h('button', { class: 'btn btn-primary btn-small', type: 'button', text: t('learn_next') });
-  const live = h('div', { class: 'stepper-text', attrs: { 'aria-live': 'polite' } }, counter, title, desc);
-  function show(k) {
+  const live = h('div', { class: 'stepper-text', attrs: { 'aria-live': 'polite' } }, h('p', { class: 'stepper-head' }, counter, badge), title, desc, legend, note);
+  function show(k, { store = remember } = {}) {
     i = Math.max(0, Math.min(steps.length - 1, k));
     const step = steps[i];
-    img.src = step.img;
-    img.alt = loc(step.title);
+    setArt(img, step.img);
+    img.alt = `${loc(step.title)}: ${step.points.map((p, n) => `${n + 1}. ${loc(p)}`).join('؛ ')}`;
+    if (!isArabic()) img.alt = img.alt.replaceAll('؛', ';');
     title.textContent = `${i + 1}. ${loc(step.title)}`;
-    desc.textContent = isArabic() ? step.ar : (step[getLang()] || step.en);
-    desc.lang = isArabic() ? 'ar' : (step[getLang()] ? getLang() : 'en');
+    desc.textContent = loc(step);
+    legend.replaceChildren(...step.points.map((p, n) => h('li', {}, h('span', { class: 'stepper-mark', text: String(n + 1), attrs: { 'aria-hidden': 'true' } }), h('span', { text: loc(p) }))));
+    note.hidden = !step.note;
+    note.replaceChildren(...(step.note ? [h('strong', { text: `${t('learn_diff_title')}: ` }), loc(step.note)] : []));
+    badge.hidden = !step.times;
+    badge.textContent = step.times ? t(`wudu_times_${step.times}`) : '';
     counter.textContent = t('learn_step_of', { n: i + 1, total: steps.length });
     prev.disabled = i === 0;
     next.disabled = i === steps.length - 1;
-    for (const [k2, d] of [...dots.children].entries()) d.setAttribute('aria-current', String(k2 === i));
-    if (remember) { const data = loadLearning(); data.step = i; saveLearning(data); }
+    for (const [k2, d] of [...dots.children].entries()) d.setAttribute('aria-current', k2 === i ? 'step' : 'false');
+    if (store) { const data = loadLearning(); data.step = i; saveLearning(data); }
   }
   dots.replaceChildren(...steps.map((s, k) => h('button', {
-    type: 'button', class: 'stepper-dot', attrs: { 'aria-label': `${k + 1}. ${loc(s.title)}` },
+    type: 'button', class: 'stepper-dot', text: String(k + 1), title: loc(s.title), attrs: { 'aria-label': `${k + 1}. ${loc(s.title)}` },
     on: { click: () => show(k) },
   })));
   prev.addEventListener('click', () => show(i - 1));
   next.addEventListener('click', () => show(i + 1));
-  const root = h('div', { class: 'stepper', attrs: { role: 'region', 'aria-roledescription': 'carousel', 'aria-label': t('learn_tutorial_title') } },
+  const root = h('div', { class: 'stepper', lang: getLang(), dir: isArabic() ? 'rtl' : 'ltr', attrs: { role: 'region', 'aria-roledescription': 'carousel', 'aria-label': t(titleKey) } },
     h('figure', { class: 'stepper-figure' }, img),
     h('div', { class: 'stepper-body' }, live, h('div', { class: 'stepper-nav' }, prev, next), dots));
   root.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const forward = (e.key === 'ArrowLeft') === (document.documentElement.dir === 'rtl');
+    const forward = (e.key === 'ArrowLeft') === isArabic();
     show(i + (forward ? 1 : -1));
   });
-  show(i);
+  show(i, { store: false });
   return root;
+}
+/** Every step at a glance: numbered pictures that open the step below. `items`: [{ index, title, img, say? }]. */
+function overview(stepperEl, items, labelKey) {
+  const list = h('ol', { class: 'steps-overview', attrs: { 'aria-label': t(labelKey) } }, ...items.map((item, k) => h('li', {}, h('button', {
+    type: 'button', class: 'overview-card',
+    on: { click: () => { stepperEl.querySelectorAll('.stepper-dot')[item.index].click(); stepperEl.scrollIntoView({ block: 'nearest' }); } },
+  }, artImage(item.img, { alt: '' }), h('span', { class: 'overview-num', text: String(k + 1) }), h('strong', { text: loc(item.title) }), item.say ? h('span', { class: 'overview-say', text: loc(item.say) }) : null))));
+  return h('div', { class: 'illustrated' }, list, stepperEl);
+}
+const wuduOverview = () => overview(wuduStepper(), WUDU_STEPS.map((s, index) => ({ index, title: s.title, img: s.img })), 'wudu_steps_label');
+function prayerOverview(options) {
+  return overview(stepper(POSTURES, options), RAKAH_SEQUENCE.map(([id, say]) => {
+    const index = POSTURES.findIndex((p) => p.id === id);
+    return { index, title: POSTURES[index].title, img: POSTURES[index].img, say };
+  }), 'learn_steps_label');
+}
+const wuduStepper = () => stepper(WUDU_STEPS, { titleKey: 'wudu_tutorial_title', labelKey: 'wudu_steps_label' });
+
+function renderTutorials() {
+  $('#wuduTutorial').replaceChildren(wuduOverview());
+  $('#postureTutorial').replaceChildren(prayerOverview({ remember: true }));
 }
 
 function renderBlock(block) {
   switch (block.type) {
-    case 'p': return h('p', { text: block.text });
-    case 'ul': return h('ul', { class: 'lesson-list' }, ...block.items.map((x) => h('li', { text: x })));
-    case 'ol': return h('ol', { class: 'lesson-list lesson-list--ordered' }, ...block.items.map((x) => h('li', { text: x })));
-    case 'note': return h('p', { class: 'note', text: block.text });
-    case 'diff': return h('aside', { class: 'diff-box' }, h('strong', { text: t('learn_diff_title') }), h('p', { text: block.text }));
+    case 'p': return h('p', { text: tx(block.text) });
+    case 'ul': return h('ul', { class: 'lesson-list' }, ...block.items.map((x) => h('li', { text: tx(x) })));
+    case 'ol': return h('ol', { class: 'lesson-list lesson-list--ordered' }, ...block.items.map((x) => h('li', { text: tx(x) })));
+    case 'note': return h('p', { class: 'note', text: tx(block.text) });
+    case 'diff': return h('aside', { class: 'diff-box' }, h('strong', { text: t('learn_diff_title') }), h('p', { text: tx(block.text) }));
     case 'quran': return quranBlock(block);
     case 'hadith': return hadithBlock(block);
-    case 'tutorial': return stepper(block.from, block.to);
-    case 'facts': return h('dl', { class: 'facts' }, ...block.items.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })]));
+    case 'tutorial': return stepper(POSTURES.slice(block.from, block.to + 1));
+    case 'wudu': return wuduOverview();
+    case 'facts': return h('dl', { class: 'facts' }, ...block.items.flatMap(([k, v]) => [h('dt', { text: tx(k) }), h('dd', { text: tx(v) })]));
     case 'action': return h('p', {}, h('button', {
-      class: 'btn btn-soft btn-small', type: 'button', text: block.label,
+      class: 'btn btn-soft btn-small', type: 'button', text: tx(block.label),
       on: { click: () => { closeDialog('lessonModal'); ({ lab: actions.openLab, plan: actions.openPlan, adhkar: () => openDialog('adhkarModal'), settings: actions.openSettings })[block.target]?.(); } },
     }));
     // Blocks of the migrated «صفة صلاة النبي ﷺ» lesson: original strings, translated by the i18n system
     // (data-i18n; applyTranslations() handles their static <strong> markup).
     case 'i18n': return h('p', { class: 'modal-lead', dataset: { i18n: block.key } });
     case 'i18nStep': return h('div', { class: 'prayer-step' },
-      h('img', { src: block.img, alt: '', width: 130, height: 108, loading: 'lazy', decoding: 'async' }),
+      artImage(block.img, { alt: '' }),
       h('div', {}, h('h3', { dataset: { i18n: block.title } }), h('p', { dataset: { i18n: block.desc } })));
     case 'video': return h('div', { class: 'video-card' },
       h('h3', { dataset: { i18n: block.titleKey } }),
@@ -148,7 +186,7 @@ function renderBlock(block) {
 
 // ----------------------------------------------------------------------------- quiz
 /** A quiz question in the interface language (the answer index is shared); Arabic when no translation exists. */
-function localQuestion(item, key) {
+export function localQuestion(item, key) {
   const tr = !isArabic() && QUIZ_I18N[key]?.[getLang()];
   return tr ? { ...item, q: tr[0], options: tr[1], explain: tr[2], lang: null } : { ...item, lang: isArabic() ? null : 'ar' };
 }
@@ -209,13 +247,12 @@ export function openLesson(id) {
   const body = $('#lessonBody');
   $('#lessonTitle').textContent = `${lesson.icon} ${loc(lesson.title)}`;
   const parts = [];
-  if (!isArabic() && !lesson.multilingual) parts.push(h('p', { class: 'note', text: t('learn_arabic_only') }));
   const content = lesson.multilingual
     ? h('div', { class: 'lesson-content prose' }, ...lesson.blocks.map(renderBlock).filter(Boolean))
-    : h('div', { class: 'lesson-content prose', lang: 'ar', dir: 'rtl' }, ...lesson.blocks.map(renderBlock).filter(Boolean));
+    : h('div', { class: 'lesson-content prose' }, ...lesson.blocks.map(renderBlock).filter(Boolean));
   if (lesson.multilingual) applyTranslations(content);
   parts.push(content);
-  if (LESSONS.includes(lesson) && lesson.category !== 'quiz') parts.push(h('p', { class: 'small muted', lang: 'ar', dir: 'rtl', text: LESSON_SOURCE_NOTE }));
+  if (LESSONS.includes(lesson) && lesson.category !== 'quiz') parts.push(h('p', { class: 'small muted', text: tx(LESSON_SOURCE_NOTE) }));
   const questions = lesson.quiz === 'all' ? allQuestions() : lesson.quiz;
   if (questions?.length) parts.push(quizView(id, questions));
   const related = SCHOLARS.flatMap((s) => s.resources.filter((r) => r.topic === id).map((r) => ({ r, s })));
@@ -268,7 +305,7 @@ function openCourse(id) {
 
 // ----------------------------------------------------------------------------- page rendering
 function resourceItem(r, scholar) {
-  const status = t(`learn_status_${r.status}`);
+  const status = r.kind === 'video' && r.status === 'official' ? t('learn_status_channel') : t(`learn_status_${r.status}`);
   const visited = loadLearning().resources[r.id];
   return h('li', { class: 'resource' },
     h('span', { class: 'resource-kind', attrs: { 'aria-hidden': 'true' }, text: { video: '🎬', site: '🌐', book: '📚' }[r.kind] || '🔗' }),
@@ -303,7 +340,7 @@ function renderScholars() {
   $('#scholarGrid').replaceChildren(...SCHOLARS.map((s) => h('article', { class: 'scholar-card' },
     h('h3', { text: loc(s.name) }),
     s.years ? h('p', { class: 'small muted', text: `${s.years} ${t('hijri_suffix')}` }) : null,
-    h('p', { class: 'scholar-bio', text: isArabic() ? s.bio.ar : s.bio.en }),
+    h('p', { class: 'scholar-bio', text: loc(s.bio) }),
     h('ul', { class: 'resource-list' }, ...s.resources.map((r) => resourceItem(r, null))))));
   $('#verifyTools').replaceChildren(...VERIFY_TOOLS.map((v) => h('li', {}, h('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', text: loc(v.title) }))));
 }
@@ -331,7 +368,7 @@ function renderAll() {
 
 export function initLearn(handlers) {
   actions = { ...actions, ...handlers };
-  $('#postureTutorial').replaceChildren(stepper(0, POSTURES.length - 1, { remember: true }));
+  renderTutorials();
   const section = $('#learnSection');
   delegateActions(section, { lesson: (el) => openLesson(el.dataset.id) });
   delegateActions($('#academySection'), { course: (el) => openCourse(el.dataset.id) });
@@ -355,7 +392,7 @@ export function initLearn(handlers) {
   });
   onDialogOpen('courseModal', () => {});
   onLanguageChange(() => {
-    $('#postureTutorial').replaceChildren(stepper(0, POSTURES.length - 1, { remember: true }));
+    renderTutorials();
     renderAll();
     if (current && $('#lessonModal').open) openLesson(current);
   });

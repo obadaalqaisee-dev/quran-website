@@ -405,7 +405,7 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
     await reply.locator('.asst-quran .asst-result').first().waitFor();
     assert.match(await reply.locator('.asst-quran').textContent(), /آيات فيها «الصابرين»/);
     await reply.locator('.asst-quran .asst-result').first().locator('button').click();
-    await page.waitForSelector('#readingSection:not([hidden]) .ayah-span');
+    await page.waitForSelector('#readingSection:not([hidden]) .ayah-span:visible');
     await close(s);
   });
 

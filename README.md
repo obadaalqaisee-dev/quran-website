@@ -8,18 +8,19 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
   and the home page is a calm dashboard (dates, today's prayers and countdown, continue reading, shortcuts, daily content);
 - **«رحلتي مع القرآن» Quran Journey**: six guided learning paths (reading, memorisation, recitation, understanding,
   wudu & prayer, basics of Islam) built on the site's tools, with progress, goals, achievements, history and gentle reminders;
-- read the Mushaf in Uthmani script, with Tafsir al-Muyassar and translations;
+- read the Mushaf page by page (the 604 pages of the Madinah Mushaf, or a continuous view) in Uthmani script, with Tafsir al-Muyassar and translations;
 - listen to 16 reciters, or to any single ayah;
 - memorise with speech recognition (التسميع): word-by-word feedback, six practice modes, a microphone check,
   memorisation plans, spaced revision and a mistake history;
-- **learn the correct prayer (تعلم الصلاة الصحيحة)**: 18 lessons, an illustrated step-by-step tutorial, quizzes,
+- **learn the correct prayer (تعلم الصلاة الصحيحة)**: 18 lessons, illustrated wudu (12 steps) and prayer at a glance and step by step, quizzes,
   scholarly differences explained, and scholars' resources with honest link status;
 - an **Islamic Learning Academy** (الأكاديمية التعليمية الإسلامية) of short courses (prayer, memorisation, tajweed fundamentals, basics, daily practice);
 - a personal dashboard (daily goal, khatma progress, revisions due, recently played) and a daily companion;
 - juz/page navigation, reading themes, ayah-range repeat, a sleep timer and a play queue;
 - a **global Quran player** on every page: choose any of the 114 surahs and a reciter without leaving the page;
-- prayer times with a live countdown and notifications, an explicit location choice (Jordanian cities, any city or
-  coordinates), validation and a labelled on-device fallback, a **Qibla finder** and a **Hijri calendar** with
+- prayer times for any place in the world, calculated on the device (checked against the JPL ephemeris and published
+  timetables; works offline), with city search, coordinates or GPS, 21 calculation methods, both Asr schools, three
+  high-latitude rules, personal adjustments, a live countdown and notifications, aladhan.com as a second opinion, a **Qibla finder** and a **Hijri calendar** with
   Islamic occasions; **ayah sharing cards** made in the browser;
 - a **Tajweed Mushaf**: optional tajweed colours (17 rules, legend with explanations) as a layer over the verified
   Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;
@@ -39,13 +40,16 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 |---|---|
 | Frontend | HTML + CSS + native ES modules, no build step (GitHub Pages) |
 | Backend | Python 3.11+, FastAPI, SQLAlchemy 2, Alembic, SQLite/PostgreSQL |
-| Tests | 120 pytest · 102 Node unit · 156 Playwright end-to-end (+ 2 live smoke tests) |
+| Tests | see [docs/testing.md](docs/testing.md) for the latest counts |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
+| [docs/transformation_2026-12-24.md](docs/transformation_2026-12-24.md) | The transformation of 2026-12-24: what changed, test results before and after, what is not verified |
+| [docs/prayer_times_verification.md](docs/prayer_times_verification.md) | Verification of the prayer-time engine: references, differences in minutes, corrected defects, uncertainties |
+| [docs/content_policy.md](docs/content_policy.md) | Content policy: sources, scholarly differences, organisations |
 | [docs/ui_redesign.md](docs/ui_redesign.md) | Redesign of 2026-12-20: global Quran player, palette and themes, what was not done |
 | [docs/prayer_times_accuracy_audit.md](docs/prayer_times_accuracy_audit.md) | Prayer-time accuracy audit: method, Jordan, defects fixed, tests, unverified items |
 | [docs/new_features_implementation.md](docs/new_features_implementation.md) | Feature audit; Qibla, Hijri calendar, ayah cards; deferred features and why |
@@ -141,7 +145,8 @@ Commit `index.html`. The script updates the API address and the Content Security
 - **Quran text:** Tanzil Uthmani text, via api.alquran.cloud (the source the site always used). It was verified against an independent Tanzil download; see `backend/scripts/build_datasets.py`.
 - **Tafsir and translations:** Tafsir al-Muyassar, Sahih International (en), Cortés (es) and Hamidullah (fr), via api.alquran.cloud.
 - **Recitations:** mp3quran.net (16 reciters) and cdn.islamic.network (Mishary Alafasy, per ayah).
-- **Prayer times:** api.aladhan.com, with the calculation method of the visitor's country (Umm al-Qura, Egyptian authority, Jordanian Awqaf ministry, Diyanet, ISNA…) and its Asr school; both can be changed in the settings. Without geolocation, the device's time zone gives the region and its reference city (Amman is the last-resort default).
+- **Prayer times:** calculated on the device (`assets/js/core/prayer-calc.js`), with the calculation method of the visitor's country (Umm al-Qura, Egyptian authority, Jordanian Awqaf ministry, Diyanet, ISNA…) and its Asr school; both can be changed in the settings. Without geolocation, the device's time zone gives the region and its reference city (Amman is the last-resort default).
+- **Cities and time zones:** GeoNames (CC BY 4.0) and @photostructure/tz-lookup (CC0).
 - **Fonts:** [Amiri](https://github.com/aliftype/amiri) and [Cairo](https://github.com/Gue3bara/Cairo), SIL Open Font License.
 - **Artwork and prayer diagrams:** original vector work generated by `scripts/generate_artwork.mjs` for this project.
 - **Prayer lessons:** summarised on the Hanbali classification explained by Sheikh Muhammad ibn Salih al-Uthaymeen in

@@ -20,4 +20,7 @@ export const pageOf = (surah, ayah) => lastStart(PAGE_STARTS, surah, ayah) + 1;
 const SAJDA_SET = new Set(SAJDA.map(([s, a]) => `${s}:${a}`));
 export const isSajda = (surah, ayah) => SAJDA_SET.has(`${surah}:${ayah}`);
 export const juzStart = (n) => JUZ_STARTS[n - 1] ?? null;
+export const PAGE_COUNT = PAGE_STARTS.length;
+/** Where a page ends: the position of the first ayah after it, or null for the last page. */
+export const pageEnd = (n) => PAGE_STARTS[n] ?? null;
 export const pageStart = (n) => PAGE_STARTS[n - 1] ?? null;

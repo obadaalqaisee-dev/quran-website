@@ -9,7 +9,9 @@
 //     link (dorar.net) so the reader can check the narration and its grading.
 //   * Rulings follow the Hanbali classification as explained by Sheikh Muhammad ibn Salih al-Uthaymeen
 //     in «الشرح الممتع على زاد المستقنع»; every module states where other schools differ.
-//   * Lesson bodies are in Arabic; titles and summaries are translated (the interface says so).
+//   * Lesson bodies are written in Arabic here; their translations are in data/lesson-i18n.js (en, es, fr).
+
+import { POSTURE_POINTS, WUDU_STEPS } from './lesson-steps.js';
 
 export const LESSON_SOURCE_NOTE = 'التقسيم إلى شروط وأركان وواجبات وسنن هنا على المذهب الحنبلي، وهو ما شرحه الشيخ محمد بن صالح العثيمين رحمه الله في «الشرح الممتع على زاد المستقنع». وللمذاهب الأخرى تقسيمات مختلفة في بعض المسائل، ونذكر أهمها في موضعه.';
 
@@ -20,60 +22,90 @@ export const POSTURES = [
     title: { ar: 'القيام', en: 'Standing (Qiyam)', es: 'De pie (Qiyam)', fr: 'Station debout (Qiyam)' },
     ar: 'يقف المصلي مستقبلاً القبلة، معتدل القامة، وينظر إلى موضع سجوده. القيام ركن في الفريضة للقادر عليه، ومن عجز صلى قاعدًا ثم على جنب.',
     en: 'Stand upright facing the qibla, looking at the place of prostration. Standing is a pillar of obligatory prayers for whoever is able; whoever cannot stand prays sitting, then lying on the side.',
+    es: 'De pie, erguido y hacia la alquibla, mirando al lugar de la postración. Es un pilar de las oraciones obligatorias para quien puede; quien no puede reza sentado y, si no, de costado.',
+    fr: 'Se tenir debout face à la qibla, le regard vers le lieu de la prosternation. C’est un pilier des prières obligatoires pour qui en est capable ; sinon on prie assis, puis sur le côté.',
+    points: POSTURE_POINTS.qiyam,
   },
   {
     id: 'takbir', img: 'assets/img/prayer/takbir.svg',
     title: { ar: 'تكبيرة الإحرام', en: 'Opening takbir', es: 'Takbir de apertura', fr: 'Takbir d’ouverture' },
     ar: 'يقول: «الله أكبر» رافعًا يديه ممدودتي الأصابع إلى حذو منكبيه أو إلى حيال أذنيه، وباطن الكفين إلى القبلة. لا تنعقد الصلاة إلا بها.',
     en: 'Say “Allahu akbar”, raising the hands with fingers together up to the shoulders or the ears, palms facing the qibla. The prayer only begins with this takbir.',
+    es: 'Se dice «Allahu akbar» levantando las manos, con los dedos extendidos, hasta los hombros o las orejas, con las palmas hacia la alquibla. La oración solo comienza con este takbir.',
+    fr: 'Dire « Allahu akbar » en levant les mains, doigts tendus, au niveau des épaules ou des oreilles, paumes vers la qibla. La prière ne commence que par ce takbir.',
+    points: POSTURE_POINTS.takbir,
   },
   {
     id: 'qabd', img: 'assets/img/prayer/qabd.svg',
     title: { ar: 'وضع اليدين', en: 'Placing the hands', es: 'Posición de las manos', fr: 'Position des mains' },
-    ar: 'يضع اليد اليمنى على اليسرى (على الكف أو الرسغ أو الساعد). واختار الشيخ ابن عثيمين وغيره وضعهما على الصدر، وقال آخرون تحت السرة أو فوقها؛ والأمر فيه سعة، وهو سنة لا تبطل الصلاة بتركها.',
-    en: 'Place the right hand over the left (on the hand, wrist or forearm). Sheikh Ibn Uthaymeen and others chose placing them on the chest; other scholars said below or above the navel. It is a sunnah; leaving it does not invalidate the prayer.',
+    ar: 'يضع اليد اليمنى على اليسرى (على الكف أو الرسغ أو الساعد). واختار الشيخ ابن عثيمين وغيره وضعهما على الصدر، وقال آخرون تحت السرة أو فوقها، والمشهور عند المالكية إرسال اليدين؛ والأمر فيه سعة، وهو سنة لا تبطل الصلاة بتركها.',
+    en: 'Place the right hand over the left (on the hand, wrist or forearm). Sheikh Ibn Uthaymeen and others chose placing them on the chest; other scholars said below or above the navel, and the well-known Maliki view is to let them hang. It is a sunnah; leaving it does not invalidate the prayer.',
+    es: 'La mano derecha sobre la izquierda (mano, muñeca o antebrazo). El sheij Ibn Uthaymin y otros eligieron colocarlas sobre el pecho; otros sabios, debajo o encima del ombligo; la opinión conocida de los malikíes es dejarlas sueltas. Es sunna: omitirla no invalida la oración.',
+    fr: 'La main droite sur la gauche (main, poignet ou avant-bras). Cheikh Ibn Uthaymin et d’autres ont choisi la poitrine ; d’autres savants, sous ou au-dessus du nombril ; l’avis connu des malékites est de laisser les bras relâchés. C’est une sunna : l’omettre n’invalide pas la prière.',
+    points: POSTURE_POINTS.qabd,
   },
   {
     id: 'ruku', img: 'assets/img/prayer/ruku.svg',
     title: { ar: 'الركوع', en: 'Bowing (Ruku‘)', es: 'Inclinación (Ruku‘)', fr: 'Inclinaison (Ruku‘)' },
     ar: 'يكبّر ويركع واضعًا يديه على ركبتيه مفرّجتي الأصابع، مستوي الظهر، ورأسه حيال ظهره، ويطمئن ويقول: «سبحان ربي العظيم».',
     en: 'Say takbir and bow, hands on the knees with fingers spread, back level and head in line with it; be still and say “Subhana rabbiyal-‘azim”.',
+    es: 'Se dice el takbir y se inclina, manos en las rodillas con los dedos separados, espalda horizontal y cabeza alineada; en calma se dice «Subhana rabbiyal-‘azim».',
+    fr: 'Dire le takbir et s’incliner, mains sur les genoux, doigts écartés, dos à l’horizontale et tête alignée ; s’immobiliser et dire « Subhana rabbiyal-‘azim ».',
+    points: POSTURE_POINTS.ruku,
   },
   {
     id: 'itidal', img: 'assets/img/prayer/itidal.svg',
     title: { ar: 'الرفع من الركوع', en: 'Standing after bowing', es: 'Levantarse tras la inclinación', fr: 'Se relever de l’inclinaison' },
     ar: 'يرفع رأسه قائلاً: «سمع الله لمن حمده» (للإمام والمنفرد)، فإذا اعتدل قائمًا قال: «ربنا ولك الحمد» ويطمئن. وفي موضع اليدين بعد الرفع خلاف: فمن العلماء من يرى وضع اليمنى على اليسرى كما قبل الركوع (وهو اختيار الشيخ ابن عثيمين)، ومنهم من يرى إرسالهما.',
     en: 'Rise saying “Sami‘a Allahu liman hamidah” (imam and individual), and once fully upright say “Rabbana wa lakal-hamd”, being still. Scholars differ about the hands: some (including Sheikh Ibn Uthaymeen) place the right on the left as before bowing; others let them hang.',
+    es: 'Al levantarse se dice «Sami‘a Allahu liman hamidah» (imam y quien reza solo) y, ya erguido, «Rabbana wa lakal-hamd», en calma. Los sabios difieren sobre las manos: unos (como el sheij Ibn Uthaymin) las cruzan como antes; otros las dejan sueltas.',
+    fr: 'Se relever en disant « Sami‘a Allahu liman hamidah » (imam et prieur seul), puis, bien droit, « Rabbana wa lakal-hamd », en s’immobilisant. Les savants divergent sur les mains : certains (dont Cheikh Ibn Uthaymin) les croisent comme avant ; d’autres les laissent relâchées.',
+    points: POSTURE_POINTS.itidal,
   },
   {
     id: 'sujud', img: 'assets/img/prayer/sujud.svg',
     title: { ar: 'السجود', en: 'Prostration (Sujud)', es: 'Postración (Suyud)', fr: 'Prosternation (Sujud)' },
     ar: 'يكبّر ويسجد على الأعضاء السبعة: الجبهة مع الأنف، والكفين، والركبتين، وأطراف القدمين، مجافيًا عضديه عن جنبيه وبطنه عن فخذيه، ويطمئن ويقول: «سبحان ربي الأعلى». والنقاط الذهبية في الرسم تبيّن مواضع الأعضاء السبعة.',
     en: 'Say takbir and prostrate on the seven parts: forehead with nose, both palms, both knees and the toes, keeping the arms away from the sides and the belly away from the thighs; be still and say “Subhana rabbiyal-a‘la”. The gold dots show the seven parts.',
+    es: 'Se dice el takbir y se postra sobre siete partes: la frente con la nariz, las dos palmas, las dos rodillas y los dedos de los pies, con los brazos separados de los costados y el vientre de los muslos; en calma se dice «Subhana rabbiyal-a‘la». Los puntos dorados muestran las partes que tocan el suelo.',
+    fr: 'Dire le takbir et se prosterner sur sept parties : le front avec le nez, les deux paumes, les deux genoux et les orteils, bras écartés des flancs et ventre décollé des cuisses ; s’immobiliser et dire « Subhana rabbiyal-a‘la ». Les points dorés montrent les parties qui touchent le sol.',
+    points: POSTURE_POINTS.sujud,
   },
   {
     id: 'jalsa', img: 'assets/img/prayer/jalsa.svg',
     title: { ar: 'الجلوس بين السجدتين', en: 'Sitting between the prostrations', es: 'Sentarse entre las postraciones', fr: 'Assise entre les prosternations' },
     ar: 'يرفع رأسه مكبّرًا ويجلس مفترشًا: يفرش رجله اليسرى ويجلس عليها، وينصب اليمنى، ويضع يديه على فخذيه، ويطمئن ويقول: «رب اغفر لي». ثم يسجد السجدة الثانية كالأولى.',
     en: 'Rise saying takbir and sit on the left foot with the right foot upright (iftirash), hands on the thighs; be still and say “Rabbighfir li”. Then make the second prostration like the first.',
+    es: 'Se levanta diciendo el takbir y se sienta sobre el pie izquierdo con el derecho erguido (iftirash), manos sobre los muslos; en calma se dice «Rabbighfir li». Después se hace la segunda postración como la primera.',
+    fr: 'Se redresser en disant le takbir et s’asseoir sur le pied gauche, le droit dressé (iftirash), mains sur les cuisses ; s’immobiliser et dire « Rabbighfir li ». Puis faire la seconde prosternation comme la première.',
+    points: POSTURE_POINTS.jalsa,
   },
   {
     id: 'tashahhud', img: 'assets/img/prayer/tashahhud.svg',
     title: { ar: 'التشهد', en: 'Tashahhud', es: 'Tashahhud', fr: 'Tashahhud' },
     ar: 'يجلس للتشهد ويضع يده اليسرى على فخذه اليسرى، ويقبض أصابع اليمنى أو بعضها ويشير بالسبابة، ويقرأ التشهد. وفي تحريك الإصبع عند الدعاء خلاف بين العلماء.',
     en: 'Sit for the tashahhud, left hand on the left thigh, the right hand closed (fully or partly) pointing with the index finger, and recite the tashahhud. Scholars differ on moving the finger while supplicating.',
+    es: 'Sentado para el tashahhud, la mano izquierda sobre el muslo izquierdo y la derecha cerrada (total o parcialmente) señalando con el índice, se recita el tashahhud. Los sabios difieren sobre mover el dedo durante la súplica.',
+    fr: 'Assis pour le tashahhud, la main gauche sur la cuisse gauche, la droite fermée (entièrement ou en partie) avec l’index pointé, réciter le tashahhud. Les savants divergent sur le mouvement du doigt pendant l’invocation.',
+    points: POSTURE_POINTS.tashahhud,
   },
   {
     id: 'tawarruk', img: 'assets/img/prayer/tawarruk.svg',
     title: { ar: 'جلسة التشهد الأخير', en: 'Final sitting', es: 'Sentada final', fr: 'Assise finale' },
-    ar: 'في التشهد الأخير من الصلاة التي فيها تشهدان (الظهر والعصر والمغرب والعشاء) يجلس متورّكًا: يُخرج رجله اليسرى من تحت ساقه اليمنى ويجلس بمقعدته على الأرض، وينصب اليمنى. ويقرأ التشهد ثم الصلاة الإبراهيمية ثم يدعو.',
-    en: 'In the final tashahhud of prayers with two tashahhuds (Dhuhr, Asr, Maghrib, Isha), sit in tawarruk: the left foot comes out under the right shin and one sits on the floor, right foot upright. Recite the tashahhud, then the Ibrahimi salawat, then supplicate.',
+    ar: 'في التشهد الأخير من الصلاة التي فيها تشهدان (الظهر والعصر والمغرب والعشاء) يجلس متورّكًا: يُخرج رجله اليسرى من تحت ساقه اليمنى ويجلس بمقعدته على الأرض، وينصب اليمنى. ويقرأ التشهد ثم الصلاة الإبراهيمية ثم يدعو. وهذا قول الحنابلة؛ ويتورّك الشافعية في كل تشهد أخير، والمالكية في الجلوس كله، ويفترش الحنفية في الجميع.',
+    en: 'In the final tashahhud of prayers with two tashahhuds (Dhuhr, Asr, Maghrib, Isha), sit in tawarruk: the left foot comes out under the right shin and one sits on the floor, right foot upright. Recite the tashahhud, then the Ibrahimi salawat, then supplicate. This is the Hanbali view; the Shafi‘is use tawarruk in every final tashahhud, the Malikis in every sitting, and the Hanafis sit in iftirash throughout.',
+    es: 'En el tashahhud final de las oraciones con dos tashahhud (Duhr, Asr, Magrib, Isha) se sienta en tawarruk: el pie izquierdo sale bajo la pierna derecha y se sienta en el suelo, con el pie derecho erguido. Se recita el tashahhud, la salat ibrahimiyya y se suplica. Es la opinión hanbalí; los shafiíes hacen tawarruk en todo tashahhud final, los malikíes en todas las sentadas y los hanafíes hacen iftirash siempre.',
+    fr: 'Au dernier tashahhud des prières qui en ont deux (Dhuhr, Asr, Maghrib, Isha), s’asseoir en tawarruk : le pied gauche sort sous la jambe droite et l’on s’assoit au sol, pied droit dressé. Réciter le tashahhud, la salat ibrahimiyya, puis invoquer. C’est l’avis hanbalite ; les chaféites font tawarruk à chaque dernier tashahhud, les malékites à chaque assise et les hanafites iftirash partout.',
+    points: POSTURE_POINTS.tawarruk,
   },
   {
     id: 'tasleem', img: 'assets/img/prayer/tasleem.svg',
     title: { ar: 'التسليم', en: 'Tasleem', es: 'Taslim', fr: 'Taslim' },
     ar: 'يلتفت عن يمينه قائلاً: «السلام عليكم ورحمة الله»، ثم عن يساره كذلك (الرقم 1 ثم 2 في الرسم؛ يمين المصلي هو يسار الناظر إليه). وبالتسليم يخرج من الصلاة.',
     en: 'Turn the head to the right saying “As-salamu ‘alaykum wa rahmatullah”, then to the left likewise (1 then 2 in the drawing; the worshipper’s right is the viewer’s left). The tasleem ends the prayer.',
+    es: 'Se gira la cabeza a la derecha diciendo «As-salamu ‘alaykum wa rahmatullah» y luego a la izquierda igual (1 y 2 en el dibujo; la derecha del orante es la izquierda del que mira). Con el taslim termina la oración.',
+    fr: 'Tourner la tête à droite en disant « As-salamu ‘alaykum wa rahmatullah », puis de même à gauche (1 puis 2 sur le dessin ; la droite du prieur est la gauche de l’observateur). Le taslim met fin à la prière.',
+    points: POSTURE_POINTS.tasleem,
   },
 ];
 
@@ -85,6 +117,7 @@ const p = (text) => ({ type: 'p', text });
 const diff = (text) => ({ type: 'diff', text });
 const tip = (text) => ({ type: 'note', text });
 const tutorial = (from, to) => ({ type: 'tutorial', from, to });
+const wuduTutorial = () => ({ type: 'wudu' });
 
 const HADITH_PRAY_AS = hadith('«صلّوا كما رأيتموني أصلي»', 'رواه البخاري', 'صلوا كما رأيتموني أصلي');
 const HADITH_KEY = hadith('«مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم»', 'رواه أبو داود والترمذي وابن ماجه', 'مفتاح الصلاة الطهور وتحريمها التكبير');
@@ -162,6 +195,7 @@ export const LESSONS = [
     summary: { ar: 'خطوات الوضوء وفروضه ونواقضه.', en: 'Steps, obligations and nullifiers of wudu.', es: 'Pasos, obligaciones y anulaciones del wudu.', fr: 'Étapes, obligations et annulations des ablutions.' },
     blocks: [
       q('5:6', 'فاغسلوا', 'آية الوضوء.'),
+      wuduTutorial(),
       p('صفة الوضوء الكامل:'),
       list(['النية في القلب، ثم التسمية.', 'غسل الكفين ثلاثًا.', 'المضمضة والاستنشاق والاستنثار ثلاثًا.', 'غسل الوجه ثلاثًا (من منابت شعر الرأس إلى الذقن طولًا، ومن الأذن إلى الأذن عرضًا).', 'غسل اليدين إلى المرفقين ثلاثًا، اليمنى ثم اليسرى.', 'مسح الرأس مرة واحدة: من مقدمه إلى قفاه ثم يردهما، ومسح الأذنين.', 'غسل الرجلين إلى الكعبين ثلاثًا، اليمنى ثم اليسرى.', 'الذكر بعده: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله».'], true),
       p('فروض الوضوء ستة: غسل الوجه (ومنه المضمضة والاستنشاق)، وغسل اليدين مع المرفقين، ومسح الرأس كله (ومنه الأذنان)، وغسل الرجلين مع الكعبين، والترتيب، والموالاة.'),
@@ -206,7 +240,7 @@ export const LESSONS = [
       tutorial(0, 9),
       hadith('«ما من عبد مسلم يصلي لله كل يوم ثنتي عشرة ركعة تطوعًا غير فريضة إلا بنى الله له بيتًا في الجنة»', 'رواه مسلم (من حديث أم حبيبة رضي الله عنها)', 'ثنتي عشرة ركعة تطوعا غير فريضة', 'وهي السنن الرواتب.'),
       q('17:78', 'الفجر', 'من أدلة أوقات الصلوات.'),
-      diff('أوقات الصلاة المذكورة هنا على قول الجمهور. ويحسب الموقع المواقيت آليًا عبر خدمة Aladhan بطريقة الحساب المعتمدة في بلدك (ويمكن تغييرها من الإعدادات)، وقد تختلف بدقائق عن تقويم مسجدك؛ فاعتمد التقويم الرسمي في بلدك عند الاختلاف.'),
+      diff('أوقات الصلاة المذكورة هنا على قول الجمهور. ويحسب الموقع المواقيت على جهازك بطريقة الحساب المعتمدة في بلدك (ويمكن تغييرها من الإعدادات)، وقد تختلف بدقائق عن تقويم مسجدك؛ فاعتمد التقويم الرسمي في بلدك عند الاختلاف.'),
     ],
     quiz: [
       { q: `كم عدد ركعات ${title.ar}؟`, options: ['2', '3', '4'], answer: ['2', '3', '4'].indexOf(String(rakat)), explain: `${title.ar}: ${rakat} ركعات.` },
@@ -341,5 +375,7 @@ export const LESSONS = [
 export function allQuestions() {
   return LESSONS.filter((l) => Array.isArray(l.quiz)).flatMap((l) => l.quiz.map((item, index) => ({ ...item, from: l.id, index })));
 }
+
+export { WUDU_STEPS };
 
 export const dorarSearch = (text) => `https://dorar.net/hadith/search?q=${encodeURIComponent(text)}`;

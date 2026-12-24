@@ -114,7 +114,7 @@ describe('page structure', () => {
     // The former «تعلم الصلاة» dialog's content is the lesson «صفة صلاة النبي ﷺ».
     await page.locator('#learnSection [data-id="prophet-prayer"]').click();
     assert.equal(await page.locator('#lessonModal .prayer-step').count(), 5);
-    assert.equal(await page.locator('#lessonModal a[href="https://www.youtube.com/watch?v=W-jX2kY0vR8"]').count(), 1);
+    assert.equal(await page.locator('#lessonModal a[href="https://www.youtube.com/watch?v=SKQ4wPM_nOA"]').count(), 1);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#contactModal a[href="mailto:obadanajeeb155@gmail.com"]').count(), 1);
     assert.equal(await page.locator('#islamModal .islam-content h3').count(), 3);
@@ -275,7 +275,7 @@ describe('reading view', () => {
     const s = await open();
     const { page } = s;
     await page.click('#surahGrid [data-action="read"][data-surah="2"]');
-    await page.waitForSelector('#ayah-285');
+    await page.waitForSelector('#ayah-285', { state: 'attached' }); // on a later Mushaf page
     assert.ok(await page.isVisible('#readingBasmala'));
     const ayah1 = await page.textContent('#ayah-0');
     assert.ok(!ayah1.includes('بِسْمِ'), `ayah 2:1 must not contain the basmala: ${ayah1}`);
@@ -308,7 +308,10 @@ describe('reading view', () => {
     const s = await open();
     const { page } = s;
     await page.click('#surahGrid [data-action="read"][data-surah="2"]');
-    await page.waitForSelector('#ayah-254');
+    await page.waitForSelector('#ayah-254', { state: 'attached' }); // on a later Mushaf page
+    await page.evaluate(() => { document.querySelector('.reader-tools').open = true; });
+    await page.fill('#pageInput', '42'); // 2:255 is on Mushaf page 42
+    await page.evaluate(() => document.getElementById('pageForm').requestSubmit());
     await page.click('#ayah-254');
     await page.waitForFunction(() => document.getElementById('ayahPlayer').src.endsWith('/ar.alafasy/262.mp3'));
     assert.ok(await page.locator('#ayah-254').evaluate((e) => e.classList.contains('active-ayah')));
@@ -316,6 +319,7 @@ describe('reading view', () => {
     await page.waitForFunction((txt) => document.getElementById('translationText').textContent === txt, EDITIONS['en.sahih'][261]);
     assert.equal(await page.textContent('#detailsAyahNumber'), 'الآية ﴿255﴾');
     // Keyboard
+    await page.evaluate(() => { document.getElementById('pageInput').value = '2'; document.getElementById('pageForm').requestSubmit(); }); // back to the first page
     await page.focus('#ayah-0');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.getElementById('ayahPlayer').src.endsWith('/ar.alafasy/8.mp3'));
@@ -374,18 +378,22 @@ describe('reading view', () => {
     await page.waitForSelector('#readingText .error-state button');
     await context.unroute(/api\.alquran\.cloud\/v1\/surah\/3\//);
     await page.click('#readingText .error-state button');
-    await page.waitForSelector('#ayah-199');
+    await page.waitForSelector('#ayah-199', { state: 'attached' }); // on a later Mushaf page
     s.errors.length = 0; // the aborted request logs a network error by design
     await close(s);
   });
 });
 
 // ===================================================================== prayer & dashboard
+/** The comparison with aladhan.com (mocked) has finished; the calculated times are shown before it starts. */
+const compared = (page) => page.waitForFunction(async () => (await import('./assets/js/features/prayer.js'))._prayerState.checkState !== 'pending');
+
 describe('prayer times and dashboard', () => {
   test('uses geolocation when allowed; five localised cards; next prayer highlighted; countdown runs', async () => {
     const s = await open({ geolocation: { latitude: 31.9539, longitude: 35.9106 }, timezoneId: 'Asia/Amman' });
     const { page, calls } = s;
     await page.waitForSelector('.prayer-card');
+    await compared(page);
     assert.equal(await page.locator('.prayer-card').count(), 5);
     assert.equal(await page.textContent('#prayerLocation'), 'توقيت الصلاة حسب موقعك الحالي 📍');
     // Jordan: the Ministry of Awqaf method (23), standard Asr. Coordinates rounded to 2 decimals (≈1 km) for
@@ -406,6 +414,7 @@ describe('prayer times and dashboard', () => {
     const s = await open(); // time zone UTC: no region
     const { page, calls } = s;
     await page.waitForSelector('.prayer-card');
+    await compared(page);
     assert.equal(await page.textContent('#prayerLocation'), 'توقيت عمّان، الأردن (الافتراضي)');
     assert.ok(calls.some((c) => c.includes('timingsByCity') && c.endsWith('city=Amman&country=Jordan&method=23')));
     assert.ok(await page.locator('#prayerLocateBtn').isVisible());
@@ -421,6 +430,7 @@ describe('prayer times and dashboard', () => {
       const s = await open({ timezoneId });
       const { page, calls } = s;
       await page.waitForSelector('.prayer-card');
+      await compared(page);
       const call = calls.find((c) => c.includes('aladhan.com/v1/timings/'));
       assert.ok(call, timezoneId);
       assert.match(call, new RegExp(`&method=${method}${school ? '&school=1' : ''}$`), `${timezoneId}: ${call}`);
@@ -438,11 +448,12 @@ describe('prayer times and dashboard', () => {
     await page.goto(`${site.url}#/settings`);
     await page.waitForSelector('#setPrayerMethod option[value="4"]', { state: 'attached' });
     assert.equal(await page.inputValue('#setPrayerMethod'), 'auto');
-    assert.equal(await page.locator('#setPrayerMethod option').count(), 24, 'automatic + 23 methods');
+    assert.equal(await page.locator('#setPrayerMethod option').count(), 22, 'automatic + 21 methods (docs/content_policy.md)');
     const before = calls.length;
     await page.selectOption('#setPrayerMethod', '3');
     await page.selectOption('#setAsrSchool', '1');
     await page.waitForFunction(() => document.getElementById('prayerMethodInfo').textContent.includes('الحنفي'));
+    await compared(page);
     assert.ok(calls.slice(before).some((c) => /&method=3&school=1$/.test(c)), 'recalculated');
     assert.equal(await page.textContent('#prayerMethodInfo'), 'طريقة الحساب: رابطة العالم الإسلامي · العصر: الحنفي');
     assert.deepEqual(await page.evaluate(() => { const v = JSON.parse(localStorage.getItem('userSettings')); return [v.prayerMethod, v.asrSchool]; }), [3, 1]);
@@ -450,8 +461,8 @@ describe('prayer times and dashboard', () => {
   });
 
   test('the countdown follows the clock of the place, even when the device uses another time zone', async () => {
-    // Device in UTC; the service says the times are for Asia/Riyadh (UTC+3). At 09:00 UTC it is 12:00 in Riyadh,
-    // so with Dhuhr at 12:22 the next prayer is Dhuhr in 22 minutes, not Fajr/Dhuhr by the device's clock.
+    // Device in UTC, times for Amman (UTC+3, calculated on the device). At 09:00 UTC it is 12:00 in Amman and Dhuhr is at
+    // 12:33 on 18 December, so the next prayer is Dhuhr in 33 minutes, not Fajr/Dhuhr by the device's clock.
     const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: 'ar', timezoneId: 'UTC' });
     await mockUpstream(context);
     await context.route(/https:\/\/api\.aladhan\.com\/.*/, (route) => route.fulfill({
@@ -465,12 +476,13 @@ describe('prayer times and dashboard', () => {
     await page.goto(`${site.url}#/prayer`);
     await page.waitForSelector('.prayer-card.next');
     assert.equal(await page.textContent('.prayer-card.next h3'), 'الظهر');
-    await page.waitForFunction(() => /^00:2[12]:\d\d$/.test(document.getElementById('prayerCountdown').textContent));
+    await page.waitForFunction(() => /^00:3[23]:\d\d$/.test(document.getElementById('prayerCountdown').textContent));
     await close({ context, errors });
   });
 
   test('notifications: a warning with the real minutes left, then "it is time" — even with throttled timers', async () => {
-    // Deterministic clock: 12:18:30 local time in Amman, Dhuhr at 12:22 (3.5 minutes away).
+    // Deterministic clock: 12:18:30 local time in Amman on 19 November 2026, Dhuhr at 12:22 (3.5 minutes away): the
+    // calculated time, which is also the one in the Jordanian Ministry's table for that day.
     const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: 'ar', timezoneId: 'Asia/Amman' });
     await mockUpstream(context, { timings: () => ({ Fajr: '05:36', Sunrise: '07:08', Dhuhr: '12:22', Asr: '15:16', Sunset: '17:35', Maghrib: '17:35', Isha: '19:05' }) });
     await context.addInitScript(FAKE_NOTIFICATIONS);
