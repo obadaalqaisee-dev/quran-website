@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v5.3.0';
+const VERSION = 'v6.0.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -35,7 +35,10 @@ const SHELL_FILES = [
   'assets/img/icon.svg', 'assets/img/pattern.svg', 'assets/img/prayer/itidal.svg', 'assets/img/prayer/jalsa.svg',
   'assets/img/prayer/qabd.svg', 'assets/img/prayer/qiyam.svg', 'assets/img/prayer/ruku.svg',
   'assets/img/prayer/sujud.svg', 'assets/img/prayer/takbir.svg', 'assets/img/prayer/tashahhud.svg',
-  'assets/img/prayer/tasleem.svg', 'assets/img/prayer/tawarruk.svg',
+  'assets/img/prayer/tasleem.svg', 'assets/img/prayer/tawarruk.svg', 'assets/img/wudu/niyyah.svg', 'assets/img/wudu/hands.svg',
+  'assets/img/wudu/mouth.svg', 'assets/img/wudu/face.svg', 'assets/img/wudu/arms.svg', 'assets/img/wudu/head.svg', 'assets/img/wudu/ears.svg',
+  'assets/img/wudu/feet.svg', 'assets/img/wudu/dhikr.svg', 'assets/js/core/icons.js', 'assets/js/core/art.js', 'assets/js/data/lesson-steps.js', 'assets/js/data/lesson-i18n.js', 'assets/js/data/journey-i18n.js', 'assets/img/star8.svg',
+  'assets/js/core/prayer-places.js', 'assets/vendor/tz-lookup.js', 'assets/data/zone-countries.json', 'assets/data/zone-borders.json',
   'assets/js/core/assistant.js', 'assets/js/features/assistant.js', 'assets/js/data/translations-assistant.js',
   'assets/js/core/backup.js', 'assets/js/core/challenge.js', 'assets/js/core/insights.js', 'assets/js/core/listening-log.js',
   'assets/js/core/notes.js', 'assets/js/features/backup-panel.js', 'assets/js/features/insights.js', 'assets/js/features/notes.js',

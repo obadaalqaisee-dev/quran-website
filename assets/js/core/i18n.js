@@ -1,5 +1,6 @@
 import { translations, LANGUAGES } from '../data/translations.js';
 import { $$ } from './dom.js';
+import { plainLabel } from './icons.js';
 import { KEYS, getString, setString } from './storage.js';
 
 let current = 'ar';
@@ -27,7 +28,7 @@ export function applyTranslations(root = document) {
   }
   for (const attr of ['placeholder', 'aria-label', 'title']) {
     const data = `i18n${attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
-    for (const el of $$(`[data-i18n-${attr}]`, root)) el.setAttribute(attr, t(el.dataset[data]));
+    for (const el of $$(`[data-i18n-${attr}]`, root)) el.setAttribute(attr, plainLabel(t(el.dataset[data])));
   }
 }
 

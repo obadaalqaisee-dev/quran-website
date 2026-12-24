@@ -252,8 +252,10 @@ function normalizePrayer(timings, hijri, timezone = null) {
  * @param {number} school  Asr school: 0 standard (Shafi'i, Maliki, Hanbali), 1 Hanafi
  * @returns {Promise<{timings, hijri, timezone}>}  timezone: IANA zone of the times, when the service gives it
  */
-export function getPrayerTimes(rawCoords, date = new Date(), method = 3, school = 0) {
-  const calc = `method=${method}${school ? `&school=${school}` : ''}`;
+export function getPrayerTimes(rawCoords, date = new Date(), method = 3, school = 0, highLatitudeRule = 'angle') {
+  // aladhan.com's own default is the angle-based rule (3), so it is named only when another one is chosen.
+  const rule = { middle: 1, seventh: 2 }[highLatitudeRule];
+  const calc = `method=${method}${school ? `&school=${school}` : ''}${rule ? `&latitudeAdjustmentMethod=${rule}` : ''}`;
   // Privacy: 2 decimals (about 1 km) — the same rounding as the backend; it moves the times by seconds only.
   const coords = rawCoords ? { latitude: roundCoord(rawCoords.latitude), longitude: roundCoord(rawCoords.longitude) } : null;
   return viaBackendOr(

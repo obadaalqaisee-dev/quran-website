@@ -3,6 +3,7 @@
 // prayerNotify) keep using it; the settings dialog reads and writes those same keys.
 
 import { KEYS, getJSON, setJSON } from './storage.js';
+import { HIGH_LATITUDE_RULES, cleanAdjustments } from './prayer-calc.js';
 import { METHODS } from './prayer-regions.js';
 
 export const DEFAULTS = Object.freeze({
@@ -12,6 +13,9 @@ export const DEFAULTS = Object.freeze({
   arTranslation: 'en.sahih', // translation shown under the tafsir in the Arabic interface (original)
   prayerMethod: 'auto', // prayer-time calculation method: 'auto' (by region) or an aladhan.com method id
   asrSchool: 'auto', // Asr: 'auto' (by region), 0 standard (Shafi'i, Maliki, Hanbali) or 1 Hanafi
+  highLatitude: 'angle', // limit of Fajr and Isha at high latitudes: 'angle', 'seventh' or 'middle' (core/prayer-calc.js)
+  timeFormat: '12', // clock of the prayer times: '12' (original) or '24'
+  prayerAdjust: Object.freeze(cleanAdjustments(null)), // the visitor's own correction of each time, in minutes
 });
 export const NOTIFY_CHOICES = [5, 10, 15, 20, 30];
 export const TRANSLATIONS = ['en.sahih', 'es.cortes', 'fr.hamidullah'];
@@ -32,6 +36,9 @@ export function getSettings() {
     arTranslation: TRANSLATIONS.includes(s.arTranslation) ? s.arTranslation : DEFAULTS.arTranslation,
     prayerMethod: METHODS.includes(asInt(s.prayerMethod)) ? asInt(s.prayerMethod) : 'auto',
     asrSchool: [0, 1].includes(asInt(s.asrSchool)) ? asInt(s.asrSchool) : 'auto',
+    highLatitude: HIGH_LATITUDE_RULES.includes(s.highLatitude) ? s.highLatitude : DEFAULTS.highLatitude,
+    timeFormat: s.timeFormat === '24' ? '24' : '12',
+    prayerAdjust: cleanAdjustments(s.prayerAdjust),
   };
 }
 

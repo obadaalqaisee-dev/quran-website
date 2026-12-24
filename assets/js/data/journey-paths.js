@@ -14,7 +14,9 @@
 // Content rules (as for the rest of the site): Quran text is never typed here, only references that the reader
 // opens from the verified dataset; hadith are cited by collection and number; nothing here is a fatwa.
 
-const s = (ar, en) => ({ ar, en });
+import { JOURNEY_I18N } from './journey-i18n.js';
+
+const s = (ar, en) => { const [es, fr] = JOURNEY_I18N[en] || []; return { ar, en, ...(es ? { es, fr } : {}) }; };
 
 export const JOURNEY_PATHS = [
   // ------------------------------------------------------------------------------------------ 1. reading
@@ -42,11 +44,11 @@ export const JOURNEY_PATHS = [
         title: s('اختبار قصير: الحروف والحركات', 'Short quiz: letters and vowel marks'),
         body: s('أجب عن الأسئلة لتتأكد من فهمك. يمكنك إعادة المحاولة متى شئت.', 'Answer the questions to check your understanding. You can try again at any time.'),
         quiz: [
-          { q: s('ما اسم الحرف «ب»؟', 'What is the name of the letter «ب»?'), options: { ar: ['تاء', 'باء', 'نون'], en: ['Ta', 'Ba', 'Nun'] }, answer: 1 },
-          { q: s('الفتحة تُنطق صوتًا قصيرًا مثل…', 'A fatha is pronounced as a short…'), options: { ar: ['«ـَ» a', '«ـِ» i', '«ـُ» u'], en: ['“a”', '“i”', '“u”'] }, answer: 0 },
-          { q: s('ماذا يعني السكون فوق الحرف؟', 'What does a sukun above a letter mean?'), options: { ar: ['الحرف مكرر', 'الحرف بلا حركة', 'الحرف يُمد'], en: ['The letter is doubled', 'The letter has no vowel', 'The letter is lengthened'] }, answer: 1 },
-          { q: s('ماذا تعني الشدة فوق الحرف؟', 'What does a shadda above a letter mean?'), options: { ar: ['الحرف مكرر', 'الحرف لا يُنطق', 'الحرف بلا حركة'], en: ['The letter is doubled', 'The letter is silent', 'The letter has no vowel'] }, answer: 0 },
-          { q: s('كم عدد الحروف العربية؟', 'How many Arabic letters are there?'), options: { ar: ['24', '28', '30'], en: ['24', '28', '30'] }, answer: 1 },
+          { q: s('ما اسم الحرف «ب»؟', 'What is the name of the letter «ب»?'), options: { ar: ['تاء', 'باء', 'نون'], en: ['Ta', 'Ba', 'Nun'], es: ['Ta', 'Ba', 'Nun'], fr: ['Ta', 'Ba', 'Noun'] }, answer: 1 },
+          { q: s('الفتحة تُنطق صوتًا قصيرًا مثل…', 'A fatha is pronounced as a short…'), options: { ar: ['«ـَ» a', '«ـِ» i', '«ـُ» u'], en: ['“a”', '“i”', '“u”'], es: ['«a»', '«i»', '«u»'], fr: ['« a »', '« i »', '« ou »'] }, answer: 0 },
+          { q: s('ماذا يعني السكون فوق الحرف؟', 'What does a sukun above a letter mean?'), options: { ar: ['الحرف مكرر', 'الحرف بلا حركة', 'الحرف يُمد'], en: ['The letter is doubled', 'The letter has no vowel', 'The letter is lengthened'], es: ['La letra es doble', 'La letra no tiene vocal', 'La letra se alarga'], fr: ['La lettre est doublée', 'La lettre n’a pas de voyelle', 'La lettre est allongée'] }, answer: 1 },
+          { q: s('ماذا تعني الشدة فوق الحرف؟', 'What does a shadda above a letter mean?'), options: { ar: ['الحرف مكرر', 'الحرف لا يُنطق', 'الحرف بلا حركة'], en: ['The letter is doubled', 'The letter is silent', 'The letter has no vowel'], es: ['La letra es doble', 'La letra no se pronuncia', 'La letra no tiene vocal'], fr: ['La lettre est doublée', 'La lettre ne se prononce pas', 'La lettre n’a pas de voyelle'] }, answer: 0 },
+          { q: s('كم عدد الحروف العربية؟', 'How many Arabic letters are there?'), options: { ar: ['24', '28', '30'], en: ['24', '28', '30'], es: ['24', '28', '30'], fr: ['24', '28', '30'] }, answer: 1 },
         ],
       },
       {
@@ -259,7 +261,7 @@ export const JOURNEY_PATHS = [
         title: s('الشهادتان', 'The testimony of faith (Shahada)'),
         body: s('يدخل الإنسان في الإسلام بأن ينطق الشهادتين صادقًا مؤمنًا بمعناهما. لا يُشترط مكان معيّن ولا احتفال ولا حضور شخص بعينه، ولا يُشترط أن يكون الإنسان كاملًا قبل أن يُسلم.',
           'A person enters Islam by sincerely saying the two testimonies while believing in their meaning. No particular place, ceremony or witness is required, and no one has to become perfect before embracing Islam.'),
-        actions: [{ label: s('اسأل المساعد: كيف أصبح مسلمًا؟', 'Ask the assistant: how do I become Muslim?'), do: { ask: { ar: 'كيف أصبح مسلما؟', en: 'How can I become a Muslim?' } } }],
+        actions: [{ label: s('اسأل المساعد: كيف أصبح مسلمًا؟', 'Ask the assistant: how do I become Muslim?'), do: { ask: s('كيف أصبح مسلما؟', 'How can I become a Muslim?') } }],
       },
       { id: 'pillars-islam', auto: 'lesson:basics-islam', title: s('أركان الإسلام الخمسة', 'The five pillars of Islam'), body: s('الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع (البخاري 8، ومسلم 16).', 'The testimony of faith, prayer, zakat, fasting Ramadan and pilgrimage for those able (al-Bukhari 8, Muslim 16).'), actions: [{ label: s('افتح الدرس', 'Open the lesson'), do: { lesson: 'basics-islam' } }] },
       { id: 'pillars-iman', auto: 'lesson:basics-iman', title: s('أركان الإيمان الستة', 'The six pillars of faith'), body: s('الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره (مسلم 8).', 'Belief in Allah, His angels, His books, His messengers, the Last Day and divine decree, its good and its bad (Muslim 8).'), actions: [{ label: s('افتح الدرس', 'Open the lesson'), do: { lesson: 'basics-iman' } }] },

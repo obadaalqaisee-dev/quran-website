@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LANGUAGES, translations } from '../../assets/js/data/translations.js';
+import { ACADEMY_LESSONS } from '../../assets/js/data/academy.js';
 import { LESSONS } from '../../assets/js/data/prayer-lessons.js';
 import { QUIZ_I18N } from '../../assets/js/data/prayer-quiz-i18n.js';
 
@@ -26,7 +27,7 @@ test('every prayer quiz question is translated, with the same number of options'
       }
     });
   }
-  const known = new Set(LESSONS.flatMap((l) => (Array.isArray(l.quiz) ? l.quiz.map((_, i) => `${l.id}:${i}`) : [])));
+  const known = new Set([...LESSONS, ...ACADEMY_LESSONS].flatMap((l) => (Array.isArray(l.quiz) ? l.quiz.map((_, i) => `${l.id}:${i}`) : [])));
   assert.deepEqual(Object.keys(QUIZ_I18N).filter((k) => !known.has(k)), [], 'no orphan translation');
 });
 

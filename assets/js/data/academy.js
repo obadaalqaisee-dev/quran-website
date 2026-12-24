@@ -173,31 +173,31 @@ export const COURSES = [
   {
     id: 'prayer', icon: '🕌',
     title: { ar: 'تعليم الصلاة', en: 'Prayer education', es: 'Educación de la oración', fr: 'Apprendre la prière' },
-    objectives: { ar: 'أن تعرف شروط الصلاة وأركانها وواجباتها وسننها، وتؤدي الصلوات الخمس على الصفة الصحيحة، وتعرف أحكام السهو والسفر والجماعة.', en: 'Know the conditions, pillars, obligations and sunnahs of prayer; perform the five prayers correctly; know the rulings of forgetfulness, travel and congregation.' },
+    objectives: { ar: 'أن تعرف شروط الصلاة وأركانها وواجباتها وسننها، وتؤدي الصلوات الخمس على الصفة الصحيحة، وتعرف أحكام السهو والسفر والجماعة.', en: 'Know the conditions, pillars, obligations and sunnahs of prayer; perform the five prayers correctly; know the rulings of forgetfulness, travel and congregation.', es: "Conocer las condiciones, pilares, obligaciones y sunnas de la oración; realizar bien las cinco oraciones; conocer las normas del olvido, del viaje y de la oración en comunidad.", fr: "Connaître les conditions, piliers, obligations et sunnas de la prière ; bien accomplir les cinq prières ; connaître les règles de l’oubli, du voyage et de la prière en commun." },
     lessons: ['prophet-prayer', ...prayerIds],
   },
   {
     id: 'memorization', icon: '🧠',
     title: { ar: 'حفظ القرآن', en: 'Quran memorisation', es: 'Memorización del Corán', fr: 'Mémorisation du Coran' },
-    objectives: { ar: 'أن تبني عادة حفظ يومية ثابتة، وتستعمل مختبر التسميع وجدول المراجعة لتثبيت ما تحفظ.', en: 'Build a steady daily memorisation habit and use the recitation lab and revision schedule to retain it.' },
+    objectives: { ar: 'أن تبني عادة حفظ يومية ثابتة، وتستعمل مختبر التسميع وجدول المراجعة لتثبيت ما تحفظ.', en: 'Build a steady daily memorisation habit and use the recitation lab and revision schedule to retain it.', es: "Crear un hábito diario y constante de memorización, y usar el laboratorio y el calendario de repaso para conservarla.", fr: "Prendre une habitude quotidienne et régulière de mémorisation, et utiliser le laboratoire et le calendrier de révision pour la conserver." },
     lessons: ['memo-method', 'memo-revision'],
   },
   {
     id: 'tajweed', icon: '📘',
     title: { ar: 'أساسيات التجويد', en: 'Tajweed fundamentals', es: 'Fundamentos del tajwid', fr: 'Fondamentaux du tajwid' },
-    objectives: { ar: 'أن تتعرف على القواعد الأساسية للتجويد: أحكام النون الساكنة والتنوين، والميم الساكنة، والمدود.', en: 'Learn the basic rules of tajweed: noon sakinah and tanween, meem sakinah, and madd.' },
+    objectives: { ar: 'أن تتعرف على القواعد الأساسية للتجويد: أحكام النون الساكنة والتنوين، والميم الساكنة، والمدود.', en: 'Learn the basic rules of tajweed: noon sakinah and tanween, meem sakinah, and madd.', es: "Aprender las reglas básicas del tajwid: nun sakina y tanwin, mim sakina y madd.", fr: "Apprendre les règles de base du tajwid : noun sakina et tanwin, mim sakina et madd." },
     lessons: ['tajweed-intro', 'tajweed-noon', 'tajweed-meem', 'tajweed-madd'],
   },
   {
     id: 'basics', icon: '🕋',
     title: { ar: 'أساسيات المعرفة الإسلامية', en: 'Basic Islamic knowledge', es: 'Conocimientos islámicos básicos', fr: 'Connaissances islamiques de base' },
-    objectives: { ar: 'أن تعرف أركان الإسلام وأركان الإيمان وأدلتها.', en: 'Know the pillars of Islam and of faith, with their evidence.' },
+    objectives: { ar: 'أن تعرف أركان الإسلام وأركان الإيمان وأدلتها.', en: 'Know the pillars of Islam and of faith, with their evidence.', es: "Conocer los pilares del islam y de la fe, con sus pruebas.", fr: "Connaître les piliers de l’islam et de la foi, avec leurs preuves." },
     lessons: ['basics-islam', 'basics-iman'],
   },
   {
     id: 'daily', icon: '🌱',
     title: { ar: 'العبادات اليومية', en: 'Daily Islamic practice', es: 'Práctica islámica diaria', fr: 'Pratique islamique quotidienne' },
-    objectives: { ar: 'أن تحافظ على الأذكار والورد اليومي مستعينًا بأدوات الموقع.', en: 'Keep up the daily adhkar and Quran portion with the site’s tools.' },
+    objectives: { ar: 'أن تحافظ على الأذكار والورد اليومي مستعينًا بأدوات الموقع.', en: 'Keep up the daily adhkar and Quran portion with the site’s tools.', es: "Mantener los adhkar diarios y la porción del Corán con las herramientas del sitio.", fr: "Maintenir les adhkar quotidiens et la portion de Coran avec les outils du site." },
     lessons: ['daily-adhkar', 'daily-wird'],
   },
 ];

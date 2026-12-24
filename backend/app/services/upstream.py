@@ -7,6 +7,7 @@ supplies a scheme, host or path segment.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from urllib.parse import urlsplit
 
@@ -18,6 +19,8 @@ log = logging.getLogger("app.upstream")
 
 ALLOWED_HOSTS = frozenset({"api.aladhan.com", "www.mp3quran.net"})
 MAX_REDIRECTS = 3
+RETRY_STATUSES = frozenset({502, 503, 504})
+RETRY_DELAY_SECONDS = 0.25
 USER_AGENT = "quran-website-backend/1.0 (+https://obadaalqaisee-dev.github.io/quran-website/)"
 
 
@@ -32,12 +35,27 @@ class UpstreamClient:
             transport=transport,
         )
 
+    async def _get_with_retry(self, url: str, params: dict | None, host: str) -> httpx.Response:
+        """One retry for a dropped connection or a transient 502/503/504. Timeouts are not retried: the visitor
+        has already waited the full time limit, and the site has its own on-device fallback."""
+        try:
+            resp = await self._client.get(url, params=params)
+            if resp.status_code not in RETRY_STATUSES:
+                return resp
+            log.info("Upstream %s answered %s; retrying once", host, resp.status_code)
+        except httpx.TimeoutException:
+            raise
+        except httpx.TransportError as exc:
+            log.info("Upstream %s connection failed (%s); retrying once", host, type(exc).__name__)
+        await asyncio.sleep(RETRY_DELAY_SECONDS)
+        return await self._client.get(url, params=params)
+
     async def get_json(self, url: str, params: dict | None = None) -> dict:
         host = urlsplit(url).hostname
         if urlsplit(url).scheme != "https" or host not in ALLOWED_HOSTS:
             raise APIError(500, "Upstream host not allowed.", "internal_error")
         try:
-            resp = await self._client.get(url, params=params)
+            resp = await self._get_with_retry(url, params, host)
             for _ in range(MAX_REDIRECTS):
                 if not resp.is_redirect:
                     break

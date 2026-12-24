@@ -25,6 +25,7 @@ function fromSavedPlace() {
     const p = placeById(pref.id);
     return { coords: { latitude: p.latitude, longitude: p.longitude }, label: getLang() === 'ar' ? p.city_ar : p.city_en };
   }
+  if (pref.mode === 'place') return { coords: { latitude: pref.latitude, longitude: pref.longitude }, label: getLang() === 'ar' ? pref.name : pref.latin };
   if (pref.mode === 'coords') return { coords: { latitude: pref.latitude, longitude: pref.longitude }, label: `${pref.latitude.toFixed(2)}, ${pref.longitude.toFixed(2)}` };
   return null;
 }

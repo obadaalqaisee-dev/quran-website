@@ -1,0 +1,34 @@
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="غسل الكفين ثلاثًا">
+<title>غسل الكفين ثلاثًا</title>
+<style>
+svg{--bg:#f4eee0;--halo:#eae1cc;--cloth:#fffefa;--fold:#c9d3e2;--edge:#41597f;--skin:#d9a47c;--skin-edge:#99603e;--hair:#4a352a;--cap:#1f4e96;--gold:#b08d3c;--mark:#14336b;--mat:#1f4e96;--water:#2f7fc4;--wash:#a9d6f5;--metal:#8f9db3}
+svg:target{--bg:#14203a;--halo:#1c2c4d;--cloth:#e6eaf2;--fold:#a3b1c9;--edge:#0c1528;--skin:#cf9a72;--skin-edge:#7a4a30;--hair:#33241c;--cap:#5d8fe0;--gold:#d4b46a;--mark:#e8c97f;--mat:#33589c;--water:#69b1ee;--wash:#7fbdea;--metal:#8391ab}
+path,ellipse,circle,rect{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.bg{fill:var(--bg)}.halo{fill:var(--halo)}
+.cloth{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}.fold{fill:none;stroke:var(--fold);stroke-width:2}
+.shade{fill:var(--fold);opacity:.45}
+.skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.3}.skin-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3}
+.hair,.beard{fill:var(--hair)}.cap{fill:var(--cap);stroke:var(--edge);stroke-width:1.2}
+.trim{fill:none;stroke:var(--gold);stroke-width:2.2}.trim-fill{fill:var(--gold)}
+.mat{fill:var(--mat)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.8}
+.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:.8}
+.arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:2 6}
+.lead{fill:none;stroke:var(--mark);stroke-width:1.4}.lead-dot{fill:var(--mark)}
+.mark circle{fill:var(--mark)}.mark path{fill:none;stroke:var(--bg);stroke-width:2}
+.touch{fill:var(--gold);stroke:var(--bg);stroke-width:1.6}
+.wash{fill:var(--wash)}.washed{opacity:.78}.ring{fill:none;stroke:var(--mark);stroke-width:2.2}.water{fill:none;stroke:var(--water);stroke-width:3.4}.drop{fill:var(--water)}
+.wipe{fill:none;stroke:var(--water);stroke-width:2.4;opacity:.85}
+.metal{fill:var(--metal);stroke:var(--edge);stroke-width:1.4}.basin{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}
+</style>
+<rect class="bg" width="320" height="240" rx="18"/>
+<circle class="halo" cx="160" cy="118" r="98"/>
+
+<path class="basin" d="M60 200H260Q254 226 226 226H94Q66 226 60 200Z"/><path class="water" d="M76 207H244" style="opacity:.6"/>
+<path class="metal" d="M124 44H166Q178 44 178 56V64H164V58H124Z"/><path class="metal" d="M142 44V34M130 32H154" style="fill:none;stroke-width:5"/>
+<path class="water" d="M169 66V112M173.5 66V109"/>
+<g transform="translate(112 146) rotate(-8)"><path class="cloth" d="M-73.5 7.8C-72.7 13.5 -65.5 21.1 -57.8 22.9C-50 24.6 -36.9 19.2 -28.2 17.9C-19.5 16.5 -12.1 18.2 -6.6 14.9C-1.2 11.7 4.4 4 4 -1.1C3.5 -6.2 -3.3 -12.8 -9.4 -14.9C-15.4 -17.1 -22.8 -14.6 -31.8 -13.9C-40.8 -13.2 -55.2 -14.5 -62.2 -10.9C-69.3 -7.2 -74.2 2.1 -73.5 7.8Z"/><path class="skin" d="M-6 -15C-3.6 -18.8 9.2 -17.5 14 -18C18.8 -18.5 28.5 -18.6 34 -19C39.5 -19.4 56.3 -21.2 60 -21C63.7 -20.8 65 -18 65 -17C65 -16 62.8 -13.7 60 -13C57.2 -12.3 41 -11.4 42 -11C43 -10.6 64.3 -10.6 68 -10C71.7 -9.4 73 -7 73 -6C73 -5 71.5 -2.5 68 -2C64.5 -1.5 44 -2.2 44 -2C44 -1.8 64.6 -0.7 68 0C71.4 0.7 72.1 3 72 4C71.9 5 70.4 7.8 67 8C63.6 8.2 45.1 5.9 44 6C42.9 6.1 56 8.2 58 9C60 9.8 61.2 12.2 61 13C60.8 13.8 59.2 15.6 56 16C52.8 16.4 39 16 34 16C29 16 18.8 16.2 14 16C9.2 15.8 -3.6 17.7 -6 14C-8.4 10.3 -8.4 -11.2 -6 -15Z"/><path class="skin" d="M10 -15C8.3 -17.2 16.3 -25.4 20 -29C23.7 -32.6 28.9 -35.5 32 -36C35.1 -36.5 37.8 -34 38 -32C38.2 -30 34.4 -26.7 33 -24C31.6 -21.3 33.9 -17.5 30 -16C26.1 -14.5 11.7 -12.8 10 -15Z"/><g class="washed"><path class="wash" d="M-6 -15C-3.6 -18.8 9.2 -17.5 14 -18C18.8 -18.5 28.5 -18.6 34 -19C39.5 -19.4 56.3 -21.2 60 -21C63.7 -20.8 65 -18 65 -17C65 -16 62.8 -13.7 60 -13C57.2 -12.3 41 -11.4 42 -11C43 -10.6 64.3 -10.6 68 -10C71.7 -9.4 73 -7 73 -6C73 -5 71.5 -2.5 68 -2C64.5 -1.5 44 -2.2 44 -2C44 -1.8 64.6 -0.7 68 0C71.4 0.7 72.1 3 72 4C71.9 5 70.4 7.8 67 8C63.6 8.2 45.1 5.9 44 6C42.9 6.1 56 8.2 58 9C60 9.8 61.2 12.2 61 13C60.8 13.8 59.2 15.6 56 16C52.8 16.4 39 16 34 16C29 16 18.8 16.2 14 16C9.2 15.8 -3.6 17.7 -6 14C-8.4 10.3 -8.4 -11.2 -6 -15Z"/><path class="wash" d="M10 -15C8.3 -17.2 16.3 -25.4 20 -29C23.7 -32.6 28.9 -35.5 32 -36C35.1 -36.5 37.8 -34 38 -32C38.2 -30 34.4 -26.7 33 -24C31.6 -21.3 33.9 -17.5 30 -16C26.1 -14.5 11.7 -12.8 10 -15Z"/></g></g>
+<g transform="translate(214 128) rotate(172)"><path class="cloth" d="M-73.5 7.8C-72.7 13.5 -65.5 21.1 -57.8 22.9C-50 24.6 -36.9 19.2 -28.2 17.9C-19.5 16.5 -12.1 18.2 -6.6 14.9C-1.2 11.7 4.4 4 4 -1.1C3.5 -6.2 -3.3 -12.8 -9.4 -14.9C-15.4 -17.1 -22.8 -14.6 -31.8 -13.9C-40.8 -13.2 -55.2 -14.5 -62.2 -10.9C-69.3 -7.2 -74.2 2.1 -73.5 7.8Z"/><path class="skin" d="M-6 -15C-3.6 -18.8 9.2 -17.5 14 -18C18.8 -18.5 28.5 -18.6 34 -19C39.5 -19.4 56.3 -21.2 60 -21C63.7 -20.8 65 -18 65 -17C65 -16 62.8 -13.7 60 -13C57.2 -12.3 41 -11.4 42 -11C43 -10.6 64.3 -10.6 68 -10C71.7 -9.4 73 -7 73 -6C73 -5 71.5 -2.5 68 -2C64.5 -1.5 44 -2.2 44 -2C44 -1.8 64.6 -0.7 68 0C71.4 0.7 72.1 3 72 4C71.9 5 70.4 7.8 67 8C63.6 8.2 45.1 5.9 44 6C42.9 6.1 56 8.2 58 9C60 9.8 61.2 12.2 61 13C60.8 13.8 59.2 15.6 56 16C52.8 16.4 39 16 34 16C29 16 18.8 16.2 14 16C9.2 15.8 -3.6 17.7 -6 14C-8.4 10.3 -8.4 -11.2 -6 -15Z"/><path class="skin" d="M10 -15C8.3 -17.2 16.3 -25.4 20 -29C23.7 -32.6 28.9 -35.5 32 -36C35.1 -36.5 37.8 -34 38 -32C38.2 -30 34.4 -26.7 33 -24C31.6 -21.3 33.9 -17.5 30 -16C26.1 -14.5 11.7 -12.8 10 -15Z"/><g class="washed"><path class="wash" d="M-6 -15C-3.6 -18.8 9.2 -17.5 14 -18C18.8 -18.5 28.5 -18.6 34 -19C39.5 -19.4 56.3 -21.2 60 -21C63.7 -20.8 65 -18 65 -17C65 -16 62.8 -13.7 60 -13C57.2 -12.3 41 -11.4 42 -11C43 -10.6 64.3 -10.6 68 -10C71.7 -9.4 73 -7 73 -6C73 -5 71.5 -2.5 68 -2C64.5 -1.5 44 -2.2 44 -2C44 -1.8 64.6 -0.7 68 0C71.4 0.7 72.1 3 72 4C71.9 5 70.4 7.8 67 8C63.6 8.2 45.1 5.9 44 6C42.9 6.1 56 8.2 58 9C60 9.8 61.2 12.2 61 13C60.8 13.8 59.2 15.6 56 16C52.8 16.4 39 16 34 16C29 16 18.8 16.2 14 16C9.2 15.8 -3.6 17.7 -6 14C-8.4 10.3 -8.4 -11.2 -6 -15Z"/><path class="wash" d="M10 -15C8.3 -17.2 16.3 -25.4 20 -29C23.7 -32.6 28.9 -35.5 32 -36C35.1 -36.5 37.8 -34 38 -32C38.2 -30 34.4 -26.7 33 -24C31.6 -21.3 33.9 -17.5 30 -16C26.1 -14.5 11.7 -12.8 10 -15Z"/></g></g>
+<path class="drop" d="M150 174C155 180 153.6 185 150 185S145 180 150 174Z"/><path class="drop" d="M172 182C177 188 175.6 193 172 193S167 188 172 182Z"/><path class="drop" d="M188 172C193 178 191.6 183 188 183S183 178 188 172Z"/>
+<path class="lead" d="M102.7 105.5L146 128"/><circle class="lead-dot" cx="146" cy="128" r="2.6"/><g class="mark" transform="translate(92 100)"><circle r="10"/><path d="M-2.4-2.6 1-5V5"/></g>
+<path class="lead" d="M251.4 162.3L214 142"/><circle class="lead-dot" cx="214" cy="142" r="2.6"/><g class="mark" transform="translate(262 168)"><circle r="10"/><path d="M-3.2-2.6C-2.8-6 3.4-6 3.2-2.2 3 .6-2 2.4-3.4 5H3.6"/></g>
+</svg>

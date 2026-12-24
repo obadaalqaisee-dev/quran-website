@@ -1,0 +1,39 @@
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="غسل الوجه من منابت الشعر إلى الذقن ومن الأذن إلى الأذن">
+<title>غسل الوجه من منابت الشعر إلى الذقن ومن الأذن إلى الأذن</title>
+<style>
+svg{--bg:#f4eee0;--halo:#eae1cc;--cloth:#fffefa;--fold:#c9d3e2;--edge:#41597f;--skin:#d9a47c;--skin-edge:#99603e;--hair:#4a352a;--cap:#1f4e96;--gold:#b08d3c;--mark:#14336b;--mat:#1f4e96;--water:#2f7fc4;--wash:#a9d6f5;--metal:#8f9db3}
+svg:target{--bg:#14203a;--halo:#1c2c4d;--cloth:#e6eaf2;--fold:#a3b1c9;--edge:#0c1528;--skin:#cf9a72;--skin-edge:#7a4a30;--hair:#33241c;--cap:#5d8fe0;--gold:#d4b46a;--mark:#e8c97f;--mat:#33589c;--water:#69b1ee;--wash:#7fbdea;--metal:#8391ab}
+path,ellipse,circle,rect{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.bg{fill:var(--bg)}.halo{fill:var(--halo)}
+.cloth{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}.fold{fill:none;stroke:var(--fold);stroke-width:2}
+.shade{fill:var(--fold);opacity:.45}
+.skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.3}.skin-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3}
+.hair,.beard{fill:var(--hair)}.cap{fill:var(--cap);stroke:var(--edge);stroke-width:1.2}
+.trim{fill:none;stroke:var(--gold);stroke-width:2.2}.trim-fill{fill:var(--gold)}
+.mat{fill:var(--mat)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.8}
+.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:.8}
+.arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-dasharray:2 6}
+.lead{fill:none;stroke:var(--mark);stroke-width:1.4}.lead-dot{fill:var(--mark)}
+.mark circle{fill:var(--mark)}.mark path{fill:none;stroke:var(--bg);stroke-width:2}
+.touch{fill:var(--gold);stroke:var(--bg);stroke-width:1.6}
+.wash{fill:var(--wash)}.washed{opacity:.78}.ring{fill:none;stroke:var(--mark);stroke-width:2.2}.water{fill:none;stroke:var(--water);stroke-width:3.4}.drop{fill:var(--water)}
+.wipe{fill:none;stroke:var(--water);stroke-width:2.4;opacity:.85}
+.metal{fill:var(--metal);stroke:var(--edge);stroke-width:1.4}.basin{fill:var(--cloth);stroke:var(--edge);stroke-width:1.6}
+</style>
+<rect class="bg" width="320" height="240" rx="18"/>
+<circle class="halo" cx="160" cy="118" r="98"/>
+
+<path class="cloth" d="M128 190C144.7 187.3 175.3 187.3 192 190C208.7 192.7 217.8 198.9 226 206C234.2 213.1 240 232 240 232C240 232 80 232 80 232C80 232 85.8 213.1 94 206C102.2 198.9 111.3 192.7 128 190Z"/>
+<path class="skin" d="M140 164C147.5 158.2 172.5 158.2 180 164C187.5 169.8 187.4 190.9 184 198C180.6 205.1 168.2 206 160 206C151.8 206 139.4 205.1 136 198C132.6 190.9 132.5 169.8 140 164Z"/>
+<ellipse class="skin" cx="112" cy="116" rx="9" ry="15"/><ellipse class="skin" cx="208" cy="116" rx="9" ry="15"/>
+<path class="hair" d="M110 104C108.6 98.2 107.5 69.2 116 58C124.5 46.8 145 38 160 38C175 38 195.5 46.8 204 58C212.5 69.2 211.4 98.2 210 104C208.6 109.8 204.5 96.4 196 92C187.5 87.6 172.2 78 160 78C147.8 78 132.5 87.6 124 92C115.5 96.4 111.4 109.8 110 104Z"/>
+<path class="skin" d="M115 106C115.7 93.4 120.3 82.5 128 76C135.7 69.5 149.1 68 160 68C170.9 68 184.3 69.5 192 76C199.7 82.5 204.3 93.4 205 106C205.7 118.6 203.7 137.8 196 150C188.3 162.2 172.2 178 160 178C147.8 178 131.7 162.2 124 150C116.3 137.8 114.3 118.6 115 106Z"/>
+<path class="beard" d="M116 124C116.8 120.9 122.5 135.3 130 138C137.5 140.7 149.8 140 160 140C170.2 140 182.5 140.7 190 138C197.5 135.3 203.2 120.9 204 124C204.8 127.1 202.5 145.8 195 156C187.5 166.2 171.9 184 160 184C148.1 184 132.5 166.2 125 156C117.5 145.8 115.2 127.1 116 124Z"/>
+<path class="skin-line" d="M150 150Q160 146 170 150"/>
+<g class="washed"><path class="wash" d="M115 106C115.8 93.1 120.3 82.5 128 76C135.7 69.5 149.1 68 160 68C170.9 68 184.3 69.5 192 76C199.7 82.5 204.2 93.1 205 106C205.8 118.9 204.7 138.7 197 152C189.3 165.3 172.6 184 160 184C147.4 184 130.7 165.3 123 152C115.3 138.7 114.2 118.9 115 106Z"/></g>
+<path class="guide" d="M160 66V186M112 112H208"/>
+<path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(160 72) rotate(-90)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(160 178) rotate(90)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(201 112)"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(119 112) rotate(180)"/>
+<path class="lead" d="M224.5 51.4L166 69"/><circle class="lead-dot" cx="166" cy="69" r="2.6"/><g class="mark" transform="translate(236 48)"><circle r="10"/><path d="M-2.4-2.6 1-5V5"/></g>
+<path class="lead" d="M226 177L168 182"/><circle class="lead-dot" cx="168" cy="182" r="2.6"/><g class="mark" transform="translate(238 176)"><circle r="10"/><path d="M-3.2-2.6C-2.8-6 3.4-6 3.2-2.2 3 .6-2 2.4-3.4 5H3.6"/></g>
+<path class="lead" d="M70 112L104 112"/><circle class="lead-dot" cx="104" cy="112" r="2.6"/><g class="mark" transform="translate(58 112)"><circle r="10"/><path d="M-3-4C-1-6 3.2-5.4 3-2.6 2.9-.8.8-.3-.8-.3 1.4-.3 3.6.6 3.4 2.6 3.1 5.6-1.6 5.8-3.4 3.6"/></g>
+</svg>

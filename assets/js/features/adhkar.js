@@ -3,10 +3,11 @@
 // A sixth tab, «المسبحة», holds the electronic rosary (features/rosary.js), moved here from its own dialog.
 
 import { $$, h } from '../core/dom.js';
-import { onLanguageChange, t } from '../core/i18n.js';
+import { getLang, onLanguageChange, t } from '../core/i18n.js';
 import { onDialogOpen, openDialog, registerDialogAlias } from '../core/modal.js';
 import { toast } from '../core/toast.js';
 import { ADHKAR } from '../data/adhkar.js';
+import { dhikrMeaning } from '../data/lesson-i18n.js';
 import { getToday, setWird } from './wird.js';
 
 const state = { type: 'morning', counts: [] };
@@ -41,11 +42,13 @@ function render() {
   grid.setAttribute('aria-labelledby', `tab_${state.type}`);
   grid.replaceChildren(...ADHKAR[state.type].map((dhikr, i) => {
     const left = state.counts[i];
+    const meaning = dhikrMeaning(dhikr.text, getLang());
     return h('button', {
       type: 'button', class: `adhkar-card${left === 0 ? ' done' : ''}`, dataset: { index: i },
-      attrs: { 'aria-label': `${dhikr.text} — ${left === 0 ? t('dhikr_done_label') : t('dhikr_remaining', { n: left })}` },
+      attrs: { 'aria-label': `${meaning || dhikr.text} — ${left === 0 ? t('dhikr_done_label') : t('dhikr_remaining', { n: left })}` },
     },
     h('span', { class: 'adhkar-text', lang: 'ar', dir: 'rtl', text: dhikr.text }),
+    meaning ? h('span', { class: 'adhkar-meaning', text: meaning }) : null,
     h('span', { class: 'adhkar-count', attrs: { 'aria-hidden': 'true' }, text: left === 0 ? '✓' : String(left) }));
   }));
 }

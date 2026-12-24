@@ -6,6 +6,9 @@ reciters (first and last surah of each, original URL), the per-ayah audio CDN, a
 Internal links, assets and the service-worker precache list are checked offline by
 tests/unit/evolution.test.mjs on every CI run; this script needs internet access.
 
+YouTube videos are checked through oEmbed, which reports deleted/private videos and gives the title and channel;
+compare those with the title shown on the site.
+
 Usage:  python3 scripts/check_links.py [--json report.json] [--timeout 15]
 Exit code 1 if any URL failed. A failed scholar resource must be repaired with a verified
 replacement or marked unavailable in assets/js/data/scholar-resources.js — not silently removed.
@@ -18,6 +21,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -78,8 +82,41 @@ def unsafe_blank_links() -> list[str]:
     return bad
 
 
+def youtube_id(url: str) -> str | None:
+    """Video id of a YouTube watch / short / embed / youtu.be URL; None for searches, channels and other sites."""
+    parts = urllib.parse.urlsplit(url)
+    host = (parts.hostname or "").removeprefix("www.").removeprefix("m.")
+    if host == "youtu.be":
+        candidate = parts.path.strip("/")
+    elif host in {"youtube.com", "youtube-nocookie.com"}:
+        kind, _, rest = parts.path.strip("/").partition("/")
+        candidate = urllib.parse.parse_qs(parts.query).get("v", [""])[0] if kind == "watch" else rest if kind in {"embed", "shorts"} else ""
+    else:
+        return None
+    return candidate if re.fullmatch(r"[A-Za-z0-9_-]{11}", candidate) else None
+
+
+def check_youtube(origin: str, url: str, video: str, timeout: float) -> dict:
+    """A watch page answers 200 even for a deleted or private video, so ask oEmbed, which names the video:
+    200 = public and embeddable, 401/403 = private or not embeddable, 400/404 = deleted or wrong id."""
+    watch = urllib.parse.quote(f"https://www.youtube.com/watch?v={video}", safe="")
+    api = f"https://www.youtube.com/oembed?url={watch}&format=json"
+    result = {"origin": origin, "url": url, "youtube": video, "status": None, "ok": False}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": AGENT}), timeout=timeout) as res:  # noqa: S310
+            data = json.loads(res.read())
+        return result | {"status": 200, "ok": True, "title": data.get("title"), "channel": data.get("author_name")}
+    except urllib.error.HTTPError as exc:
+        meaning = {400: "wrong id", 401: "private or embedding disabled", 403: "private or embedding disabled", 404: "deleted or wrong id"}
+        return result | {"status": exc.code, "error": meaning.get(exc.code, "unexpected answer")}
+    except Exception as exc:  # noqa: BLE001 - report every failure
+        return result | {"error": str(exc)[:120]}
+
+
 def check(item: tuple[str, str], timeout: float) -> dict:
     origin, url = item
+    if video := youtube_id(url):
+        return check_youtube(origin, url, video, timeout)
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": AGENT, "Range": "bytes=0-1023"})
         try:
@@ -104,8 +141,12 @@ def main() -> int:
         results = list(pool.map(lambda i: check(i, args.timeout), items))
     failed = [r for r in results if not r["ok"]]
     for r in results:
-        print(f"{'OK  ' if r['ok'] else 'FAIL'} {r['status'] or '---'} {r['origin']}: {r['url']}" + (f"  ({r.get('error')})" if r.get("error") else ""))
-    print(f"\n{len(results) - len(failed)}/{len(results)} reachable")
+        # No HTTP answer at all says nothing about the link itself (outage, firewall): unverified, not broken.
+        state = "OK  " if r["ok"] else "FAIL" if r["status"] else "????"
+        detail = f"  «{r['title']}» — {r['channel']}" if r.get("title") else f"  ({r['error']})" if r.get("error") else ""
+        print(f"{state} {r['status'] or '---'} {r['origin']}: {r['url']}{detail}")
+    unverified = [r for r in failed if r["status"] is None]
+    print(f"\n{len(results) - len(failed)}/{len(results)} reachable, {len(failed) - len(unverified)} refused or broken, {len(unverified)} unverified (no answer)")
     unsafe = unsafe_blank_links()
     for tag in unsafe:
         print(f"UNSAFE target=_blank without rel=\"noopener noreferrer\": {tag}")

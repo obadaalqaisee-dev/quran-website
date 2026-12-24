@@ -47,7 +47,7 @@ export function createSurahPicker({ id, getSelected, onSelect, compact = false, 
     num.textContent = String(n);
     nameAr.textContent = arabicSurahName(n);
     nameEn.textContent = latinSurahName(n);
-    button.setAttribute('aria-label', `${t(labelKey)}: ${n}. ${arabicSurahName(n)}${isArabic() ? '' : ` (${latinSurahName(n)})`}`);
+    button.setAttribute('aria-label', `${t(labelKey)}: ${n}. ${isArabic() ? arabicSurahName(n) : latinSurahName(n)}`);
     button.title = t(labelKey);
   }
 

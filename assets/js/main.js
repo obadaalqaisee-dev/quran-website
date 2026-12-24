@@ -1,7 +1,8 @@
 // Application entry point: wires the feature modules together. No inline handlers are used anywhere,
 // so the Content Security Policy can forbid inline scripts.
 
-import { initialLanguage, setLanguage } from './core/i18n.js';
+import { initialLanguage, onLanguageChange, setLanguage } from './core/i18n.js';
+import { initIcons } from './core/icons.js';
 import { initDialogs, openDialog } from './core/modal.js';
 import { initAdhkar } from './features/adhkar.js';
 import { initDashboard, refreshDashboard } from './features/dashboard.js';
@@ -49,6 +50,7 @@ function initLanguageSelect() {
   const select = document.getElementById('langSelect');
   select.value = document.documentElement.lang;
   select.addEventListener('change', () => setLanguage(select.value));
+  onLanguageChange((lang) => { select.value = lang; }); // the menu follows a change made anywhere else
 }
 
 function initTopButton() {
@@ -90,6 +92,7 @@ function safely(name, start) {
 
 function boot() {
   setLanguage(initialLanguage(), { persist: false });
+  safely('initIcons', () => initIcons());
   initDialogs();
   // Pages: dialogs that became pages navigate there; scrolling to an element on another page shows that page.
   bindPageDialogs(PAGE_DIALOGS, navigate, currentPage);

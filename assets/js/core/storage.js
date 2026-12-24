@@ -20,6 +20,7 @@ export const KEYS = Object.freeze({
   micDevice: 'micDeviceId', // microphone chosen for the microphone test
   readingTheme: 'readingTheme', // 'default' | 'paper' | 'sepia' | 'night'
   readingLog: 'readingLog', // { 'YYYY-MM-DD': number[] } global ids of ayahs read that day
+  readerView: 'readerView', // 'pages' (Mushaf pages, default) | 'flow' (the whole surah as one text)
   settings: 'userSettings', // { dailyGoal, notifyBefore, alwaysTafsir }
   recentAudio: 'recentAudio', // [{ surah, reciter, at }]
   learning: 'learningProgress', // { lessons: { id: date }, quizzes: { id: { score, total, date } } }
@@ -41,7 +42,7 @@ export const KEYS = Object.freeze({
   hijriReminders: 'hijriReminders', // { ids: [occasion ids], last: 'YYYY-MM-DD' } optional occasion reminders
   tutor: 'tutorProgress', // { v: 1, stages: { id: { done: 'YYYY-MM-DD', best } } } Quran tutor (features/tutor.js)
   tajweed: 'tajweedMode', // '1' | '0' tajweed colouring in the reader (features/tajweed.js)
-  prayerLocation: 'prayerLocation', // { mode: 'auto'|'city'|'coords'|'geo', id?, latitude?, longitude? } (features/prayer.js)
+  prayerLocation: 'prayerLocation', // { mode: 'auto'|'city'|'place'|'coords'|'geo', id?, name?, country?, zone?, latitude?, longitude? } (features/prayer.js)
 });
 
 // Keys removed by "reset my data" (the original reset exactly these four).

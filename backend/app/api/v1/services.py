@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from datetime import date as Date
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Path, Query, Request
+from fastapi import APIRouter, Depends, Path, Query, Request, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -28,14 +28,24 @@ Upstream = Annotated[UpstreamClient, Depends(get_upstream)]
 # Letters (any script), spaces, apostrophes, dots and hyphens; no URL syntax.
 PLACE_PATTERN = r"^[\w\s.'\-]{2,64}$"
 
+# Dates outside this range are never asked for by the site; refusing them keeps the cache keys bounded.
+MIN_DATE, MAX_DATE = Date(2000, 1, 1), Date(2100, 12, 31)
 
-@router.get("/health", response_model=HealthOut, tags=["system"], summary="Liveness and database check")
-def health(db: DbSession):
+
+@router.get(
+    "/health",
+    response_model=HealthOut,
+    responses={503: {"model": HealthOut, "description": "The database is unavailable"}},
+    tags=["system"],
+    summary="Readiness: 200 when the database answers, 503 otherwise",
+)
+def health(db: DbSession, response: Response):
     try:
         db.execute(text("SELECT 1 FROM surahs LIMIT 1"))
         database = "ok"
     except Exception:  # noqa: BLE001 - report, don't leak
         database = "unavailable"
+        response.status_code = 503  # so that load balancers and the container health check notice
     return {"status": "ok" if database == "ok" else "degraded", "database": database, "version": __version__}
 
 
@@ -79,9 +89,12 @@ async def prayer_times(
     method: Annotated[int, Query(ge=0, le=23, description="Aladhan method id, chosen by region")] = 3,
     school: Annotated[int, Query(ge=0, le=1, description="Asr: 0 standard, 1 Hanafi")] = 0,
     date: Annotated[
-        Date | None, Query(description="Visitor's local date (YYYY-MM-DD); defaults to today (UTC)")
+        Date | None,
+        Query(ge=MIN_DATE, le=MAX_DATE, description="Visitor's local date (YYYY-MM-DD); defaults to today (UTC)"),
     ] = None,
 ):
+    if method not in prayer_service.METHODS:
+        raise APIError(422, "This calculation method is not offered.", "validation_error")
     day = date or datetime.now(UTC).date()  # documented default: today in UTC (not the server's zone)
     base = get_settings().aladhan_base_url
     if latitude is not None and longitude is not None:

@@ -96,10 +96,12 @@ test('invalid coordinates are refused, (0, 0) included (a typical "no location" 
   assert.equal(validCoordinates(31.95, 35.91), true);
 });
 
-test('validTimings: complete, HH:MM, ordered; only Isha may pass midnight', () => {
+test('validTimings: complete, HH:MM, ordered; only Maghrib or Isha may pass midnight, once', () => {
   const ok = { Fajr: '05:36', Sunrise: '07:08', Dhuhr: '12:22', Asr: '15:16', Maghrib: '17:35', Isha: '19:05' };
   assert.ok(validTimings(ok));
   assert.ok(validTimings({ ...ok, Isha: '00:20' }));
+  assert.ok(validTimings({ Fajr: '02:04', Sunrise: '02:55', Dhuhr: '13:30', Asr: '18:23', Maghrib: '00:04', Isha: '00:52' }), 'Reykjavik, 21 June');
+  assert.equal(validTimings({ ...ok, Maghrib: '09:00' }), false, 'not a sunset after midnight');
   for (const bad of [{ ...ok, Isha: undefined }, { ...ok, Fajr: '5:36' }, { ...ok, Asr: '11:00' }, { ...ok, Fajr: 'unde' }, { ...ok, Maghrib: '24:10' }, null]) {
     assert.equal(validTimings(bad), false, JSON.stringify(bad));
   }
@@ -154,7 +156,7 @@ test('Jordan: the on-device method-23 calculation agrees with aladhan.com method
   for (const s of ref.samples) {
     assert.equal(s.timezone, 'Asia/Amman', `${s.city} ${s.date}`);
     const [year, month, day] = s.date.split('-').map(Number);
-    const local = prayerTimesFor({ latitude: s.latitude, longitude: s.longitude, zone: 'Asia/Amman', date: { year, month, day }, method: 23 }).timings;
+    const local = prayerTimesFor({ latitude: s.latitude, longitude: s.longitude, zone: 'Asia/Amman', date: { year, month, day }, method: 23, asService: true }).timings; // aladhan’s own convention
     assert.equal(mins(s.timings.Maghrib) - mins(s.timings.Sunset), 5, 'method 23: Maghrib = sunset + 5 min');
     for (const k of ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
       const diff = Math.abs(mins(s.timings[k]) - mins(local[k]));

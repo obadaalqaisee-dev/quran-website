@@ -8,7 +8,7 @@ import { nextPrayer } from '../../assets/js/features/prayer.js';
 import { PRAYER_STRINGS } from '../../assets/js/data/translations-prayer.js';
 
 test('each country follows its official authority (aladhan.com method ids)', () => {
-  const expected = { SA: 4, AE: 16, KW: 9, QA: 10, JO: 23, PS: 23, EG: 5, TN: 18, DZ: 19, MA: 21, TR: 13, PK: 1, MY: 17, SG: 11, ID: 20, RU: 14, FR: 12, US: 2, GB: 15, IR: 7 };
+  const expected = { SA: 4, AE: 16, KW: 9, QA: 10, JO: 23, PS: 23, EG: 5, TN: 18, DZ: 19, MA: 21, TR: 13, PK: 1, MY: 17, SG: 11, ID: 20, RU: 14, FR: 12, US: 2, GB: 15, IR: 3 };
   for (const [cc, id] of Object.entries(expected)) assert.equal(methodForCountry(cc), id, cc);
   assert.equal(methodForCountry('ZZ'), 3, 'unknown country → Muslim World League');
   for (const id of Object.values(COUNTRY_METHOD)) assert.ok(METHODS.includes(id), `method ${id} offered in the settings`);

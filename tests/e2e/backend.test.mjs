@@ -78,8 +78,11 @@ describe('GitHub Pages frontend + separate backend (production topology)', () =>
   test('CORS allows the Pages origin; Quran text, tafsir, translation and search come from the backend', async () => {
     const { context, page, errors, apiCalls, publicCalls } = await openPagesWithApi(backend.url, { blockPublicQuranApi: true });
     await page.click('#surahGrid [data-action="read"][data-surah="2"]');
-    await page.waitForSelector('#ayah-285');
+    await page.waitForSelector('#ayah-285', { state: 'attached' }); // on a later Mushaf page
     assert.ok(!(await page.textContent('#ayah-0')).includes('بِسْمِ'));
+    await page.evaluate(() => { document.querySelector('.reader-tools').open = true; });
+    await page.fill('#pageInput', '42'); // 2:255 is on Mushaf page 42
+    await page.evaluate(() => document.getElementById('pageForm').requestSubmit());
     await page.click('#ayah-254');
     await page.waitForFunction((txt) => document.getElementById('tafsirText').textContent === txt, EDITIONS['ar.muyassar'][261]);
     await page.waitForFunction((txt) => document.getElementById('translationText').textContent === txt, EDITIONS['en.sahih'][261]);

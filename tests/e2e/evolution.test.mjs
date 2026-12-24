@@ -326,7 +326,7 @@ describe('reading and listening', () => {
     await page.selectOption('#juzSelect', { value: '30' });
     await page.waitForFunction(() => /\s78$/.test(document.getElementById('readingLabel').textContent));
     await page.click('#surahGrid [data-action="read"][data-surah="96"]');
-    await page.waitForSelector('#ayah-18');
+    await page.waitForSelector('#ayah-18', { state: 'attached' }); // on a later Mushaf page
     assert.equal(await page.locator('#readingText .sajda-mark').count(), 1, '96:19 is a sajda ayah');
     await page.selectOption('#readingTheme', 'sepia');
     assert.ok(await page.locator('.reading-box.reading-theme--sepia').count());
@@ -414,7 +414,7 @@ describe('dashboard, settings and search', () => {
     await page.selectOption('#setTranslation', 'fr.hamidullah');
     await page.selectOption('#setReciter', 'muaiqly');
     const settings = JSON.parse(await page.evaluate(() => localStorage.getItem('userSettings')));
-    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah', prayerMethod: 'auto', asrSchool: 'auto' });
+    assert.deepEqual(settings, { dailyGoal: 25, notifyBefore: 15, alwaysTafsir: false, arTranslation: 'fr.hamidullah', prayerMethod: 'auto', asrSchool: 'auto', highLatitude: 'angle', timeFormat: '12', prayerAdjust: { Fajr: 0, Sunrise: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 } });
     assert.equal(await page.evaluate(() => localStorage.getItem('reciter')), 'muaiqly', 'original key reused');
     await page.keyboard.press('Escape');
     assert.match(await text(page, '#journeyGrid'), /من 25 آيات اليوم/);

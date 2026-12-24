@@ -114,4 +114,59 @@ export const QUIZ_I18N = {
     es: ['Según la mayoría de los sabios, ¿con qué se alcanza un rakʿa con el imam?', ['Alcanzando la inclinación', 'Alcanzando la postración', 'Alcanzando el tashahhud'], 'Quien alcanza la inclinación con el imam ha alcanzado el rakʿa, según la mayoría.'],
     fr: ['Selon la majorité des savants, par quoi rattrape-t-on une rakʿa avec l’imam ?', ['En rattrapant l’inclinaison', 'En rattrapant la prosternation', 'En rattrapant le tashahhud'], 'Celui qui rattrape l’inclinaison avec l’imam a rattrapé la rakʿa, selon la majorité.'],
   },
+  'memo-method:0': {
+    en: ["Which is better in this method?",["A lot in one day, then stopping","A fixed daily portion, even a small one"],"A little that lasts is better than a lot that stops."],
+    es: ["¿Qué es mejor en este método?",["Mucho en un día y luego parar","Una porción diaria fija, aunque sea pequeña"],"Lo poco constante es mejor que lo mucho interrumpido."],
+    fr: ["Que vaut-il mieux dans cette méthode ?",["Beaucoup en un jour, puis s’arrêter","Une portion quotidienne fixe, même petite"],"Peu mais régulier vaut mieux que beaucoup puis rien."],
+  },
+  'memo-revision:0': {
+    en: ["What happens to the revision date of a surah you revised without mistakes?",["It goes back to one day","It moves to the next, longer interval","It is cancelled"],"A successful revision moves the surah to the next interval."],
+    es: ["¿Qué pasa con la fecha de repaso de una sura repasada sin errores?",["Vuelve a un día","Pasa al siguiente intervalo, más largo","Se cancela"],"Un repaso correcto pasa la sura al siguiente intervalo."],
+    fr: ["Que devient la date de révision d’une sourate révisée sans erreur ?",["Elle revient à un jour","Elle passe à l’intervalle suivant, plus long","Elle est annulée"],"Une révision réussie fait passer la sourate à l’intervalle suivant."],
+  },
+  'tajweed-intro:0': {
+    en: ["What does tajweed literally mean?",["Speeding up","Making better","Memorising"],"Tajweed literally means making better."],
+    es: ["¿Qué significa literalmente tajwid?",["Acelerar","Mejorar","Memorizar"],"Tajwid significa literalmente mejorar."],
+    fr: ["Que signifie littéralement tajwid ?",["Accélérer","Améliorer","Mémoriser"],"Tajwid signifie littéralement améliorer."],
+  },
+  'tajweed-noon:0': {
+    en: ["What is the rule of nun sakinah followed by ba’?",["Izhar","Iqlab","Idgham"],"Nun sakinah or tanween becomes a mim before ba’."],
+    es: ["¿Qué regla tiene la nun sakina seguida de ba’?",["Izhar","Iqlab","Idgham"],"La nun sakina o el tanwin se convierte en mim ante ba’."],
+    fr: ["Quelle est la règle du noun sakina suivi du ba’ ?",["Izhar","Iqlab","Idgham"],"Le noun sakina ou le tanwin devient un mim devant le ba’."],
+  },
+  'tajweed-noon:1': {
+    en: ["How many letters of throat izhar are there?",["Four","Six","Fifteen"],"Six: hamzah, ha’, ‘ayn, ḥa’, ghayn and kha’."],
+    es: ["¿Cuántas letras tiene el izhar de garganta?",["Cuatro","Seis","Quince"],"Seis: hamza, ha’, ‘ayn, ḥa’, gayn y ja’."],
+    fr: ["Combien de lettres compte l’izhar de la gorge ?",["Quatre","Six","Quinze"],"Six : hamza, ha’, ‘ayn, ḥa’, ghayn et kha’."],
+  },
+  'tajweed-meem:0': {
+    en: ["What is the rule of mim sakinah followed by mim?",["Labial izhar","Merging of two alike","Labial ikhfa’"],"The mim merges into the mim with ghunnah."],
+    es: ["¿Qué regla tiene la mim sakina seguida de mim?",["Izhar labial","Fusión de dos iguales","Ijfa’ labial"],"La mim se funde en la mim con gunna."],
+    fr: ["Quelle est la règle du mim sakina suivi d’un mim ?",["Izhar labial","Fusion de deux semblables","Ikhfa’ labial"],"Le mim fusionne avec le mim, avec ghunna."],
+  },
+  'tajweed-madd:0': {
+    en: ["How many counts is the necessary madd?",["Two","Four","Six"],"The necessary madd is lengthened six counts."],
+    es: ["¿Cuántos tiempos dura el madd necesario?",["Dos","Cuatro","Seis"],"El madd necesario se alarga seis tiempos."],
+    fr: ["Combien de temps dure le madd nécessaire ?",["Deux","Quatre","Six"],"Le madd nécessaire s’allonge de six temps."],
+  },
+  'basics-islam:0': {
+    en: ["How many pillars does Islam have?",["Three","Five","Six"],"The pillars of Islam are five."],
+    es: ["¿Cuántos pilares tiene el islam?",["Tres","Cinco","Seis"],"Los pilares del islam son cinco."],
+    fr: ["Combien de piliers l’islam compte-t-il ?",["Trois","Cinq","Six"],"Les piliers de l’islam sont cinq."],
+  },
+  'basics-iman:0': {
+    en: ["How many pillars of faith are in the hadith of Jibril?",["Five","Six","Seven"],"Six: belief in Allah, His angels, His books, His messengers, the Last Day and the decree."],
+    es: ["¿Cuántos pilares de la fe hay en el hadiz de Yibril?",["Cinco","Seis","Siete"],"Seis: la fe en Allah, Sus ángeles, Sus libros, Sus mensajeros, el Último Día y el decreto."],
+    fr: ["Combien de piliers de la foi dans le hadith de Jibril ?",["Cinq","Six","Sept"],"Six : la foi en Allah, Ses anges, Ses livres, Ses messagers, le Jour dernier et le destin."],
+  },
+  'daily-adhkar:0': {
+    en: ["Where is the counter of the morning adhkar on this site?",["In Hisn al-Muslim","In the prayer times"],"Hisn al-Muslim has the adhkar with a counter for each."],
+    es: ["¿Dónde está el contador de los adhkar de la mañana en este sitio?",["En Hisn al-Muslim","En los horarios de oración"],"Hisn al-Muslim contiene los adhkar con un contador para cada uno."],
+    fr: ["Où se trouve le compteur des adhkar du matin sur ce site ?",["Dans Hisn al-Muslim","Dans les horaires de prière"],"Hisn al-Muslim contient les adhkar avec un compteur pour chacun."],
+  },
+  'daily-wird:0': {
+    en: ["When does an ayah count as read on this site?",["When it is shown on the screen in reading mode","Only when the site is opened"],"An ayah counts when it is shown in reading mode."],
+    es: ["¿Cuándo cuenta una aleya como leída en este sitio?",["Cuando aparece en pantalla en el modo de lectura","Solo al abrir el sitio"],"Una aleya cuenta cuando aparece en el modo de lectura."],
+    fr: ["Quand un verset compte-t-il comme lu sur ce site ?",["Quand il s’affiche à l’écran en mode lecture","Seulement à l’ouverture du site"],"Un verset compte lorsqu’il s’affiche en mode lecture."],
+  },
 };

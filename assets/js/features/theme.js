@@ -1,5 +1,6 @@
 // Dark-mode toggle (persisted under the original "theme" key).
 
+import { refreshArt } from '../core/art.js';
 import { KEYS, setString } from '../core/storage.js';
 
 export function initTheme() {
@@ -19,6 +20,7 @@ export function initTheme() {
     const dark = root.classList.toggle('dark-mode');
     setString(KEYS.theme, dark ? 'dark' : 'light');
     render();
+    refreshArt();
   });
   render();
 }

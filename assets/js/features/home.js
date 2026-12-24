@@ -11,7 +11,7 @@ import { surahName, surahs } from '../core/quran.js';
 import { onRouteChange } from '../core/router.js';
 import { updateSettings } from '../core/settings.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
-import { PRAYER_KEYS, formatTime, nextPrayer, prayerData, prayerFailed, prayerLabel, reloadPrayers, renderNotifyButton, requestPrayerNotifications } from './prayer.js';
+import { PRAYER_KEYS, formatTime, prayerData, prayerFailed, prayerLabel, reloadPrayers, renderNotifyButton, requestPrayerNotifications, upcomingPrayer } from './prayer.js';
 
 const RECENT_MAX = 6;
 let actions = { readSurah: () => {} };
@@ -56,7 +56,7 @@ function renderPrayers() {
       : h('li', { class: 'home-prayer-status small muted', text: t('loading_prayers') }));
     return;
   }
-  const next = nextPrayer(data.timings);
+  const next = upcomingPrayer();
   el.prayers.replaceChildren(...PRAYER_KEYS.map((key) => h('li', {
     class: `home-prayer-item${next?.key === key ? ' is-next' : ''}`,
     attrs: next?.key === key ? { 'aria-current': 'time' } : {},
