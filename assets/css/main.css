@@ -1718,3 +1718,24 @@ summary:has(> .emo), .btn:has(> .emo) { gap: 8px; }
 .tour-chapter[aria-current="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-strong); }
 .tour-chapter time { color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .tour-card { margin-top: 18px; }
+.hero--home .hero-content { display: grid; gap: 4px 36px; align-items: center; }
+.hero-tour { position: relative; width: min(100%, 640px); margin: 20px auto 0; }
+.hero-tour .tour-video { box-shadow: 0 0 0 1px var(--accent-on-dark), 0 18px 44px rgba(0, 0, 0, .4); }
+.hero-tour-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 8px 26px rgba(0, 0, 0, .45); }
+.hero-tour-play:hover { filter: brightness(1.08); }
+.hero-tour-play[hidden] { display: none; }
+@media (max-width: 899px) {
+  /* Phones: the video comes right after the title, before the buttons, so it is on the first screen. */
+  .hero--home { padding-top: 22px; }
+  .hero--home .hero-content { display: flex; flex-direction: column; align-items: center; }
+  .hero--home .hero-desc { display: none; }
+  .hero--home .hero-buttons { order: 1; margin-top: 18px; }
+  .hero-tour { margin-top: 4px; }
+}
+@media (min-width: 900px) {
+  .hero--home .hero-content { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .hero--home .hero-content > :not(.hero-tour) { grid-column: 1; }
+  .hero-tour { grid-column: 2; grid-row: 1 / span 4; margin: 0; width: 100%; }
+  .hero--home h1 { align-self: end; }
+  .hero--home .hero-buttons { align-self: start; }
+}
