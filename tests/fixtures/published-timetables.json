@@ -305,7 +305,7 @@
    "kind": "attributed",
    "authority": "IACAD",
    "source": "https://globalprayertimes.org/uae/dubai/timetable/",
-   "limit": 3,
+   "limit": 1,
    "days": {
     "2026-12-24": [
      "05:39",

@@ -305,7 +305,7 @@ function openCourse(id) {
 
 // ----------------------------------------------------------------------------- page rendering
 function resourceItem(r, scholar) {
-  const status = t(`learn_status_${r.status}`);
+  const status = r.kind === 'video' && r.status === 'official' ? t('learn_status_channel') : t(`learn_status_${r.status}`);
   const visited = loadLearning().resources[r.id];
   return h('li', { class: 'resource' },
     h('span', { class: 'resource-kind', attrs: { 'aria-hidden': 'true' }, text: { video: '🎬', site: '🌐', book: '📚' }[r.kind] || '🔗' }),

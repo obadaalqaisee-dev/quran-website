@@ -111,7 +111,7 @@ describe('learn the correct prayer', () => {
     const { page } = s;
     assert.equal(await page.locator('#scholarGrid .scholar-card').count(), 3);
     const statuses = await page.locator('#scholarGrid .status-pill').allTextContents();
-    assert.ok(statuses.includes('موقع رسمي') && statuses.includes('نتائج بحث') && statuses.includes('رابط كان منشورًا في الموقع'));
+    assert.ok(statuses.includes('موقع رسمي') && statuses.includes('نتائج بحث') && statuses.includes('القناة الرسمية'));
     for (const a of await page.locator('#learnSection a[target="_blank"]').all()) assert.equal(await a.getAttribute('rel'), 'noopener noreferrer');
     assert.match(await text(page, '#learnSection'), /لا يعني ذكر عالم هنا أنه يزكّي هذا الموقع/);
     await close(s);

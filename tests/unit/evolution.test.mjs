@@ -201,11 +201,12 @@ test('scholar resources: https only, honest status, no fabricated deep links; ba
   for (const r of all) {
     assert.match(r.url, /^https:\/\//);
     assert.ok(['existing', 'official', 'search'].includes(r.status), r.id);
-    assert.equal(r.checked, false, 'nothing claims a live check that did not happen');
+    assert.equal(r.checked, ['kham-video', 'kham-wudu'].includes(r.id), 'only links whose check is recorded in docs/link_audit.md claim one');
     if (r.status === 'search') assert.match(r.url, /search_query=|\/search\?/);
-    if (r.status === 'official') assert.match(r.url, /^https:\/\/[^/]+\/$/, 'official sites link to the home page only');
+    if (r.status === 'official' && r.kind === 'site') assert.match(r.url, /^https:\/\/[^/]+\/$/, 'official sites link to the home page only');
+    if (r.status === 'official' && r.kind === 'video') assert.ok(r.checked && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(r.url), 'a specific video only after its check');
   }
-  assert.deepEqual(all.filter((r) => r.status === 'existing').map((r) => r.url), ['https://www.youtube.com/watch?v=W-jX2kY0vR8']);
+  assert.deepEqual(all.filter((r) => r.status === 'existing').map((r) => r.url), [], 'the old video was deleted from YouTube; its replacement is on the official channel');
   const backend = loadJSON('learning_resources.json').resources;
   assert.deepEqual(backend.map((r) => [r.id, r.url, r.status]), [...all, ...VERIFY_TOOLS].map((r) => [r.id, r.url, r.status]));
 });

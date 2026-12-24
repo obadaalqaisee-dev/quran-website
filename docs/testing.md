@@ -1,6 +1,6 @@
 # Testing
 
-> Latest run (2026-12-24): 136 pytest, 163 unit, 190 end-to-end passed (2 live tests skipped). Details and changed tests:
+> Latest run (2026-12-24): 136 pytest, 163 unit, 191 end-to-end passed (1 live test skipped). Details and changed tests:
 > [transformation_2026-12-24.md](transformation_2026-12-24.md).
 
 ## Strategy

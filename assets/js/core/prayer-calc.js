@@ -26,7 +26,7 @@ const fix = (a, b) => { const r = a - b * Math.floor(a / b); return r < 0 ? r + 
  *   adjust              minutes the authority itself adds to the astronomical time (temkin, ihtiyat)
  *   seasonal            Moonsighting Committee: seasonal twilight limits
  *   service             the margins aladhan.com itself uses for the id, so that the cross-check compares like with like
- * Margins come from published timetables or, for 13, 15 and 16, from the parameters published with the Adhan library.
+ * Margins come from published timetables, from aladhan.com (16, 22) or from the Adhan library (13, 15).
  * What was compared, and what was not, is in docs/prayer_times_verification.md.
  */
 export const CONVENTIONS = Object.freeze({
@@ -43,14 +43,14 @@ export const CONVENTIONS = Object.freeze({
   13: { fajr: 18, isha: 17, adjust: { Sunrise: -7, Dhuhr: 5, Asr: 4, Maghrib: 7 } }, // Diyanet (Türkiye), with its temkin
   14: { fajr: 16, isha: 15 }, // Spiritual Administration of Muslims of Russia
   15: { fajr: 18, isha: 18, seasonal: true, adjust: { Dhuhr: 5, Maghrib: 3 } }, // Moonsighting Committee Worldwide
-  16: { fajr: 18.2, isha: 18.2, adjust: { Sunrise: -3, Dhuhr: 3, Asr: 3, Maghrib: 3 } }, // Dubai
+  16: { fajr: 18.2, isha: 18.2, adjust: { Dhuhr: 3, Maghrib: 3 }, service: { Dhuhr: 3, Maghrib: 3 } }, // Dubai
   // JAKIM (Malaysia): 18° for Fajr since the 116th Muzakarah (November 2019); it was 20°, which aladhan.com still uses.
   17: { fajr: 18, isha: 18, adjust: { Fajr: 2, Dhuhr: 3, Asr: 2, Maghrib: 2, Isha: 2 } },
   18: { fajr: 18, isha: 18 }, // Tunisia
   19: { fajr: 18, isha: 17 }, // Algeria
   20: { fajr: 20, isha: 18, adjust: { Fajr: 3, Sunrise: -3, Dhuhr: 4, Asr: 3, Maghrib: 3, Isha: 3 } }, // KEMENAG (Indonesia), with its ihtiyat
-  21: { fajr: 19, isha: 17, adjust: { Sunrise: -3, Dhuhr: 5, Maghrib: 4 } }, // Morocco
-  22: { fajr: 18, ishaMinutes: 77, adjust: { Maghrib: 3 }, service: { Maghrib: 3 } }, // Comunidade Islâmica de Lisboa
+  21: { fajr: 19, isha: 17, adjust: { Sunrise: -3, Dhuhr: 5, Maghrib: 4 }, service: { Dhuhr: 5, Maghrib: 5 } }, // Morocco
+  22: { fajr: 18, ishaMinutes: 77, adjust: { Dhuhr: 5, Maghrib: 3 }, service: { Dhuhr: 5, Maghrib: 3 } }, // Comunidade Islâmica de Lisboa
   // Ministry of Awqaf, Jordan. Its table for Amman (10–19 November 2026) has sunrise 6–7 minutes before and Maghrib 6–7
   // minutes after a sea-level horizon, and the other times within a minute of 18°/18°. aladhan.com adds 5 min to Maghrib only.
   23: { fajr: 18, isha: 18, adjust: { Sunrise: -6.5, Dhuhr: 0.5, Asr: 0.5, Maghrib: 6.5 }, service: { Maghrib: 5 } },

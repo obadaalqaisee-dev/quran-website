@@ -22,7 +22,7 @@ const PROPHET_PRAYER = {
     { type: 'i18nStep', title: 'step4_title', desc: 'step4_desc', img: 'assets/img/prayer/sujud.svg' },
     { type: 'i18nStep', title: 'step5_title', desc: 'step5_desc', img: 'assets/img/prayer/tashahhud.svg' },
     {
-      type: 'video', url: 'https://www.youtube.com/watch?v=W-jX2kY0vR8', thumb: 'https://i.ytimg.com/vi/W-jX2kY0vR8/hqdefault.jpg',
+      type: 'video', url: 'https://www.youtube.com/watch?v=SKQ4wPM_nOA', thumb: 'https://i.ytimg.com/vi/SKQ4wPM_nOA/hqdefault.jpg',
       titleKey: 'video_title', descKey: 'video_desc', hintKey: 'video_hint',
     },
   ],

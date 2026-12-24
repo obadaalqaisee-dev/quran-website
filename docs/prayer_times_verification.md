@@ -16,6 +16,9 @@ Cities: Amman, Irbid, Aqaba, Makkah, Madinah, Cairo, Istanbul, London, Paris, Ne
 The high-latitude and Moonsighting rules were also compared with the Adhan library (npm `adhan` 4.4.6). They agree up to rounding, except:
 Asr in Iceland and Alaska (up to 4 min; JPL agrees with the site), and Moonsighting above 55° in winter, where Adhan always uses 1/7 of the night and the site only caps with it.
 
+**Live aladhan.com (2026-12-24):** the same 24 cities on 21 June and 21 December, plus 17 methods for Amman: 65 requests, 390 times. 354 were identical and
+31 differed by one minute; the other 5 were aladhan's own Dhuhr and Maghrib margins for Dubai, Morocco and Lisbon, which are now in the model. All time zones agreed.
+
 ## 2. Published timetables: site minus published, in minutes
 The authorities' sites were not reachable; the values were read through a web search index. "Official" means the authority's own page or dataset;
 "attributed" means a news or prayer site that names the authority.
@@ -41,7 +44,7 @@ The authorities' sites were not reachable; the values were read through a web se
 | Kuwait | 2026-12-24 | [Kuwait (Al-Anba)](https://www.alanba.com.kw/prayers/) | attributed | +1 | +1 | +1 | 0 | +1 | +1 |
 | Doha | 2026-12-24 | [Qatar](https://www.halaltrip.com/ar/prayer-tools/prayer-times/qatar/doha) | attributed | 0 | 0 | 0 | 0 | 0 | 0 |
 | Algiers | 2026-12-24 | [Algeria](https://www.al-adkar.com/salat/algiers) | attributed | 0 | – | -1 | 0 | 0 | 0 |
-| Dubai | 2026-12-24 | [IACAD](https://globalprayertimes.org/uae/dubai/timetable/) | attributed | 0 | -3 | 0 | +3 | 0 | 0 |
+| Dubai | 2026-12-24 | [IACAD](https://globalprayertimes.org/uae/dubai/timetable/) | attributed | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tunis | 2026-12-24 | [Tunisia](https://ar.assabile.com/prayer-times/tunisia/tunis) | attributed | +1 | +1 | -7 | 0 | -3 | -1 |
 
 The margins of Jordan, Singapore, Malaysia, Indonesia and Morocco were **derived from these same rows**, so their small differences show
@@ -75,8 +78,8 @@ Where the sun does not rise or set, the times of latitude 45° at the same longi
 - **London:** London Central Mosque's table for 19 June 2026 has Fajr 13 min earlier and Isha 45 min later than the site's Moonsighting default. The page says so.
 - **France:** the default is 12° (Musulmans de France). The Grande Mosquée de Paris table is close to 18° for Fajr. The page says so.
 - **Tunisia:** aggregators show Dhuhr +7 and Maghrib +3; no official source was found, so they are not applied. The page says so.
-- **Dubai:** the available sources disagree with each other by up to 4 minutes.
 - Not compared with any timetable: Karachi, ISNA, Russia, Lisbon, Gulf (8), and Brunei, which uses Singapore's.
+- The Jordanian Ministry's site resets the connection from here, even when allowed; its rows came from a search index.
 - Accurate Times (International Astronomical Center) could not be run or reached.
 - Height above sea level is not asked for. Near time-zone borders a wrong zone is still possible (about 0.4 % of points near towns worldwide); choosing the city by name avoids it.
 

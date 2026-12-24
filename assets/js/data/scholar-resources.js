@@ -2,7 +2,7 @@
 //
 // Honesty rules (docs/evolution_audit.md §4):
 //   status 'existing' — the link was already published on this site before this change; kept unchanged.
-//   status 'official' — the scholar's foundation / official website (home page only, no deep link).
+//   status 'official' — the scholar's foundation, official website (home page) or own YouTube channel (video confirmed by oEmbed).
 //   status 'search'   — a SEARCH on a public platform, built from the lesson title. It is labelled as a
 //                       search, because no specific video/page could be verified while writing this.
 // No statement is quoted from a scholar here, and nothing implies that a scholar endorses this site.
@@ -34,13 +34,15 @@ export const SCHOLARS = [
     name: { ar: 'الشيخ عثمان الخميس', en: 'Sheikh Othman Al-Khamees', es: 'Sheij Uthman al-Jamis', fr: 'Cheikh Othman al-Khamees' },
     years: '',
     bio: {
-      ar: 'داعية وعالم كويتي معاصر، له دروس كثيرة منشورة في العقيدة والفقه والحديث. الفيديو أدناه كان منشورًا في هذا الموقع من قبل، وأُبقي كما هو.',
-      en: 'A contemporary Kuwaiti scholar and preacher with many published lessons in creed, fiqh and hadith. The video below was already published on this site and is kept as it was.',
-      es: 'Sabio y predicador kuwaití contemporáneo, con muchas lecciones publicadas de credo, fiqh y hadiz. El vídeo de abajo ya estaba publicado en este sitio y se conserva como estaba.',
-      fr: 'Savant et prédicateur koweïtien contemporain, avec de nombreuses leçons publiées de credo, de fiqh et de hadith. La vidéo ci-dessous était déjà publiée sur ce site et est conservée telle quelle.',
+      ar: 'داعية وعالم كويتي معاصر، له دروس كثيرة منشورة في العقيدة والفقه والحديث. والفيديوهات أدناه من قناته الرسمية.',
+      en: 'A contemporary Kuwaiti scholar and preacher with many published lessons in creed, fiqh and hadith. The videos below are from his official channel.',
+      es: 'Sabio y predicador kuwaití contemporáneo, con muchas lecciones publicadas de credo, fiqh y hadiz. Los vídeos de abajo son de su canal oficial.',
+      fr: 'Savant et prédicateur koweïtien contemporain, avec de nombreuses leçons publiées de credo, de fiqh et de hadith. Les vidéos ci-dessous viennent de sa chaîne officielle.',
     },
     resources: [
-      { id: 'kham-video', kind: 'video', status: 'existing', checked: false, url: 'https://www.youtube.com/watch?v=W-jX2kY0vR8', title: { ar: 'شرح مرئي عملي لصفة صلاة النبي ﷺ', en: 'Practical video on the Prophet’s ﷺ prayer', es: 'Vídeo práctico sobre la oración del Profeta ﷺ', fr: 'Vidéo pratique sur la prière du Prophète ﷺ' }, topic: 'steps' },
+// Replaces W-jX2kY0vR8, which YouTube no longer has (404 on 2026-12-24). Both are on the sheikh's own channel (@othmanalkamees), confirmed by oEmbed.
+      { id: 'kham-video', kind: 'video', status: 'official', checked: true, url: 'https://www.youtube.com/watch?v=SKQ4wPM_nOA', title: { ar: 'تطبيق عملي لصلاة أربع ركعات (القناة الرسمية للشيخ)', en: 'A four-rak‘ah prayer demonstrated (the sheikh’s official channel, Arabic)', es: 'Demostración de una oración de cuatro rak‘as (canal oficial del sheij, en árabe)', fr: 'Démonstration d’une prière de quatre rak‘as (chaîne officielle du cheikh, en arabe)' }, topic: 'steps' },
+      { id: 'kham-wudu', kind: 'video', status: 'official', checked: true, url: 'https://www.youtube.com/watch?v=zWzAG0NWgBg', title: { ar: 'صفة وضوء النبي ﷺ (القناة الرسمية للشيخ)', en: 'How the Prophet ﷺ made wudu (the sheikh’s official channel, Arabic)', es: 'Cómo hacía el wudu el Profeta ﷺ (canal oficial del sheij, en árabe)', fr: 'Les ablutions du Prophète ﷺ (chaîne officielle du cheikh, en arabe)' }, topic: 'wudu' },
       { id: 'kham-search', kind: 'video', status: 'search', checked: false, url: yt('عثمان الخميس صفة صلاة النبي'), title: { ar: 'دروس الشيخ في صفة الصلاة — بحث في يوتيوب', en: 'The sheikh’s lessons on the prayer — YouTube search', es: 'Lecciones del sheij sobre la oración: búsqueda en YouTube', fr: 'Leçons du cheikh sur la prière : recherche YouTube' }, topic: 'steps' },
     ],
   },

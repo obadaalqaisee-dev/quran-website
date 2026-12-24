@@ -1,14 +1,17 @@
 # External link audit
 
-## 2026-12-24: could not be re-run
+## 2026-12-24
 
-The environment of this session blocks every external site, so **no link was re-verified on this date** and nothing is claimed about them.
+| Group | Result |
+|---|---|
+| **Broken and replaced** | YouTube `W-jX2kY0vR8` (academy lesson, scholars): deleted, 404 for the video and its thumbnail. Replaced by `SKQ4wPM_nOA`, "الشيخ د. عثمان الخميس تطبيق صلاة اربع ركعات تعليمية" |
+| Added | YouTube `zWzAG0NWgBg`, "صفة وضوء النبي - الشيخ عثمان الخميس", in the wudu lesson |
+| Verified working | Both videos (oEmbed: public, embeddable, on the sheikh's own channel `@othmanalkamees`; thumbnails load), 5 YouTube search pages, binothaimeen.net, binbaz.org.sa, dorar.net, sunnah.com, archive.org, the ayah audio, and the three APIs |
+| Reciters | 32/32 files answer with a redirect to `cdn.mp3quran.net`, which the site's security policy allows. The files behind the redirect were not fetched today (host not allowed here); the audit of 2026-12-20 did |
+| Not checked | Instagram and Facebook profiles, the site's own address (hosts not allowed here); playback inside a phone; regional blocking |
 
-- `scripts/check_links.py` now checks YouTube videos through oEmbed, which tells a public video from a deleted, private or wrong one
-  and prints its title and channel. (A watch page answers 200 even for a deleted video.) It also separates "refused or broken" from
-  "unverified (no answer)".
-- **Open:** video `W-jX2kY0vR8` (academy, `kham-video`). Its title, speaker and availability have never been confirmed. A web search did not find it.
-- To run it where the network allows: `python3 scripts/check_links.py`
+The earlier audit called the deleted video "reachable" because a YouTube watch page answers 200 even for a deleted video. `scripts/check_links.py`
+now asks YouTube's oEmbed service, which gives the real state, the title and the channel.
 
 The results below are from the previous audit.
 

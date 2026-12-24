@@ -114,7 +114,7 @@ describe('page structure', () => {
     // The former «تعلم الصلاة» dialog's content is the lesson «صفة صلاة النبي ﷺ».
     await page.locator('#learnSection [data-id="prophet-prayer"]').click();
     assert.equal(await page.locator('#lessonModal .prayer-step').count(), 5);
-    assert.equal(await page.locator('#lessonModal a[href="https://www.youtube.com/watch?v=W-jX2kY0vR8"]').count(), 1);
+    assert.equal(await page.locator('#lessonModal a[href="https://www.youtube.com/watch?v=SKQ4wPM_nOA"]').count(), 1);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#contactModal a[href="mailto:obadanajeeb155@gmail.com"]').count(), 1);
     assert.equal(await page.locator('#islamModal .islam-content h3').count(), 3);
