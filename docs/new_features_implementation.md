@@ -1,5 +1,7 @@
 # New features — audit and implementation (2026-12-20)
 
+> **Removed on 2026-12-24 at the owner's request:** the Qibla finder and its compass (phone compasses were not accurate enough). The parts below that describe it are historical.
+
 ## 1. Initial audit (source code, not README)
 
 Base: `main` at `d836574`. Each requested feature was checked in `assets/js`, `index.html` and `backend/`.

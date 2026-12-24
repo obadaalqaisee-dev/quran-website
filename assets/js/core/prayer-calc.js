@@ -315,25 +315,3 @@ export function crossCheck(serviceTimings, local, { limit = 10 } = {}) {
   }
   return { ok: worst.minutes <= limit, worst };
 }
-
-// ------------------------------------------------------------------ Qibla (used by features/qibla.js)
-export const KAABA = Object.freeze({ latitude: 21.422487, longitude: 39.826206 });
-
-/** Initial great-circle bearing (degrees clockwise from true north) from a point to the Kaaba. */
-export function qiblaBearing(latitude, longitude) {
-  if (!validCoordinates(latitude, longitude) && !(latitude === 0 && longitude === 0)) throw new RangeError('invalid coordinates');
-  const dLng = (KAABA.longitude - longitude) * RAD;
-  const p1 = latitude * RAD;
-  const p2 = KAABA.latitude * RAD;
-  const y = Math.sin(dLng) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dLng);
-  return fix(Math.atan2(y, x) / RAD, 360);
-}
-
-/** Great-circle distance (km) to the Kaaba (haversine, mean Earth radius 6371 km). */
-export function distanceToKaaba(latitude, longitude) {
-  const dLat = (KAABA.latitude - latitude) * RAD;
-  const dLng = (KAABA.longitude - longitude) * RAD;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(latitude * RAD) * Math.cos(KAABA.latitude * RAD) * Math.sin(dLng / 2) ** 2;
-  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
-}

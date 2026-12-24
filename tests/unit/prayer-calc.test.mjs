@@ -1,10 +1,10 @@
-// On-device prayer-time calculation, validation, cross-check, Qibla bearing and location helpers
+// On-device prayer-time calculation, validation, cross-check and location helpers
 // (docs/prayer_times_accuracy_audit.md). Reference values are astronomical facts that can be checked
 // independently; none of them is an official timetable (see the audit for the official comparison status).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  crossCheck, distanceToKaaba, prayerTimesFor, qiblaBearing, sunPosition, julianDay, validCoordinates, validTimings, zoneOffsetHours,
+  crossCheck, prayerTimesFor, sunPosition, julianDay, validCoordinates, validTimings, zoneOffsetHours,
 } from '../../assets/js/core/prayer-calc.js';
 import { JORDAN_CITIES, choosablePlaces, nearestPlace, placeById } from '../../assets/js/core/prayer-regions.js';
 
@@ -116,16 +116,6 @@ test('crossCheck: only convention-independent times; a wrong time zone is caught
   const r = crossCheck(shifted, local, { method: 23 });
   assert.equal(r.ok, false);
   assert.equal(r.worst.minutes, 60);
-});
-
-test('Qibla: great-circle bearings match published values; distance to the Kaaba', () => {
-  assert.equal(qiblaBearing(40.7128, -74.006).toFixed(1), '58.5'); // New York
-  assert.equal(qiblaBearing(51.5074, -0.1278).toFixed(1), '119.0'); // London
-  assert.equal(qiblaBearing(-6.2088, 106.8456).toFixed(0), '295'); // Jakarta
-  const amman = qiblaBearing(31.9539, 35.9106);
-  assert.ok(amman > 160 && amman < 161.5, `Amman ${amman}`); // south-south-east
-  assert.ok(Math.abs(distanceToKaaba(31.9539, 35.9106) - 1234) < 5);
-  assert.ok(distanceToKaaba(21.422487, 39.826206) < 0.01);
 });
 
 test('location helpers: Jordanian cities, nearest place for a GPS position, saved ids', () => {

@@ -1,6 +1,6 @@
 // Redesign regression suite: the global Quran player (choose a surah without opening the Quran page, see it
 // beside the reciter, synchronised everywhere), prayer-time accuracy safeguards (explicit location, no prompt on
-// load, validation, labelled on-device fallback, Sunrise), the Qibla finder and the Hijri calendar.
+// load, validation, labelled on-device fallback, Sunrise) and the Hijri calendar.
 
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
@@ -193,7 +193,7 @@ describe('prayer times: location, validation and fallback', () => {
     await close(s);
   });
 
-  test('a Jordanian city chosen by the visitor is used, remembered, and drives the Qibla', async () => {
+  test('a Jordanian city chosen by the visitor is used and remembered', async () => {
     const s = await open({ hash: '#/prayer', timezoneId: 'UTC' });
     const { page, calls } = s;
     await page.waitForSelector('.prayer-card');
@@ -207,8 +207,6 @@ describe('prayer times: location, validation and fallback', () => {
     assert.ok(calls.slice(before).some((c) => /timings\/\d\d-\d\d-\d{4}\?latitude=32\.56&longitude=35\.85&method=23$/.test(c)), calls.slice(before).join('\n'));
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('prayerLocation'))), { mode: 'city', id: 'jo-irbid' });
     assert.match(await page.textContent('#prayerLocation'), /إربد/);
-    await page.waitForFunction(() => /°/.test(document.getElementById('qiblaBearing').textContent));
-    assert.match(await page.textContent('#qiblaDetail'), /إربد/);
     await page.reload();
     await page.waitForFunction(() => /إربد/.test(document.getElementById('prayerPlaceName')?.textContent || ''));
     await close(s);
@@ -283,22 +281,8 @@ describe('prayer times: location, validation and fallback', () => {
   });
 });
 
-// ===================================================================== Qibla and Hijri calendar
-describe('Qibla finder and Hijri calendar', () => {
-  test('Qibla: the position is requested only on demand; bearing and fallback message without a compass', async () => {
-    const s = await open({ hash: '#/prayer', permissions: ['geolocation'], geolocation: { latitude: 40.7128, longitude: -74.006 }, timezoneId: 'America/New_York' });
-    const { page } = s;
-    await page.waitForSelector('#qiblaCard');
-    assert.equal(await page.textContent('#qiblaBearing'), '—');
-    await page.click('#qiblaLocate');
-    await page.waitForFunction(() => document.getElementById('qiblaBearing').textContent === '58°');
-    assert.match(await page.textContent('#qiblaDetail'), /58\.5°/);
-    await page.click('#qiblaCompass');
-    // Headless browsers have no real compass: either a clear "no compass" message or a live reading, never silence.
-    await page.waitForFunction(() => /لا توجد بوصلة|البوصلة تعمل|لم يُسمح باستخدام البوصلة؛ استعمل الزاوية/.test(document.getElementById('qiblaSensor').textContent), null, { timeout: 6000 });
-    await close(s);
-  });
-
+// ===================================================================== Hijri calendar
+describe('Hijri calendar', () => {
   test('calendar: today highlighted, month navigation, occasions with explanations, reminder saved, disclaimer', async () => {
     const s = await open({ hash: '#/prayer' });
     const { page } = s;
@@ -487,8 +471,10 @@ describe('sidebar and icon system', () => {
     await page.click('.side-link[data-route="academy/tutor"]');
     await page.waitForSelector('#tutorPanel:not([hidden])');
     assert.equal(await page.getAttribute('.side-link[data-route="academy/tutor"]', 'aria-current'), 'page');
-    await page.click('.side-link[data-route="prayer/qibla"]');
-    await page.waitForFunction(() => { const r = document.getElementById('qiblaSection').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+    // The Qibla finder was removed: no trace in the page, and its old link still opens the prayer page.
+    assert.equal(await page.locator('[id^="qibla"], [data-route="prayer/qibla"]').count(), 0);
+    await page.goto(`${site.url}#/prayer/qibla`);
+    await page.waitForSelector('#page-prayer:not([hidden]) .hijri-card');
     // Header: SVG icons, the theme icon follows the theme.
     assert.equal(await page.locator('.site-header .header-bar svg.ico').count() >= 4, true);
     await page.click('#themeToggle');

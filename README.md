@@ -20,11 +20,12 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - a **global Quran player** on every page: choose any of the 114 surahs and a reciter without leaving the page;
 - prayer times for any place in the world, calculated on the device (checked against the JPL ephemeris and published
   timetables; works offline), with city search, coordinates or GPS, 21 calculation methods, both Asr schools, three
-  high-latitude rules, personal adjustments, a live countdown and notifications, aladhan.com as a second opinion, a **Qibla finder** and a **Hijri calendar** with
+  high-latitude rules, personal adjustments, a live countdown and notifications, aladhan.com as a second opinion, a **Hijri calendar** with
   Islamic occasions; **ayah sharing cards** made in the browser;
 - a **Tajweed Mushaf**: optional tajweed colours (17 rules, legend with explanations) as a layer over the verified
   Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;
 - Hisn al-Muslim adhkar with the electronic rosary (its own tab), the daily wird, favourites, settings and a local profile;
+- a narrated **video tour** (`#/tour`) of the whole site, in English with Arabic, Spanish and English subtitles and chapters;
 - a «من أنا» page (`about.html`) introducing the developers and the site's dedication, with a silent looping video of Al-Aqsa and the nasheed «فردوس الرحمن ظلال» («تبصرة», محمد المقيط) playing in the background;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma
   planner, listening statistics, the suggested revision order, ayahs and words that need strengthening, and recitation accuracy;
@@ -52,7 +53,7 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 | [docs/content_policy.md](docs/content_policy.md) | Content policy: sources, scholarly differences, organisations |
 | [docs/ui_redesign.md](docs/ui_redesign.md) | Redesign of 2026-12-20: global Quran player, palette and themes, what was not done |
 | [docs/prayer_times_accuracy_audit.md](docs/prayer_times_accuracy_audit.md) | Prayer-time accuracy audit: method, Jordan, defects fixed, tests, unverified items |
-| [docs/new_features_implementation.md](docs/new_features_implementation.md) | Feature audit; Qibla, Hijri calendar, ayah cards; deferred features and why |
+| [docs/new_features_implementation.md](docs/new_features_implementation.md) | Feature audit; Hijri calendar, ayah cards; deferred features and why |
 | [docs/platform_transformation.md](docs/platform_transformation.md) | The platform transformation (2026-11-26): feature inventory and new locations, pages and sidebar, Quran Journey, assistant, tests, limitations |
 | [docs/assistant_questions.md](docs/assistant_questions.md) | Every question the assistant's knowledge bases answer |
 | [docs/innovation_phase.md](docs/innovation_phase.md) | The innovation phase (2026-11-25): research, evaluated ideas, what was built and why, privacy |
