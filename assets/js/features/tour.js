@@ -1,4 +1,5 @@
 // Video tour page ("#/tour"): the narrated demo of the site, with its subtitle choice and chapter list.
+// The same video also opens the home page (#homeTourVideo): browser controls, subtitles in the interface language.
 // The video is streamed on demand (preload="none"); the browser's own controls and subtitle menu keep working and
 // stay in step with the buttons here.
 
@@ -15,7 +16,9 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStar
 const defaultSubtitles = () => (['ar', 'es'].includes(getLang()) ? getLang() : 'en');
 
 function showSubtitles(lang) {
-  for (const track of el.video.textTracks) track.mode = track.language === lang ? 'showing' : 'disabled';
+  for (const video of [el.video, el.home]) {
+    for (const track of video?.textTracks ?? []) track.mode = track.language === lang ? 'showing' : 'disabled';
+  }
   renderSubtitles();
 }
 
@@ -58,11 +61,17 @@ export function initTour() {
   for (const button of el.subs) button.addEventListener('click', () => { chosen = true; showSubtitles(button.dataset.sub); });
   el.video.textTracks.addEventListener('change', renderSubtitles);
   el.video.addEventListener('timeupdate', markChapter);
-  // One voice at a time: a recitation pauses the tour, and the tour pauses a recitation.
-  const recitations = ['audioPlayer', 'ayahPlayer'].map((id) => document.getElementById(id)).filter(Boolean);
-  el.video.addEventListener('play', () => { for (const audio of recitations) audio.pause(); });
-  for (const audio of recitations) audio.addEventListener('play', () => el.video.pause());
-  onRouteChange((r) => { if (r.page !== 'tour') el.video.pause(); });
+  el.home = document.getElementById('homeTourVideo');
+  const play = document.getElementById('homeTourPlay');
+  play.addEventListener('click', () => { el.home.play().catch(() => {}); el.home.focus({ preventScroll: true }); });
+  el.home.addEventListener('play', () => { play.hidden = true; });
+  // One voice at a time: a recitation pauses the tour, and the tour pauses a recitation (and the other player).
+  const media = ['audioPlayer', 'ayahPlayer'].map((id) => document.getElementById(id)).filter(Boolean).concat(el.video, el.home);
+  for (const one of media) one.addEventListener('play', () => { for (const other of media) if (other !== one && [one, other].some((m) => m === el.video || m === el.home)) other.pause(); });
+  onRouteChange((r) => {
+    if (r.page !== 'tour') el.video.pause();
+    if (r.page !== 'home') el.home.pause();
+  });
   onLanguageChange(() => { renderChapters(); if (!chosen) showSubtitles(defaultSubtitles()); });
   renderChapters();
   showSubtitles(defaultSubtitles());

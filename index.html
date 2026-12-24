@@ -292,7 +292,16 @@
         <div class="hero-buttons">
           <a href="#surahs" class="btn btn-primary" data-i18n="btn_browse">تصفح السور</a>
           <a href="#audio" class="btn btn-ghost" data-i18n="btn_listen">استمع للقرآن</a>
-          <a href="#/tour" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#film"/></svg><span data-i18n="tour_btn">شاهد شرح الموقع</span></a>
+        </div>
+        <!-- The narrated tour of the site, visible as soon as the site opens (features/tour.js); loaded only on play. -->
+        <div class="hero-tour">
+          <video id="homeTourVideo" class="tour-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/video/tour/poster-home.webp" data-i18n-aria-label="tour_title" aria-label="شرح الموقع بالفيديو">
+            <source src="assets/video/tour/tour.mp4" type="video/mp4">
+            <track kind="subtitles" src="assets/video/tour/ar.vtt" srclang="ar" label="العربية">
+            <track kind="subtitles" src="assets/video/tour/es.vtt" srclang="es" label="Español">
+            <track kind="subtitles" src="assets/video/tour/en.vtt" srclang="en" label="English">
+          </video>
+          <button type="button" class="hero-tour-play" id="homeTourPlay"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><span data-i18n="tour_btn">شاهد شرح الموقع</span></button>
         </div>
       </div>
     </section>

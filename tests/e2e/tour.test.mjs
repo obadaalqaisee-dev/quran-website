@@ -26,13 +26,13 @@ describe('video tour', () => {
     });
   });
 
-  test('opened from the home page; subtitles follow the language until the visitor chooses; cues load', async () => {
+  test('opened from the sidebar; subtitles follow the language until the visitor chooses; cues load', async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await mockUpstream(context);
     const page = await context.newPage();
     const errors = collectErrors(page);
     await page.goto(site.url);
-    await page.click('.hero-buttons a[href="#/tour"]');
+    await page.click('.side-link[data-route="tour"]');
     await page.waitForSelector('#page-tour:not([hidden]) #tourVideo');
     assert.deepEqual(await showing(page), ['ar']);
     await page.waitForFunction(() => [...document.getElementById('tourVideo').textTracks].find((t) => t.language === 'ar').cues?.length > 30);
@@ -65,5 +65,27 @@ describe('video tour', () => {
     await page.waitForFunction(() => document.getElementById('audioPlayer').paused);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow on a phone');
     await context.close();
+  });
+
+  test('the home page opens with the video on the first screen; it plays there and stops when leaving', async () => {
+    for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+      const context = await browser.newContext({ viewport });
+      await mockUpstream(context);
+      const page = await context.newPage();
+      const errors = collectErrors(page);
+      await page.goto(site.url);
+      await page.waitForSelector('html.js-ready');
+      const box = await page.locator('#homeTourVideo').boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height < viewport.height - 136, `visible without scrolling at ${viewport.width}px: ${JSON.stringify(box)}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.click('#homeTourPlay');
+      await page.waitForFunction(() => document.getElementById('homeTourVideo').currentTime > 0.5);
+      assert.ok(await page.isHidden('#homeTourPlay'));
+      assert.deepEqual(await page.evaluate(() => [...document.getElementById('homeTourVideo').textTracks].filter((t) => t.mode === 'showing').map((t) => t.language)), ['ar']);
+      await page.evaluate(() => { location.hash = '#/adhkar'; });
+      await page.waitForFunction(() => document.getElementById('homeTourVideo').paused);
+      await context.close();
+      assert.deepEqual(errors, []);
+    }
   });
 });
