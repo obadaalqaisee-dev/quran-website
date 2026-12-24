@@ -51,7 +51,7 @@ Every parameter has a type and range: surah 1–114, ayah 1–6236, search 2–1
 `UpstreamClient` only contacts `https://api.aladhan.com` and `https://www.mp3quran.net`, checks the final host after redirects (at most 3), and builds URLs from configuration plus validated parameters. Tests confirm that other hosts, `http://`, metadata IPs, `file://` and look-alike hosts are refused.
 
 ### CSRF
-Not applicable. The API is read-only (`GET`), has no cookies and no authentication, so there is no ambient authority to abuse.
+There are no cookies, so there is no ambient authority to abuse. The API is read-only (`GET`) unless the community is enabled; its writes need a custom header (`X-Device-Token`), which another site cannot send without passing the CORS check.
 
 ### Secrets and configuration
 * The application needs no secrets.
@@ -109,3 +109,14 @@ attributes. New surfaces and how they are handled:
   third-party call, and the optional Quran word search uses the existing Quran search endpoint. Typed questions are
   capped at 300 characters and rendered with `textContent` (an e2e test types markup and checks that it is shown as
   text). The CSP is unchanged.
+
+## Reels page and community (2026-12-24)
+
+* **CSP:** `media-src` gained `blob:` (a visitor's own video, previewed and kept on the device). `set_api_url.py` also adds the API origin to it.
+* **Off by default:** without `COMMUNITY_ADMIN_TOKEN` (20+ characters) no write endpoint works and CORS stays `GET` only.
+* **Nothing is public before review.** Three distinct reports send an approved item back to review.
+* **Identity:** a random device token; only its SHA-256 is stored. No accounts, e-mail or IP addresses are stored.
+* **Uploads:** the type comes from the file signature (MP4/WebM only), names are random, size is enforced while reading,
+  total storage is capped, and files are served with a fixed media type and `nosniff`. Videos are not re-encoded, so any metadata inside them is kept.
+* **Limits:** per-address write limit, per-device and global review queues, slowed admin-token guessing. A device token is free to
+  make, so like counts are indicative, not proof of distinct people.

@@ -462,9 +462,9 @@ describe('sidebar and icon system', () => {
       route: l.dataset.route || l.dataset.open || l.getAttribute('href'), svg: l.querySelectorAll('svg.side-ico use').length,
       emoji: /\p{Extended_Pictographic}/u.test(l.textContent),
     })));
-    assert.equal(entries.length, 30);
+    assert.equal(entries.length, 31);
     for (const e of entries) { assert.equal(e.svg, 1, `${e.route}: one icon`); assert.equal(e.emoji, false, `${e.route}: no emoji`); }
-    for (const route of ['home', 'journey', 'assistant', 'quran', 'read', 'tafsir', 'audio', 'favorites', 'memorize', 'memorize/plan', 'academy', 'learn-prayer', 'learn-prayer/wudu', 'islam', 'prayer', 'adhkar', 'tasbih', 'journey/reminders', 'progress', 'notes', 'profile', 'settings']) {
+    for (const route of ['home', 'reels', 'journey', 'assistant', 'quran', 'read', 'tafsir', 'audio', 'favorites', 'memorize', 'memorize/plan', 'academy', 'learn-prayer', 'learn-prayer/wudu', 'islam', 'prayer', 'adhkar', 'tasbih', 'journey/reminders', 'progress', 'notes', 'profile', 'settings']) {
       assert.ok(entries.some((e) => e.route === route), `${route} still in the sidebar`);
     }
     for (const target of ['ayahSearchModal', 'islamicSearchModal', 'contactModal', 'donateModal', 'loginModal', 'about.html']) assert.ok(entries.some((e) => e.route === target), target);

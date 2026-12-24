@@ -14,12 +14,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from app import __version__
-from app.api.v1 import learning, quran, services
+from app.api.v1 import community, learning, quran, services
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.rate_limit import RateLimitMiddleware, SlidingWindowLimiter
 from app.core.security import SecurityHeadersMiddleware, build_csp
+from app.services.community import CommunityStore
 from app.services.upstream import UpstreamClient
 
 
@@ -32,9 +33,13 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.upstream = UpstreamClient(settings.upstream_timeout_seconds, transport=upstream_transport)
+        if settings.community_admin_token:
+            app.state.community = CommunityStore(settings.community_dir, settings.community_max_total_mb * 1024 * 1024)
         try:
             yield
         finally:
+            if store := getattr(app.state, "community", None):
+                store.close()
             await app.state.upstream.aclose()
 
     app = FastAPI(
@@ -53,6 +58,7 @@ def create_app(
     app.include_router(quran.router, prefix="/api/v1")
     app.include_router(services.router, prefix="/api/v1")
     app.include_router(learning.router, prefix="/api/v1")
+    app.include_router(community.router, prefix="/api/v1")
 
     if settings.static_enabled:
         from app.static_site import mount_static_site
@@ -74,8 +80,8 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET", "OPTIONS"],
-        allow_headers=["Accept", "Content-Type", "If-None-Match"],
+        allow_methods=["GET", "OPTIONS", *(["POST", "PUT", "DELETE"] if settings.community_admin_token else [])],
+        allow_headers=["Accept", "Content-Type", "If-None-Match", "X-Device-Token", "X-Admin-Token"],
         expose_headers=["ETag", "Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
         allow_credentials=False,
         max_age=86400,

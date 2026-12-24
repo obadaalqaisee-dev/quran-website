@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -44,6 +44,24 @@ class Settings(BaseSettings):
     upstream_timeout_seconds: float = Field(8.0, gt=0, le=60)
     aladhan_base_url: str = "https://api.aladhan.com/v1"
     mp3quran_base_url: str = "https://www.mp3quran.net/api/v3"
+
+    # Community (posts, comments and likes on the reels page). Off unless an admin token is set: everything a
+    # visitor sends waits for the owner's review, so there must be an owner who can review it.
+    community_admin_token: SecretStr | None = None
+    community_dir: Path = BACKEND_DIR / "community"  # its own database and the videos: use a persistent disk
+    community_max_video_mb: int = Field(50, ge=1, le=500)
+    community_max_total_mb: int = Field(900, ge=1)
+    community_writes_per_window: int = Field(30, ge=1)  # posts, comments, likes… per client IP
+
+    @field_validator("community_admin_token", mode="before")
+    @classmethod
+    def _admin_token(cls, value):
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        if not raw:
+            return None
+        if len(raw) < 20:
+            raise ValueError("COMMUNITY_ADMIN_TOKEN must have at least 20 characters")
+        return value
 
     @field_validator("cors_origins", mode="before")
     @classmethod

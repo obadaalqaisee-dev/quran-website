@@ -5,7 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     ENVIRONMENT=production \
-    DATABASE_URL=sqlite:////srv/data/quran.sqlite3
+    DATABASE_URL=sqlite:////srv/data/quran.sqlite3 \
+    COMMUNITY_DIR=/srv/community
 
 WORKDIR /srv/backend
 COPY requirements.txt .
@@ -20,8 +21,9 @@ COPY app ./app
 RUN mkdir -p /srv/data \
     && alembic upgrade head \
     && python -m app.cli seed \
+    && mkdir -p /srv/community \
     && useradd --system --uid 10001 --home /srv appuser \
-    && chown -R appuser /srv/data
+    && chown -R appuser /srv/data /srv/community
 
 USER appuser
 EXPOSE 8000

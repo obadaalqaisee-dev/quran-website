@@ -9,7 +9,7 @@
 
 /** Every page, in sidebar order. Each is a <section class="page" data-page="…"> in index.html. */
 export const PAGES = Object.freeze([
-  'home', 'journey', 'assistant', 'tour',
+  'home', 'reels', 'journey', 'assistant', 'tour',
   'quran', 'tafsir', 'audio', 'favorites',
   'memorize',
   'learn-prayer', 'academy', 'islam',

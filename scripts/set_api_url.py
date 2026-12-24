@@ -6,7 +6,8 @@
 
 It updates, together and consistently:
   * <meta name="quran-api" content="...">            in index.html
-  * the Content-Security-Policy connect-src            in index.html (the API origin must be allowed)
+  * the Content-Security-Policy connect-src and media-src in index.html (the API origin must be allowed;
+    media-src is for the videos visitors post on the reels page)
 Only https:// origins are accepted (GitHub Pages is served over HTTPS; mixed content would be blocked).
 The site keeps working if the backend is down: it falls back to the public APIs.
 """
@@ -23,6 +24,7 @@ BASE_CONNECT = (
     "connect-src 'self' https://api.alquran.cloud https://www.mp3quran.net https://api.aladhan.com "
     "https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
 )
+BASE_MEDIA = "media-src 'self' blob: https://*.mp3quran.net https://cdn.islamic.network"
 
 
 def main(argv: list[str]) -> int:
@@ -50,7 +52,9 @@ def main(argv: list[str]) -> int:
     html, n_meta = re.subn(r'(<meta name="quran-api" content=")[^"]*(">)', rf"\g<1>{value}\g<2>", html)
     connect = BASE_CONNECT + (f" {origin}" if origin else "")
     html, n_csp = re.subn(r"connect-src [^;\"]+", connect, html, count=1)
-    if n_meta != 1 or n_csp != 1:
+    media = BASE_MEDIA + (f" {origin}" if origin else "")
+    html, n_media = re.subn(r"media-src [^;\"]+", media, html, count=1)
+    if n_meta != 1 or n_csp != 1 or n_media != 1:
         print("error: index.html does not have the expected meta tags", file=sys.stderr)
         return 1
     index.write_text(html, encoding="utf-8")

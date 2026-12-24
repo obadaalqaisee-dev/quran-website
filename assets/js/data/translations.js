@@ -7,6 +7,7 @@ import { ASSISTANT } from './translations-assistant.js';
 import { PLATFORM } from './translations-platform.js';
 import { PRAYER_STRINGS } from './translations-prayer.js';
 import { REDESIGN } from './translations-redesign.js';
+import { REELS_STRINGS } from './translations-reels.js';
 
 export const translations = {
   "ar": {
@@ -977,7 +978,7 @@ export const LANGUAGES = ['ar', 'en', 'es', 'fr'];
 // Strings added by the innovation phase (translations-insights.js, translations-assistant.js) and by the platform
 // transformation (translations-platform.js) and by regional prayer times (translations-prayer.js) are merged the same way.
 for (const lang of LANGUAGES) {
-  for (const [key, value] of [...Object.entries(EXTRA[lang] || {}), ...Object.entries(INSIGHTS[lang] || {}), ...Object.entries(ASSISTANT[lang] || {}), ...Object.entries(PLATFORM[lang] || {}), ...Object.entries(PRAYER_STRINGS[lang] || {}), ...Object.entries(REDESIGN[lang] || {})]) {
+  for (const [key, value] of [...Object.entries(EXTRA[lang] || {}), ...Object.entries(INSIGHTS[lang] || {}), ...Object.entries(ASSISTANT[lang] || {}), ...Object.entries(PLATFORM[lang] || {}), ...Object.entries(PRAYER_STRINGS[lang] || {}), ...Object.entries(REDESIGN[lang] || {}), ...Object.entries(REELS_STRINGS[lang])]) {
     if (!(key in translations[lang])) translations[lang][key] = value;
   }
 }

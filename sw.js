@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v6.1.1';
+const VERSION = 'v6.2.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -48,6 +48,7 @@ const SHELL_FILES = [
   'assets/js/features/surah-picker.js', 'assets/js/features/global-player.js', 'assets/js/data/translations-redesign.js', 'assets/img/icons.svg',
   'assets/js/core/prayer-calc.js', 'assets/js/features/hijri-calendar.js', 'assets/js/features/ayah-card.js', 'assets/js/features/tajweed.js', 'assets/js/features/tutor.js', 'assets/js/features/tour.js', 'assets/js/data/tour.js',
   'assets/video/tour/poster.webp', 'assets/video/tour/poster-home.webp', 'assets/video/tour/ar.vtt', 'assets/video/tour/es.vtt', 'assets/video/tour/en.vtt',
+  'assets/js/core/reels-store.js', 'assets/js/data/reels.js', 'assets/js/data/translations-reels.js', 'assets/js/features/reels.js',
   'about.html', 'assets/js/about.js', 'assets/js/data/about-media.js', 'assets/video/about/al-aqsa-courtyard-poster.webp',
 ];
 
