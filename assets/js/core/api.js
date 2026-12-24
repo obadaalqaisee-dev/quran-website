@@ -302,5 +302,25 @@ export async function resolveAudio(reciter, surah) {
 
 export const AYAH_AUDIO = (globalAyah) => `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyah}.mp3`;
 
+// ------------------------------------------------------------------ community (reels page; backend only)
+/** { enabled, max_video_mb } of the connected backend, or null without one. */
+export async function communityStatus() {
+  if (!(await backendAvailable())) return null;
+  try { return (await getJSON(`${state.base}community`)).data; } catch { return null; }
+}
+
+export const communityUrl = (path) => new URL(path, state.base).href;
+
+/** One community call. Throws ApiError (with `status`) on a refusal; there is no public fallback. */
+export async function communityRequest(path, { method = 'GET', json, body, headers = {}, timeout, as = 'json' } = {}) {
+  const res = await fetchWithTimeout(`${state.base}community/${path}`, {
+    method, timeout,
+    headers: { ...headers, ...(json ? { 'Content-Type': 'application/json' } : {}) },
+    body: json ? JSON.stringify(json) : body,
+  });
+  if (!res.ok) throw Object.assign(new ApiError(`HTTP ${res.status}`), { status: res.status });
+  return as === 'blob' ? res.blob() : (await res.json()).data;
+}
+
 // Exposed for tests.
 export const _internal = { state, configuredBase, memo };

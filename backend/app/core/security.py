@@ -28,6 +28,7 @@ CSP_SOURCES = {
     ],
     "media-src": [
         "'self'",
+        "blob:",  # a visitor's own video, previewed and kept on the device (reels page)
         "https://*.mp3quran.net",
         "https://cdn.islamic.network",
     ],

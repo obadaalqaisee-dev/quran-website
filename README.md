@@ -26,6 +26,9 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
   Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;
 - Hisn al-Muslim adhkar with the electronic rosary (its own tab), the daily wird, favourites, settings and a local profile;
 - a narrated **video tour** (at the top of the home page, and with chapters at `#/tour`) of the whole site, in English with Arabic, Spanish and English subtitles and chapters;
+- **«نفحات» reels page** (`#/reels`): short clips, one per screen, with likes, saves, comments, sharing and visitors' posts and videos;
+  clips with ayahs open them in the Mushaf. Without a backend everything a visitor adds stays on their device; with the
+  community enabled it is shared after the owner's review ([docs/community.md](docs/community.md));
 - a «من أنا» page (`about.html`) introducing the developers and the site's dedication, with a silent looping video of Al-Aqsa and the nasheed «فردوس الرحمن ظلال» («تبصرة», محمد المقيط) playing in the background;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma
   planner, listening statistics, the suggested revision order, ayahs and words that need strengthening, and recitation accuracy;
@@ -48,6 +51,7 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 
 | Document | Contents |
 |---|---|
+| [docs/community.md](docs/community.md) | The «نفحات» reels page: adding clips, turning on public posting, reviewing, limits |
 | [docs/transformation_2026-12-24.md](docs/transformation_2026-12-24.md) | The transformation of 2026-12-24: what changed, test results before and after, what is not verified |
 | [docs/prayer_times_verification.md](docs/prayer_times_verification.md) | Verification of the prayer-time engine: references, differences in minutes, corrected defects, uncertainties |
 | [docs/content_policy.md](docs/content_policy.md) | Content policy: sources, scholarly differences, organisations |

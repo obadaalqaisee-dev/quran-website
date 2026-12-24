@@ -23,6 +23,9 @@ htmlcov/
 *.db
 *.db-*
 
+# Community uploads and database (visitors' content is never committed)
+backend/community/
+
 # Node / test artefacts
 node_modules/
 test-results/

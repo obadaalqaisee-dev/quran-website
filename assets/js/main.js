@@ -38,6 +38,7 @@ import { initHijriCalendar } from './features/hijri-calendar.js';
 import { initAyahCard, openAyahCard } from './features/ayah-card.js';
 import { _readerState, activeAyah } from './features/reader.js';
 import { initTajweed } from './features/tajweed.js';
+import { initReels, showReels } from './features/reels.js';
 import { initTour } from './features/tour.js';
 import { initTutor, showTutor } from './features/tutor.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
@@ -149,6 +150,7 @@ function boot() {
   safely('initGlobalPlayer', () => initGlobalPlayer());
   safely('initHijriCalendar', () => initHijriCalendar());
   safely('initTajweed', () => initTajweed({ getAyahs: () => _readerState.ayahs }));
+  safely('initReels', () => initReels({ readSurah: openReader }));
   safely('initTour', () => initTour());
   safely('initTutor', () => initTutor({
     readSurah: openReader, openLesson,
@@ -180,6 +182,7 @@ function boot() {
   registerRouteAction('adhkar', (param) => { if (param) document.getElementById(`tab_${param}`)?.click(); });
   registerRouteAction('journey', (param) => showJourney(param));
   registerRouteAction('academy', (param) => { if (param === 'tutor') showTutor(); });
+  registerRouteAction('reels', (param) => showReels(param));
   registerRouteAction('reminders', () => showJourney('reminders'));
   safely('trackAudio', () => trackAudio(document.getElementById('audioPlayer'), () => document.getElementById('reciterSelect').value));
   safely('trackAudio', () => trackAudio(document.getElementById('ayahPlayer'), () => 'ayah'));

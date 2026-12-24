@@ -8,7 +8,7 @@
     APIs (GitHub Pages works either way). Set a URL with: python3 scripts/set_api_url.py https://your-api
   -->
   <meta name="quran-api" content="auto">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ANrF7JP3nCCxPbHOeznx86QJisMdocwvh/00wruFO+g=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://images.pexels.com https://i.ytimg.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://*.mp3quran.net https://cdn.islamic.network; connect-src 'self' https://api.alquran.cloud https://www.mp3quran.net https://api.aladhan.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ANrF7JP3nCCxPbHOeznx86QJisMdocwvh/00wruFO+g=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://images.pexels.com https://i.ytimg.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' blob: https://*.mp3quran.net https://cdn.islamic.network; connect-src 'self' https://api.alquran.cloud https://www.mp3quran.net https://api.aladhan.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>القرآن الكريم | تلاوة، قراءة، أذكار وتفسير - The Noble Quran</title>
@@ -96,6 +96,7 @@
   <link rel="modulepreload" href="assets/js/core/quran.js">
   <link rel="modulepreload" href="assets/js/core/reading-log.js">
   <link rel="modulepreload" href="assets/js/core/recitation.js">
+  <link rel="modulepreload" href="assets/js/core/reels-store.js">
   <link rel="modulepreload" href="assets/js/core/reminders.js">
   <link rel="modulepreload" href="assets/js/core/router.js">
   <link rel="modulepreload" href="assets/js/core/routes.js">
@@ -119,6 +120,7 @@
   <link rel="modulepreload" href="assets/js/data/prayer-quiz-i18n.js">
   <link rel="modulepreload" href="assets/js/data/quran-index.js">
   <link rel="modulepreload" href="assets/js/data/reciters.js">
+  <link rel="modulepreload" href="assets/js/data/reels.js">
   <link rel="modulepreload" href="assets/js/data/scholar-resources.js">
   <link rel="modulepreload" href="assets/js/data/surahs.js">
   <link rel="modulepreload" href="assets/js/data/tour.js">
@@ -128,6 +130,7 @@
   <link rel="modulepreload" href="assets/js/data/translations-platform.js">
   <link rel="modulepreload" href="assets/js/data/translations-prayer.js">
   <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
+  <link rel="modulepreload" href="assets/js/data/translations-reels.js">
   <link rel="modulepreload" href="assets/js/data/translations.js">
   <link rel="modulepreload" href="assets/js/features/adhkar.js">
   <link rel="modulepreload" href="assets/js/features/assistant.js">
@@ -149,6 +152,7 @@
   <link rel="modulepreload" href="assets/js/features/prayer.js">
   <link rel="modulepreload" href="assets/js/features/profile.js">
   <link rel="modulepreload" href="assets/js/features/reader.js">
+  <link rel="modulepreload" href="assets/js/features/reels.js">
   <link rel="modulepreload" href="assets/js/features/rosary.js">
   <link rel="modulepreload" href="assets/js/features/settings-panel.js">
   <link rel="modulepreload" href="assets/js/features/sidebar.js">
@@ -214,6 +218,7 @@
       <nav class="side-nav" data-i18n-aria-label="main_nav" aria-label="التنقل الرئيسي">
         <ul class="side-list side-list--top">
             <li><a class="side-link" href="#/" data-route="home"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#home"/></svg><span class="side-label" data-i18n="sb_home">الرئيسية</span></a></li>
+            <li><a class="side-link" href="#/reels" data-route="reels"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#film"/></svg><span class="side-label" data-i18n="rl_nav">نفحات: ريلز ومنشورات</span></a></li>
             <li><a class="side-link" href="#/journey" data-route="journey"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#route"/></svg><span class="side-label" data-i18n="sb_journey">رحلتي مع القرآن</span></a></li>
             <li><a class="side-link" href="#/assistant" data-route="assistant"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg><span class="side-label" data-i18n="sb_assistant">المساعد</span></a></li>
             <li><a class="side-link" href="#/tour" data-route="tour"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#film"/></svg><span class="side-label" data-i18n="tour_nav">شرح الموقع بالفيديو</span></a></li>
@@ -381,6 +386,15 @@
         <a class="quick-action" href="#/assistant"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg><span data-i18n="qa_assistant">المساعد</span></a>
       </nav>
 
+      <!-- Short clips («نفحات», features/reels.js) -->
+      <section class="container home-reels" aria-labelledby="homeReelsTitle">
+        <header class="home-card-head">
+          <h2 class="home-card-title" id="homeReelsTitle" data-i18n="rl_home_title">نفحات: مقاطع قصيرة</h2>
+          <a class="link-btn small" href="#/reels" data-i18n="rl_home_all">كل المقاطع ←</a>
+        </header>
+        <ul class="home-reels-list" id="homeReels"></ul>
+      </section>
+
       <!-- Personal progress: the current Quran Journey path (rendered by features/journey.js) -->
       <div class="container">
         <section class="card home-card home-journey" id="homeJourney" aria-labelledby="homeJourneyTitle">
@@ -394,6 +408,25 @@
         <h2 class="sub-title" id="homeDailyTitle" data-i18n="companion_title">☀️ رفيقك اليومي</h2>
         <div id="companionGrid" class="companion-grid"></div>
       </section>
+    </section>
+
+    <!-- ================= Page: reels and visitors' posts (features/reels.js; files in assets/video/reels) ================= -->
+    <section class="page page--reels" id="page-reels" data-page="reels" data-i18n-aria-label="rl_nav" aria-label="reels" hidden>
+      <div class="container reels-bar">
+        <div class="reels-head">
+          <h2 class="page-title" data-i18n="rl_title">نفحات</h2>
+          <p class="page-sub" data-i18n="rl_sub">مقاطع قصيرة نافعة ومنشورات من الزوار، بلا إعلانات ولا تمرير بلا نهاية.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-small" id="reelsNew"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#plus"/></svg> <span data-i18n="rl_new">انشر</span></button>
+        <div class="reels-filters" id="reelsFilters" role="group" data-i18n-aria-label="rl_filters" aria-label="تصفية المقاطع"></div>
+      </div>
+      <div class="reels-stage">
+        <div class="reels-feed" id="reelsFeed" role="region" tabindex="0" data-i18n-aria-label="rl_feed" aria-label="المقاطع والمنشورات"></div>
+        <div class="reels-nav">
+          <button type="button" class="icon-btn" id="reelsPrev" data-i18n-aria-label="rl_prev" aria-label="السابق" data-i18n-title="rl_prev" title="السابق"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#up"/></svg></button>
+          <button type="button" class="icon-btn" id="reelsNext" data-i18n-aria-label="rl_next" aria-label="التالي" data-i18n-title="rl_next" title="التالي"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#up"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <!-- ================= Page: journey ================= -->
@@ -1461,6 +1494,44 @@
         <p class="small muted" data-i18n="card_note">نص الآية مأخوذ كما هو من المصحف المعروض (الرسم العثماني الموثّق) دون أي تعديل. تُصنع الصورة على جهازك ولا تُرفع إلى أي خادم.</p>
       </div>
     </div>
+  </dialog>
+
+  <!-- Reels page: comments, new post, the owner's review (features/reels.js) -->
+  <dialog id="reelCommentsModal" class="modal" aria-labelledby="reelCommentsTitle">
+    <button class="icon-btn close-btn" type="button" data-close data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+    <h2 class="modal-title" id="reelCommentsTitle"></h2>
+    <ul class="comment-list" id="reelCommentList" aria-live="polite"></ul>
+    <form class="reel-form" id="reelCommentForm">
+      <label class="field"><span class="field-label" data-i18n="rl_name">الاسم (اختياري)</span><input type="text" id="reelCommentName" maxlength="40" autocomplete="nickname"></label>
+      <label class="field"><span class="field-label" data-i18n="rl_comment_text">تعليقك</span><textarea id="reelCommentText" maxlength="500" rows="3" required></textarea></label>
+      <p class="small muted" id="reelCommentNote"></p>
+      <button type="submit" class="btn btn-primary" id="reelCommentSend" data-i18n="rl_comment_send">أضف التعليق</button>
+    </form>
+  </dialog>
+  <dialog id="reelPostModal" class="modal" aria-labelledby="reelPostTitle">
+    <button class="icon-btn close-btn" type="button" data-close data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+    <h2 class="modal-title" id="reelPostTitle" data-i18n="rl_compose_title">منشور جديد</h2>
+    <form class="reel-form" id="reelPostForm">
+      <label class="field"><span class="field-label" data-i18n="rl_name">الاسم (اختياري)</span><input type="text" id="reelPostName" maxlength="40" autocomplete="nickname"></label>
+      <label class="field"><span class="field-label" data-i18n="rl_compose_text">اكتب شيئًا نافعًا</span><textarea id="reelPostText" maxlength="1000" rows="5"></textarea></label>
+      <label class="field"><span class="field-label" id="reelPostVideoLabel"></span><input type="file" id="reelPostVideo" accept="video/mp4,video/webm"></label>
+      <video class="review-video" id="reelPostPreview" controls playsinline hidden></video>
+      <button type="button" class="btn btn-soft btn-small" id="reelPostRemove" data-i18n="rl_compose_remove" hidden>إزالة الفيديو</button>
+      <label class="toggle"><input type="checkbox" id="reelPostAgree" required> <span data-i18n="rl_compose_agree">يحق لي نشر هذا المحتوى، وقد تأكدت من صحة ما فيه من آيات وأحاديث.</span></label>
+      <p class="small muted" id="reelPostNote"></p>
+      <p class="reel-form-error" id="reelPostError" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="reelPostSend" data-i18n="rl_compose_send">انشر</button>
+    </form>
+  </dialog>
+  <dialog id="reelReviewModal" class="modal" aria-labelledby="reelReviewTitle">
+    <button class="icon-btn close-btn" type="button" data-close data-i18n-aria-label="close" aria-label="إغلاق"><span aria-hidden="true">✖</span></button>
+    <h2 class="modal-title" id="reelReviewTitle" data-i18n="rl_review_title">مراجعة المشاركات</h2>
+    <form class="reel-form" id="reelReviewForm">
+      <label class="field"><span class="field-label" data-i18n="rl_review_key">مفتاح المراجعة</span><input type="password" id="reelReviewKey" autocomplete="off" required></label>
+      <button type="submit" class="btn btn-primary" data-i18n="rl_review_open">عرض القائمة</button>
+    </form>
+    <p id="reelReviewStatus" role="status"></p>
+    <ul class="comment-list" id="reelReviewList"></ul>
   </dialog>
 
   <!-- Academy course -->

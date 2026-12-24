@@ -42,6 +42,7 @@ export const KEYS = Object.freeze({
   hijriReminders: 'hijriReminders', // { ids: [occasion ids], last: 'YYYY-MM-DD' } optional occasion reminders
   tutor: 'tutorProgress', // { v: 1, stages: { id: { done: 'YYYY-MM-DD', best } } } Quran tutor (features/tutor.js)
   tajweed: 'tajweedMode', // '1' | '0' tajweed colouring in the reader (features/tajweed.js)
+  reels: 'reelsData', // { device, likes, saved, comments, posts } of the reels page (core/reels-store.js)
   prayerLocation: 'prayerLocation', // { mode: 'auto'|'city'|'place'|'coords'|'geo', id?, name?, country?, zone?, latitude?, longitude? } (features/prayer.js)
 });
 

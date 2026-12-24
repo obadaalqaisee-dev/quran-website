@@ -17,6 +17,7 @@ log = logging.getLogger("app.errors")
 
 _HTTP_CODES = {
     400: "bad_request",
+    401: "unauthorized",
     404: "not_found",
     405: "method_not_allowed",
     422: "validation_error",
