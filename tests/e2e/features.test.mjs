@@ -587,6 +587,16 @@ describe('tools', () => {
     await page.fill('#ayahSearchInput', 'كلمةغيرموجودة');
     await page.click('#ayahSearchForm button[type="submit"]');
     await page.waitForSelector('#ayahSearchResults .error-state');
+    assert.match(await page.textContent('#ayahSearchResults'), /لا توجد|لم يتم العثور|لم نعثر|لا نتائج/, 'says that nothing was found, not that the connection failed');
+    // One misspelt word: the ayahs with most of the words are offered.
+    await page.fill('#ayahSearchInput', 'الحمد لله رب العالمينن');
+    await page.press('#ayahSearchInput', 'Enter');
+    await page.waitForSelector('#ayahSearchResults .search-result');
+    // A real failure still says so.
+    await s.context.route('**/v1/search/**', (route) => route.abort());
+    await page.fill('#ayahSearchInput', 'الصمد');
+    await page.press('#ayahSearchInput', 'Enter');
+    await page.waitForFunction(() => /الإنترنت/.test(document.getElementById('ayahSearchResults').textContent));
     s.errors.length = 0; // a 404 for "no results" is how the upstream API answers
     await close(s);
   });

@@ -209,6 +209,7 @@ function renderLive() {
   const notes = [];
   if (analysis.missing.length) notes.push(t('lab_note_missing', { n: analysis.missing.length }));
   if (analysis.substitutions.length) notes.push(t('lab_note_substituted', { words: analysis.substitutions.map((s) => `«${s.heard}»`).join('، ') }));
+  if (analysis.doubtful.length) notes.push(t('lab_note_doubtful', { words: listWords(analysis.doubtful) }));
   if (analysis.repeated.length) notes.push(t('lab_note_repeated', { n: analysis.repeated.length }));
   if (state.mode === 'repeat') notes.push(t('lab_repeat_count', { done: state.repeatDone, total: state.repeatTarget }));
   el.notes.textContent = notes.join(' · ');
@@ -246,6 +247,9 @@ function updateHiddenAyah(i) {
 // ---------------------------------------------------------------- recognition results
 function memo(fn) { const m = loadMemo(); fn(m); saveMemo(m); onProgress(); }
 
+/** «expected» (heard «…»), for the words the reciter should check. */
+const listWords = (items) => items.map((w) => `«${w.expected}» ← «${w.heard}»`).join('، ');
+
 function mistakeDetails(analysis) {
   return {
     missing: analysis.missing.map((i) => analysis.words[i].text),
@@ -274,7 +278,10 @@ function accept(analysis) {
     return;
   }
 
-  setFeedback('voice_correct', 'ok');
+  // Accepted, but not every word was heard as written: say which, instead of only «correct».
+  const check = [...analysis.substitutions, ...analysis.doubtful];
+  if (check.length) setFeedback('lab_accepted_check', 'warn', { words: listWords(check) });
+  else setFeedback('voice_correct', 'ok');
   if (state.mode !== 'hide') {
     if (state.index === state.from) el.recited.replaceChildren();
     el.recited.append(h('span', { class: 'ayah-span' }, expected.text, ' ', h('span', { class: 'ayah-number', text: `﴿${expected.numberInSurah}﴾` })), ' ');
@@ -287,7 +294,7 @@ function accept(analysis) {
     state.awaitingNext = true;
     stopListening();
     el.next.hidden = false;
-    setFeedback('lab_ayah_done', 'ok', { score });
+    if (!check.length) setFeedback('lab_ayah_done', 'ok', { score });
     el.next.focus();
     return;
   }
@@ -347,6 +354,14 @@ function onTranscript(transcript, isFinal) {
     state.recognition?.consume();
     state.analysis = null;
     renderLive();
+  } else if (strict && analysis.position === analysis.total && (analysis.doubtful.length || analysis.substitutions.length)) {
+    // Self-test: the end of the ayah was reached with a word that differs. Show it; the next try starts afresh.
+    setFeedback('lab_test_check', 'warn', { words: listWords([...analysis.substitutions, ...analysis.doubtful]) });
+    if (analysis.substitutions.length) {
+      state.sessionMistakes += 1;
+      memo((m) => recordMistake(m, state.surah, expected.numberInSurah, mistakeDetails(analysis)));
+    }
+    state.recognition?.consume();
   } else if (analysis.onTrack) {
     // A pause in the middle of a long ayah: keep what was recited and wait for the rest.
     setFeedback('lab_continue', '', { word: analysis.position, total: analysis.total });

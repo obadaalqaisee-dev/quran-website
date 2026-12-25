@@ -153,22 +153,35 @@ export function getAyahEditions(ayahId, editions) {
 
 /**
  * Ayah search (first 20 results, like the original). When the exact phrase is not found (it spans two ayahs,
- * or one word is misspelt), the longest word is searched instead and the ayahs containing most of the words
- * are kept, best first.
+ * or one word is misspelt), its longest words are searched one after the other until one is found, and the ayahs
+ * containing most of the words are kept, best first.
  */
 export async function searchAyahs(query) {
   const q = query.trim();
   const first = await searchAyahsExact(q);
   const words = normalizeArabic(q).split(' ').filter((w) => w.length >= 2);
   if (first.total || words.length < 2) return first;
-  const longest = [...words].sort((a, b) => b.length - a.length)[0];
-  if (longest.length < 3) return first;
-  const broad = await searchAyahsExact(longest);
+  let broad = first;
+  for (const word of [...new Set(words)].filter((w) => w.length >= 3).sort((a, b) => b.length - a.length).slice(0, 3)) {
+    broad = await searchAyahsExact(word); // the longest may be the misspelt one
+    if (broad.total) break;
+  }
+  if (!broad.total) return first;
   const scored = broad.results
     .map((r) => { const text = normalizeArabic(r.text); return { r, hits: words.filter((w) => text.includes(w)).length }; })
     .filter((x) => x.hits >= Math.ceil(words.length / 2))
     .sort((a, b) => b.hits - a.hits);
   return { total: scored.length, results: scored.map((x) => x.r), partial: true };
+}
+
+/** alquran.cloud's search in a text edition; null when nothing matches (the service answers 404 then, not an error). */
+async function upstreamSearch(q, edition) {
+  try {
+    return (await getJSON(`${UPSTREAM.quran}/search/${encodeURIComponent(q)}/all/${encodeURIComponent(edition)}`))?.data;
+  } catch (err) {
+    if (err instanceof ApiError && /HTTP 404/.test(err.message)) return null;
+    throw err;
+  }
 }
 
 function searchAyahsExact(query) {
@@ -182,8 +195,7 @@ function searchAyahsExact(query) {
       };
     },
     async () => {
-      const res = await getJSON(`${UPSTREAM.quran}/search/${encodeURIComponent(q)}/all/quran-simple-clean`);
-      const data = res?.data;
+      const data = await upstreamSearch(q, 'quran-simple-clean');
       if (!data || !data.count) return { total: 0, results: [] };
       return {
         total: data.count,
@@ -207,14 +219,7 @@ export function searchTafsir(query, edition = 'ar.muyassar') {
       return { total: res.meta.total, results: res.data.map((m) => ({ id: m.id, surah: m.surah, numberInSurah: m.number_in_surah, text: m.text })) };
     },
     async () => {
-      let res;
-      try {
-        res = await getJSON(`${UPSTREAM.quran}/search/${encodeURIComponent(q)}/all/${encodeURIComponent(edition)}`);
-      } catch (err) {
-        if (err instanceof ApiError && /HTTP 404/.test(err.message)) return { total: 0, results: [] }; // "nothing found"
-        throw err;
-      }
-      const data = res?.data;
+      const data = await upstreamSearch(q, edition);
       if (!data || !data.count) return { total: 0, results: [] };
       return {
         total: data.count,

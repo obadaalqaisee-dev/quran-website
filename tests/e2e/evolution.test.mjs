@@ -175,6 +175,13 @@ describe('memorisation lab', () => {
     assert.match(await text(page, '#labNotes'), /الناس/);
     assert.equal(await page.locator('#labWords .lab-word.is-substituted').count(), 1);
     assert.equal(await page.locator('#recitedAyahsContainer .ayah-span').count(), 1);
+    // One wrong letter is shown for checking and not counted; the correct recitation is then accepted.
+    await speak(page, 'الحمد لله رب العالمون');
+    await page.waitForFunction(() => /العالمون/.test(document.getElementById('voiceFeedback').textContent));
+    assert.equal(await page.locator('#labWords .lab-word.is-doubtful').count(), 1);
+    assert.equal(await page.locator('#recitedAyahsContainer .ayah-span').count(), 1);
+    await speak(page, 'الحمد لله رب العالمين');
+    await page.waitForFunction(() => document.querySelectorAll('#recitedAyahsContainer .ayah-span').length === 2);
     await page.click('#labTabPlan');
     assert.match(await text(page, '#planStats'), /2 \/ 5/);
     await close(s);
