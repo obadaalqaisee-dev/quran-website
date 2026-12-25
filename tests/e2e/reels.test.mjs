@@ -17,8 +17,9 @@ let site;
 before(async () => { browser = await chromium.launch(); site = await startPagesServer(); });
 after(async () => { await browser?.close(); await site?.close(); });
 
-async function open(url, options = {}) {
+async function open(url, { shuffled = false, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options });
+  if (!shuffled) await context.addInitScript(() => { Math.random = () => 0.999999; }); // leaves the clips in their written order
   await mockUpstream(context);
   const page = await context.newPage();
   page.on('dialog', (d) => d.accept());
@@ -121,6 +122,29 @@ describe('reels', () => {
     await page.reload();
     await page.waitForSelector('html.js-ready');
     assert.equal(await page.locator('.reel[data-id]').count(), REELS.length);
+    await context.close();
+    assert.deepEqual(errors, []);
+  });
+
+  test('the order is new each time the site is opened, and stays during the visit', async () => {
+    const { context, page, errors } = await open(`${site.url}#/reels`, { shuffled: true, reducedMotion: 'reduce' });
+    const order = () => page.evaluate(() => [...document.querySelectorAll('.reel[data-id]')].map((r) => r.dataset.id));
+    const seen = [];
+    for (let i = 0; i < 3; i += 1) {
+      const now = await order();
+      assert.deepEqual([...now].sort(), REELS.map((r) => r.id).sort(), 'every clip, once');
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#homeReels a')].map((x) => x.getAttribute('href').split('/').pop())), now, 'the home page has the same order');
+      assert.equal(now.indexOf('reel-pray-2'), now.indexOf('reel-pray-1') + 1, 'the second part follows the first');
+      await page.evaluate(() => { location.hash = '#/home'; });
+      await page.waitForSelector('#page-home:not([hidden])');
+      await page.evaluate(() => { location.hash = '#/reels'; });
+      await page.waitForSelector('#page-reels:not([hidden])');
+      assert.deepEqual(await order(), now);
+      seen.push(now.join());
+      await page.reload();
+      await page.waitForSelector('html.js-ready');
+    }
+    assert.equal(new Set(seen).size, 3);
     await context.close();
     assert.deepEqual(errors, []);
   });

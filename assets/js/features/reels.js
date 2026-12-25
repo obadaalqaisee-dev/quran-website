@@ -17,9 +17,10 @@ import { currentPage, navigate, onRouteChange } from '../core/router.js';
 import * as store from '../core/reels-store.js';
 import { KEYS, getJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
-import { REELS, REEL_CATEGORIES } from '../data/reels.js';
+import { REEL_CATEGORIES, shuffledReels } from '../data/reels.js';
 
 const FILTERS = ['all', ...REEL_CATEGORIES, 'community', 'saved'];
+const REELS = shuffledReels(); // a new order each time the site is opened, the same during the visit
 const el = {};
 let readSurah = () => {};
 let filter = 'all';
