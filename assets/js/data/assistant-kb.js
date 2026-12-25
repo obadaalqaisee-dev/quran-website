@@ -605,7 +605,7 @@ export const SITE_KB = [
   // ------------------------------------------------------------------------------------------ about
   e('ab-who', 'about', 'site', ['من طور الموقع', 'المطور', 'من انتم', 'من انا', 'developer', 'who made', 'about'],
     ['من طوّر الموقع؟', 'Who developed the site?'],
-    ['صفحة «من أنا» (من مجموعة «المزيد» في القائمة) تعرّف بالموقع وبالمسجد الأقصى المبارك ومكانته في الإسلام.', 'The “About” page (in the “More” group of the menu) introduces the site and Al-Aqsa Mosque and its place in Islam.'], { href: 'about.html' }),
+    ['طوّر الموقع Oba_Alqaisee، وحساباته في أسفل كل صفحة. وللتواصل افتح «تواصل معنا» من مجموعة «المزيد» في القائمة.', 'The site is developed by Oba_Alqaisee, whose accounts are at the bottom of every page. To get in touch, open “Contact us” in the “More” group of the menu.'], { dialog: 'contactModal' }),
   e('ab-contact', 'about', 'site', ['تواصل', 'راسلكم', 'البريد', 'contact', 'email'],
     ['كيف أتواصل معكم؟', 'How can I contact you?'],
     ['افتح «تواصل معنا» من مجموعة «المزيد» في القائمة: البريد الإلكتروني وحسابات التواصل.', 'Open “Contact us” in the “More” group of the menu: email and social accounts.'], { dialog: 'contactModal' }),

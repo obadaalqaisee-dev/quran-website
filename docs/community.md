@@ -51,7 +51,12 @@ Thirteen clips are drawn and rendered by scripts, so they can be corrected and m
   for the ayahs and show the source of each statement: the Quran, or Sahih al-Bukhari by number. The hadith texts were compared with an open copy
   of the Sahih (github.com/fawazahmed0/hadith-api); dorar.net and sunnah.com refuse automated access. Prophets, angels and companions are never drawn.
 
-The landscapes are drawn by `scripts/reel_studio.mjs`; no third-party pictures or music are used.
+The landscapes are drawn by `scripts/reel_studio.mjs`; no third-party pictures or music are used in them.
+
+`al-aqsa` is the owner's own video of the courtyard (played twice) with 48 seconds of the nasheed «تبصرة» by محمد المقيط (2016), from 1:09.7. The recording
+was the copy at <https://archive.org/details/qalb_js_hotmail_20160305_0511>, which states no licence: the owner chose to use it on their own responsibility.
+
+Every clip and the tour end with a black screen carrying the developer's name: `node scripts/end_card.mjs <file>`.
 
 ## Not verified
 

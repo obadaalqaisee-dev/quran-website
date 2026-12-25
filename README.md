@@ -29,7 +29,8 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - **«نفحات» reels page** (`#/reels`): short clips, one per screen, with likes, saves, comments, sharing and visitors' posts and videos;
   clips with ayahs open them in the Mushaf. Without a backend everything a visitor adds stays on their device; with the
   community enabled it is shared after the owner's review ([docs/community.md](docs/community.md));
-- a «من أنا» page (`about.html`) introducing the developers and the site's dedication, with a silent looping video of Al-Aqsa and the nasheed «فردوس الرحمن ظلال» («تبصرة», محمد المقيط) playing in the background;
+- **a landscape at the head of each page**, new illustrations of the prayer and wudu, and one icon set, all drawn for the site (`scripts/scenes.mjs`, `scripts/illustrations.mjs`);
+- a **privacy page** (`#/privacy`): visit statistics run only with the visitor's consent;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma
   planner, listening statistics, the suggested revision order, ayahs and words that need strengthening, and recitation accuracy;
 - **ayah notes and collections** (reflection, memorisation, review, Quranic supplications, or your own), a daily
@@ -61,7 +62,6 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 | [docs/platform_transformation.md](docs/platform_transformation.md) | The platform transformation (2026-11-26): feature inventory and new locations, pages and sidebar, Quran Journey, assistant, tests, limitations |
 | [docs/assistant_questions.md](docs/assistant_questions.md) | Every question the assistant's knowledge bases answer |
 | [docs/innovation_phase.md](docs/innovation_phase.md) | The innovation phase (2026-11-25): research, evaluated ideas, what was built and why, privacy |
-| [docs/about_page.md](docs/about_page.md) | The «من أنا» page, its media (Al-Aqsa video, nasheed) and autoplay behaviour; the rosary and prayer-learning reorganisation |
 | [docs/evolution_audit.md](docs/evolution_audit.md) | Audit before the platform evolution: test baseline, findings and resolutions, content policy |
 | [docs/technical_audit.md](docs/technical_audit.md) | Audit of the original site: features, defects, security, performance, SEO |
 | [docs/feature_preservation_checklist.md](docs/feature_preservation_checklist.md) | Every reciter, page, dialog, icon and behaviour that must be preserved, with verification status |
@@ -76,8 +76,8 @@ The site is a static frontend served by **GitHub Pages**. An optional **Python (
 ## Repository layout
 
 ```
-index.html, about.html, 404.html, manifest.json,  ← the website (GitHub Pages serves the repo root);
-sw.js, robots.txt, sitemap.xml, Quran.mp3, icon.png  about.html is the «من أنا» page
+index.html, 404.html, manifest.json,  ← the website (GitHub Pages serves the repo root);
+sw.js, robots.txt, sitemap.xml, Quran.mp3, icon.png
 assets/css/main.css                              ← design tokens, light/dark themes, responsive layout
 assets/js/main.js                                ← entry point
 assets/js/core/                                  ← api (backend + public-API fallback), i18n, dialogs, storage, Arabic text…

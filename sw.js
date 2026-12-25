@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v6.6.0';
+const VERSION = 'v7.0.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -32,7 +32,7 @@ const SHELL_FILES = [
   'assets/fonts/amiri-latin-700-normal.woff2', 'assets/fonts/cairo-latin-wght-normal.woff2',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/favicon-32.png',
   'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/img/backdrop.svg',
-  'assets/img/icon.svg', 'assets/img/pattern.svg', 'assets/img/prayer/itidal.svg', 'assets/img/prayer/jalsa.svg',
+  'assets/img/icon.svg', 'assets/img/scenes/academy.svg', 'assets/img/scenes/adhkar.svg', 'assets/img/scenes/audio.svg', 'assets/img/scenes/islam.svg', 'assets/img/scenes/journey.svg', 'assets/img/scenes/learn-prayer.svg', 'assets/img/scenes/memorize.svg', 'assets/img/scenes/prayer.svg', 'assets/img/scenes/progress.svg', 'assets/img/scenes/quran.svg', 'assets/img/scenes/tafsir.svg', 'assets/img/pattern.svg', 'assets/img/prayer/itidal.svg', 'assets/img/prayer/jalsa.svg',
   'assets/img/prayer/qabd.svg', 'assets/img/prayer/qiyam.svg', 'assets/img/prayer/ruku.svg',
   'assets/img/prayer/sujud.svg', 'assets/img/prayer/takbir.svg', 'assets/img/prayer/tashahhud.svg',
   'assets/img/prayer/tasleem.svg', 'assets/img/prayer/tawarruk.svg', 'assets/img/wudu/niyyah.svg', 'assets/img/wudu/hands.svg',
@@ -49,7 +49,6 @@ const SHELL_FILES = [
   'assets/js/core/prayer-calc.js', 'assets/js/features/hijri-calendar.js', 'assets/js/features/ayah-card.js', 'assets/js/features/tajweed.js', 'assets/js/features/tutor.js', 'assets/js/features/tour.js', 'assets/js/data/tour.js',
   'assets/video/tour/poster.webp', 'assets/video/tour/poster-home.webp', 'assets/video/tour/ar.vtt', 'assets/video/tour/es.vtt', 'assets/video/tour/en.vtt',
   'assets/js/core/reels-store.js', 'assets/js/data/reels.js', 'assets/js/data/translations-reels.js', 'assets/js/features/reels.js',
-  'about.html', 'assets/js/about.js', 'assets/js/data/about-media.js', 'assets/video/about/al-aqsa-courtyard-poster.webp',
 ];
 
 self.addEventListener('install', (event) => {

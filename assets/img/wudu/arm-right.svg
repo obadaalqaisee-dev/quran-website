@@ -1,18 +1,18 @@
 <svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="غسل اليد اليمنى إلى المرفق">
 <title>غسل اليد اليمنى إلى المرفق</title>
 <style>
-svg{--bg:#dcebf2;--halo:#c9dfe9;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#1b2536;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
-svg:target{--bg:#14233f;--halo:#1d3157;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#070c16;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
+svg{--bg:#eef5f8;--bg2:#cfe3ec;--halo:#dcebf3;--halo2:#b4d3e2;--floor:#b9cfda;--mat-in:#2f66b8;--shade:#14233f;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#33425e;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
+svg:target{--bg:#1a2c50;--bg2:#0f1c37;--halo:#26406f;--halo2:#192c52;--floor:#0c172d;--mat-in:#4470bd;--shade:#000;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#0a1222;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
 path,ellipse,circle,rect{vector-effect:non-scaling-stroke}
 path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
-.bg{fill:var(--bg)}.halo{fill:var(--halo)}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:3.4}
+.bg0{stop-color:var(--bg)}.bg1{stop-color:var(--bg2)}.ha0{stop-color:var(--halo)}.ha1{stop-color:var(--halo2)}.floor{fill:var(--floor)}.shade{fill:var(--shade);opacity:.16}.tile{fill:none;stroke:var(--gold);stroke-width:1;opacity:.2}.niche{fill:none;stroke:var(--gold);stroke-width:2.2;opacity:.75}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:2.5}
 .cloth,.basin{fill:var(--cloth)}.cloth-dark,.basin-dark{fill:var(--cloth-dark)}.fold{fill:none;stroke:var(--fold);stroke-width:2}
 .skin{fill:var(--skin)}.skin-dark{fill:var(--skin-dark)}.skin-line{fill:none;stroke:var(--line);stroke-width:1.5}.nail{fill:var(--nail)}
 .hair,.beard{fill:var(--hair)}.hair-dark,.beard-dark{fill:var(--hair-dark)}.cap{fill:var(--cap)}.cap-dark{fill:var(--cap-dark)}
 .metal{fill:var(--metal)}.metal-dark{fill:var(--metal-dark)}.pipe{fill:none;stroke:var(--edge);stroke-width:7}
 .trim{fill:none;stroke:var(--gold);stroke-width:2.4}.trim-fill{fill:var(--gold);stroke:var(--edge);stroke-width:1}
-.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.85}
-.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:1}
+.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-in{fill:var(--mat-in)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.9}
+.kaaba{fill:#141b29}.kaaba-side{fill:#2a3245}
 .arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:2 6}
 .move{fill:none;stroke:var(--move);stroke-width:4}.move-head{fill:var(--move)}
 .lead{fill:none;stroke:var(--mark);stroke-width:1.6}.lead-dot{fill:var(--mark)}
@@ -24,8 +24,10 @@ path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
 </style>
 <clipPath id="card"><rect width="320" height="240" rx="18"/></clipPath>
 <g clip-path="url(#card)">
-<rect class="bg" width="320" height="240"/>
-<circle class="halo" cx="160" cy="118" r="98"/>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop class="bg0"/><stop class="bg1" offset="1"/></linearGradient><radialGradient id="ha" cy=".42" r=".72"><stop class="ha0"/><stop class="ha1" offset="1"/></radialGradient>
+<pattern id="ti" width="32" height="32" patternUnits="userSpaceOnUse"><path class="tile" d="M16 6 19 13 26 16 19 19 16 26 13 19 6 16 13 13Z"/></pattern></defs>
+<rect width="320" height="240" fill="url(#bg)"/><rect width="320" height="240" fill="url(#ti)"/>
+<path id="ni" fill="url(#ha)" d="M62 262V112C62 58 118 42 160 10 202 42 258 58 258 112V262Z"/><use href="#ni" class="niche" style="fill:none"/>
 
 <path class="pipe" d="M212 31V20M198 19H226"/><defs><path id="f166" vector-effect="non-scaling-stroke" d="M186 29C186 29 222.9 28.2 230 29C237.1 29.8 243 33.2 245 36C247 38.8 247 52 247 52C247 52 231 52 231 52C231 52 234.4 45.8 229 45C223.6 44.2 186 45 186 45C186 45 186 29 186 29Z"/><clipPath id="cf166"><use href="#f166"/></clipPath></defs><use href="#f166" class="edge"/><use href="#f166" class="metal-dark"/><g clip-path="url(#cf166)"><use href="#f166" class="metal" transform="translate(-3.7 -2.6)"/></g><path class="water" d="M234 53C233 70 235 76 233 96H245C243 76 245 70 244 53Z"/>
 <defs><path id="f167" vector-effect="non-scaling-stroke" d="M143 262.7C140 252.3 142.8 228.8 143 214.4C143.2 200 141.5 186.1 144 178C146.5 169.9 153.2 166.8 158 166.8C162.8 166.8 169.5 170 172 178C174.5 186 172.1 199.5 173 213.6C173.8 227.8 179.1 250.8 177 261.3C174.9 271.8 166.3 275.3 160.6 275.6C154.8 275.8 146 273.1 143 262.7ZM137.1 176.9C134.7 168.6 132.2 145.8 131 132.7C129.9 119.7 129.6 106.7 130.4 100.3C131.2 94 133.8 95.6 135.7 95.5C137.6 95.4 140 93.6 141.6 99.7C143.2 105.7 143.4 118.4 145 131.3C146.6 144.1 151 166.5 150.9 175.1C150.9 183.6 147.1 181.2 144.8 181.5C142.4 181.9 139.4 185.2 137.1 176.9ZM146.1 176.3C144.5 167.9 144.2 146.1 144 132.2C143.8 118.4 143.6 102.2 144.7 95.1C145.8 88 148.3 90.6 150.2 90.5C152.1 90.5 154.6 87.9 155.9 94.9C157.2 101.9 157.3 118 158 131.8C158.7 145.5 160.9 167.2 160.1 175.7C159.3 184.1 155.7 181.5 153.4 181.6C151 181.7 147.7 184.7 146.1 176.3ZM155.9 175.7C155.1 167.2 157.3 145.3 158 131.8C158.7 118.2 158.8 102.7 160.1 95.9C161.4 89.1 163.9 91.5 165.8 91.5C167.7 91.6 170.2 89.2 171.3 96.1C172.4 103 172.2 118.6 172 132.2C171.8 145.9 171.5 167.9 169.9 176.3C168.3 184.7 165 181.7 162.6 181.6C160.3 181.5 156.7 184.1 155.9 175.7ZM165.1 175.1C165 166.5 169.5 143.7 171 131.2C172.6 118.8 172.8 107.4 174.4 101.6C176 95.9 178.4 97.4 180.3 97.5C182.2 97.7 184.8 96.4 185.6 102.4C186.4 108.4 186.1 120.1 185 132.8C183.8 145.4 181.3 168.7 178.9 176.9C176.6 185.2 173.6 181.9 171.2 181.5C168.9 181.2 165.1 183.6 165.1 175.1Z"/><clipPath id="cf167"><use href="#f167"/></clipPath></defs><use href="#f167" class="edge"/><use href="#f167" class="skin-dark"/><g clip-path="url(#cf167)"><use href="#f167" class="skin" transform="translate(-4 -2.8)"/></g>

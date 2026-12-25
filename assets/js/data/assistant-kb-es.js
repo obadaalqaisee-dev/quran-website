@@ -139,7 +139,7 @@ export const KB_ES = {
   'as-what': ['¿Quién eres? ¿Eres una IA?', 'Soy el asistente del sitio. Funciono dentro de tu navegador, sin modelo de IA y sin enviar tus preguntas a ningún servidor: respondo con una base de conocimientos escrita y revisada sobre el sitio y lo básico del islam, y con las lecciones verificadas del sitio, citando la fuente.'],
   'as-limits': ['¿Das fetuas?', 'No. Doy información introductoria con sus fuentes y señalo las diferencias de opinión conocidas, pero las preguntas personales y los juicios detallados deben consultarse con sabios cualificados y de confianza.'],
   'as-languages': ['¿En qué idiomas puedo preguntarte?', 'Entiendo preguntas en árabe, inglés, español y francés, incluso con pequeñas faltas de ortografía o en lenguaje informal, y respondo en el idioma de la interfaz del sitio.'],
-  'ab-who': ['¿Quién desarrolló el sitio?', 'La página «Quién soy» (en el grupo «Más» del menú) presenta el sitio y la mezquita de al-Aqsa.'],
+  'ab-who': ['¿Quién desarrolló el sitio?', 'El sitio lo desarrolla Oba_Alqaisee; sus cuentas están al pie de cada página. Para contactar, abre «Contáctanos» en el grupo «Más» del menú.'],
   'ab-contact': ['¿Cómo puedo contactaros?', 'Abre «Contacto» en el grupo «Más» del menú: correo y redes sociales.'],
   'ab-free': ['¿El sitio es gratuito? ¿Puedo donar?', 'El sitio es completamente gratuito y no necesita cuenta. Por ahora no se aceptan donaciones; que Allah recompense tu intención.'],
   'is-islam': ['¿Qué es el islam?', null],

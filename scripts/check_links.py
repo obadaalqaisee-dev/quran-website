@@ -44,7 +44,7 @@ def collect() -> list[tuple[str, str]]:
     # Links in the pages, and every https URL written in the site's scripts (data modules: videos, artwork, sources).
     # API endpoints with placeholders (${...}) and bare origins used as API bases are skipped here; the APIs are
     # checked below with real requests.
-    pages = [ROOT / "index.html", ROOT / "about.html", ROOT / "404.html"]
+    pages = [ROOT / "index.html", ROOT / "404.html"]
     sources = [*pages, *sorted((ROOT / "assets" / "js").rglob("*.js"))]
     for path in sources:
         text = path.read_text(encoding="utf-8")
@@ -74,7 +74,7 @@ def collect() -> list[tuple[str, str]]:
 def unsafe_blank_links() -> list[str]:
     """Links that open a new tab must carry rel="noopener noreferrer" (static check, no network)."""
     bad = []
-    for path in (ROOT / "index.html", ROOT / "about.html", ROOT / "404.html"):
+    for path in (ROOT / "index.html", ROOT / "404.html"):
         for tag in re.findall(r"<a\b[^>]*>", path.read_text(encoding="utf-8")):
             rel = re.search(r'rel="([^"]*)"', tag)
             if 'target="_blank"' in tag and not (rel and {"noopener", "noreferrer"} <= set(rel.group(1).split())):

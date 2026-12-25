@@ -1,18 +1,18 @@
 <svg id="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="غسل الكفين ثلاثًا">
 <title>غسل الكفين ثلاثًا</title>
 <style>
-svg{--bg:#dcebf2;--halo:#c9dfe9;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#1b2536;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
-svg:target{--bg:#14233f;--halo:#1d3157;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#070c16;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
+svg{--bg:#eef5f8;--bg2:#cfe3ec;--halo:#dcebf3;--halo2:#b4d3e2;--floor:#b9cfda;--mat-in:#2f66b8;--shade:#14233f;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#33425e;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
+svg:target{--bg:#1a2c50;--bg2:#0f1c37;--halo:#26406f;--halo2:#192c52;--floor:#0c172d;--mat-in:#4470bd;--shade:#000;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#0a1222;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
 path,ellipse,circle,rect{vector-effect:non-scaling-stroke}
 path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
-.bg{fill:var(--bg)}.halo{fill:var(--halo)}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:3.4}
+.bg0{stop-color:var(--bg)}.bg1{stop-color:var(--bg2)}.ha0{stop-color:var(--halo)}.ha1{stop-color:var(--halo2)}.floor{fill:var(--floor)}.shade{fill:var(--shade);opacity:.16}.tile{fill:none;stroke:var(--gold);stroke-width:1;opacity:.2}.niche{fill:none;stroke:var(--gold);stroke-width:2.2;opacity:.75}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:2.5}
 .cloth,.basin{fill:var(--cloth)}.cloth-dark,.basin-dark{fill:var(--cloth-dark)}.fold{fill:none;stroke:var(--fold);stroke-width:2}
 .skin{fill:var(--skin)}.skin-dark{fill:var(--skin-dark)}.skin-line{fill:none;stroke:var(--line);stroke-width:1.5}.nail{fill:var(--nail)}
 .hair,.beard{fill:var(--hair)}.hair-dark,.beard-dark{fill:var(--hair-dark)}.cap{fill:var(--cap)}.cap-dark{fill:var(--cap-dark)}
 .metal{fill:var(--metal)}.metal-dark{fill:var(--metal-dark)}.pipe{fill:none;stroke:var(--edge);stroke-width:7}
 .trim{fill:none;stroke:var(--gold);stroke-width:2.4}.trim-fill{fill:var(--gold);stroke:var(--edge);stroke-width:1}
-.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.85}
-.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:1}
+.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-in{fill:var(--mat-in)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.9}
+.kaaba{fill:#141b29}.kaaba-side{fill:#2a3245}
 .arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:2 6}
 .move{fill:none;stroke:var(--move);stroke-width:4}.move-head{fill:var(--move)}
 .lead{fill:none;stroke:var(--mark);stroke-width:1.6}.lead-dot{fill:var(--mark)}
@@ -24,8 +24,10 @@ path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
 </style>
 <clipPath id="card"><rect width="320" height="240" rx="18"/></clipPath>
 <g clip-path="url(#card)">
-<rect class="bg" width="320" height="240"/>
-<circle class="halo" cx="160" cy="118" r="98"/>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop class="bg0"/><stop class="bg1" offset="1"/></linearGradient><radialGradient id="ha" cy=".42" r=".72"><stop class="ha0"/><stop class="ha1" offset="1"/></radialGradient>
+<pattern id="ti" width="32" height="32" patternUnits="userSpaceOnUse"><path class="tile" d="M16 6 19 13 26 16 19 19 16 26 13 19 6 16 13 13Z"/></pattern></defs>
+<rect width="320" height="240" fill="url(#bg)"/><rect width="320" height="240" fill="url(#ti)"/>
+<path id="ni" fill="url(#ha)" d="M62 262V112C62 58 118 42 160 10 202 42 258 58 258 112V262Z"/><use href="#ni" class="niche" style="fill:none"/>
 
 <defs><path id="f126" vector-effect="non-scaling-stroke" d="M54 204C54 204 266 204 266 204C266 204 257 218.8 252 222C247 225.2 242.7 229.9 224 231C205.3 232.1 114.7 232.1 96 231C77.3 229.9 73 225.2 68 222C63 218.8 54 204 54 204Z"/><clipPath id="cf126"><use href="#f126"/></clipPath></defs><use href="#f126" class="edge"/><use href="#f126" class="basin-dark"/><g clip-path="url(#cf126)"><use href="#f126" class="basin" transform="translate(-4.3 -3)"/></g><path class="water" d="M74 211H246" style="stroke-width:3"/>
 <path class="pipe" d="M142 29V18M128 17H156"/><defs><path id="f134" vector-effect="non-scaling-stroke" d="M116 27C116 27 152.9 26.2 160 27C167.1 27.8 173 31.2 175 34C177 36.8 177 50 177 50C177 50 161 50 161 50C161 50 164.4 43.8 159 43C153.6 42.2 116 43 116 43C116 43 116 27 116 27Z"/><clipPath id="cf134"><use href="#f134"/></clipPath></defs><use href="#f134" class="edge"/><use href="#f134" class="metal-dark"/><g clip-path="url(#cf134)"><use href="#f134" class="metal" transform="translate(-3.7 -2.6)"/></g><path class="water" d="M164 51C163 68 165 72 163 92H175C173 72 175 68 174 51Z"/>

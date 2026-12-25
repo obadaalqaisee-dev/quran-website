@@ -46,6 +46,7 @@ SITE_REELS = frozenset(
         "think-well",
         "musa",
         "muhammad",
+        "al-aqsa",
     )
 )
 

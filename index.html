@@ -31,14 +31,14 @@
   <meta property="og:description" content="اقرأ واستمع للقرآن الكريم، وتعرف على أوقات الصلاة والأذكار اليومية بـ 4 لغات مختلفة بطريقة مريحة للعين.">
   <meta property="og:url" content="https://obadaalqaisee-dev.github.io/quran-website/">
   <meta property="og:site_name" content="القرآن الكريم">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta property="og:image" content="https://obadaalqaisee-dev.github.io/quran-website/assets/img/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="القرآن الكريم">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="القرآن الكريم - موسوعة إسلامية متكاملة">
   <meta name="twitter:description" content="اقرأ واستمع للقرآن الكريم، وتعرف على أوقات الصلاة والأذكار اليومية بـ 4 لغات مختلفة.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta name="twitter:image" content="https://obadaalqaisee-dev.github.io/quran-website/assets/img/share.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -265,7 +265,6 @@
         <div class="side-group" data-group="more">
           <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgMore"><span class="side-label" data-i18n="sbg_more">المزيد</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgMore" hidden>
-            <li><a class="side-link" href="about.html"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#info"/></svg><span class="side-label" data-i18n="side_about">من أنا</span></a></li>
             <li><button type="button" class="side-link" data-open="contactModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span class="side-label" data-i18n="side_contact">تواصل معنا</span></button></li>
             <li><button type="button" class="side-link" data-open="donateModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#heart"/></svg><span class="side-label" data-i18n="side_donate">تبرع</span></button></li>
             <li><button type="button" class="side-link" data-open="loginModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#key"/></svg><span class="side-label" data-i18n="side_login">تسجيل دخول</span></button></li>
@@ -280,7 +279,7 @@
     <!-- ================= Page: home ================= -->
     <section class="page page--home" id="page-home" data-page="home" data-i18n-aria-label="sb_home" aria-label="الرئيسية">
       <section class="hero hero--home" id="home" aria-labelledby="heroTitle">
-      <!-- Original vector artwork (scripts/generate_artwork.mjs): local, works offline, 3 KB. -->
+      <!-- Original vector artwork (scripts/scenes.mjs): local, works offline. -->
       <img class="hero-bg" alt="" fetchpriority="high" decoding="async" width="1600" height="1000" src="assets/img/backdrop.svg">
       <div class="hero-content container">
         <h1 id="heroTitle" data-i18n="hero_title">القرآن الكريم</h1>
@@ -423,6 +422,7 @@
 
     <!-- ================= Page: journey ================= -->
     <section class="page" id="page-journey" data-page="journey" data-i18n-aria-label="sb_journey" aria-label="journey" hidden>
+      <div class="page-scene page-scene--journey" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">🧭</span> <span data-i18n="jr_title">رحلتي مع القرآن</span></h2>
         <p class="page-sub" data-i18n="jr_sub">مسارات تعليمية مرتبة تربط أدوات الموقع خطوةً بخطوة. اختر مسارًا، وتابع من حيث توقفت.</p>
@@ -513,6 +513,7 @@
 
     <!-- ================= Page: quran ================= -->
     <section class="page" id="page-quran" data-page="quran" data-i18n-aria-label="sb_quran" aria-label="quran" hidden>
+      <div class="page-scene page-scene--quran" aria-hidden="true"></div>
     <!-- ================= Stats ================= -->
     <div class="container">
       <ul class="stats">
@@ -679,6 +680,7 @@
 
     <!-- ================= Page: tafsir ================= -->
     <section class="page" id="page-tafsir" data-page="tafsir" data-i18n-aria-label="sb_tafsir" aria-label="tafsir" hidden>
+      <div class="page-scene page-scene--tafsir" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">📚</span> <span data-i18n="pg_tafsir_title">التفسير والترجمات</span></h2>
         <p class="page-sub" data-i18n="pg_tafsir_sub">اضغط على أي آية في المصحف لترى التفسير الميسر وترجمة معانيها.</p>
@@ -722,6 +724,7 @@
 
     <!-- ================= Page: audio ================= -->
     <section class="page" id="page-audio" data-page="audio" data-i18n-aria-label="sb_audio" aria-label="audio" hidden>
+      <div class="page-scene page-scene--audio" aria-hidden="true"></div>
     <!-- ================= Audio player ================= -->
     <section class="section" id="audio" aria-labelledby="playerTitle">
       <div class="container">
@@ -790,6 +793,7 @@
 
     <!-- ================= Page: favorites ================= -->
     <section class="page" id="page-favorites" data-page="favorites" data-i18n-aria-label="side_favorites" aria-label="favorites" hidden>
+      <div class="page-scene page-scene--progress" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">⭐</span> <span data-i18n="side_favorites">المفضلة</span></h2>
       </header>
@@ -805,6 +809,7 @@
 
     <!-- ================= Page: memorize ================= -->
     <section class="page" id="page-memorize" data-page="memorize" data-i18n-aria-label="sb_memorize" aria-label="memorize" hidden>
+      <div class="page-scene page-scene--memorize" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">🎙️</span> <span data-i18n="pg_memorize_title">الحفظ والتسميع</span></h2>
         <p class="page-sub" data-i18n="pg_memorize_sub">سمّع حفظك بالميكروفون، وتابع خطتك ومراجعاتك وأخطاءك.</p>
@@ -924,6 +929,7 @@
 
     <!-- ================= Page: learn-prayer ================= -->
     <section class="page" id="page-learn-prayer" data-page="learn-prayer" data-i18n-aria-label="sb_learn_prayer" aria-label="learn-prayer" hidden>
+      <div class="page-scene page-scene--learn-prayer" aria-hidden="true"></div>
     <div class="container">
     <section class="section academy-track academy-track--page" id="learnSection" aria-labelledby="learnSectionTitle">
       <div class="track-body">
@@ -963,6 +969,7 @@
 
     <!-- ================= Page: academy ================= -->
     <section class="page" id="page-academy" data-page="academy" data-i18n-aria-label="sb_academy" aria-label="academy" hidden>
+      <div class="page-scene page-scene--academy" aria-hidden="true"></div>
     <!-- ================= Learning academy ================= -->
     <section class="section section--academy" id="academySection" aria-labelledby="academyTitle">
       <div class="container">
@@ -997,6 +1004,7 @@
 
     <!-- ================= Page: islam ================= -->
     <section class="page" id="page-islam" data-page="islam" data-i18n-aria-label="sb_islam" aria-label="islam" hidden>
+      <div class="page-scene page-scene--islam" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">🕌</span> <span data-i18n="pg_islam_title">رسالة الإسلام</span></h2>
         <p class="page-sub" data-i18n="pg_islam_sub">تعريف مختصر بالإسلام وأركانه ومصادره.</p>
@@ -1020,6 +1028,7 @@
 
     <!-- ================= Page: adhkar ================= -->
     <section class="page" id="page-adhkar" data-page="adhkar" data-i18n-aria-label="sb_adhkar" aria-label="adhkar" hidden>
+      <div class="page-scene page-scene--adhkar" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">📿</span> <span data-i18n="pg_adhkar_title">الأذكار وحصن المسلم</span></h2>
         <p class="page-sub" data-i18n="pg_adhkar_sub">أذكار الصباح والمساء والنوم وبعد الصلاة، والمسبحة الإلكترونية.</p>
@@ -1066,6 +1075,7 @@
 
     <!-- ================= Page: prayer ================= -->
     <section class="page" id="page-prayer" data-page="prayer" data-i18n-aria-label="sb_prayer" aria-label="prayer" hidden>
+      <div class="page-scene page-scene--prayer" aria-hidden="true"></div>
     <!-- ================= Prayer times ================= -->
     <section class="section" id="prayerSection" aria-labelledby="prayerTitle">
       <div class="container">
@@ -1156,6 +1166,7 @@
 
     <!-- ================= Page: progress ================= -->
     <section class="page" id="page-progress" data-page="progress" data-i18n-aria-label="sb_progress" aria-label="progress" hidden>
+      <div class="page-scene page-scene--progress" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">📊</span> <span data-i18n="pg_progress_title">تقدمي الشخصي</span></h2>
         <p class="page-sub" data-i18n="pg_progress_sub">وردك اليومي ورحلتك وتحليل تقدمك — من بياناتك على هذا الجهاز فقط.</p>
@@ -1188,6 +1199,7 @@
 
     <!-- ================= Page: notes ================= -->
     <section class="page" id="page-notes" data-page="notes" data-i18n-aria-label="notes_tool" aria-label="notes" hidden>
+      <div class="page-scene page-scene--tafsir" aria-hidden="true"></div>
       <header class="page-header container">
         <h2 class="page-title"><span aria-hidden="true">📝</span> <span data-i18n="notes_tool">ملاحظاتي</span></h2>
       </header>

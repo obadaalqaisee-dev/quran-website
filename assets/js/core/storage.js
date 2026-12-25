@@ -25,7 +25,7 @@ export const KEYS = Object.freeze({
   recentAudio: 'recentAudio', // [{ surah, reciter, at }]
   learning: 'learningProgress', // { lessons: { id: date }, quizzes: { id: { score, total, date } } }
   tasbeeh: 'tasbeehPrefs', // { phrase, target } of the rosary in Hisn al-Muslim (the count stays in rosaryCount)
-  nasheedVolume: 'nasheedVolume', // volume of the nasheed player on the «من أنا» page
+  nasheedVolume: 'nasheedVolume', // unused since the «من أنا» page was removed; kept so that older backups stay valid
   // Added by the innovation phase (new keys only; none of the keys above changed):
   listening: 'listeningLog', // { days: { date: seconds }, reciters: { slug: seconds } } (core/listening-log.js)
   notes: 'ayahNotes', // { v, items: [{ surah, ayah, collection, note, updated }], custom } (core/notes.js)

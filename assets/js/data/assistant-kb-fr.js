@@ -139,7 +139,7 @@ export const KB_FR = {
   'as-what': ['Qui es-tu ? Es-tu une IA ?', 'Je suis l’assistant du site. Je fonctionne dans votre navigateur, sans modèle d’IA et sans envoyer vos questions à un serveur : je réponds à partir d’une base de connaissances écrite et relue sur le site et les bases de l’islam, et des leçons vérifiées du site, en citant la source.'],
   'as-limits': ['Donnes-tu des fatwas ?', 'Non. Je donne des informations d’introduction avec leurs sources et je signale les divergences connues, mais les questions personnelles et les jugements détaillés doivent être posés à des savants qualifiés et dignes de confiance.'],
   'as-languages': ['Dans quelles langues puis-je te poser des questions ?', 'Je comprends les questions en arabe, anglais, espagnol et français, même avec de petites fautes d’orthographe ou un langage familier, et je réponds dans la langue de l’interface du site.'],
-  'ab-who': ['Qui a développé le site ?', 'La page « Qui suis-je » (dans le groupe « Plus » du menu) présente le site et la mosquée al-Aqsa.'],
+  'ab-who': ['Qui a développé le site ?', 'Le site est développé par Oba_Alqaisee ; ses comptes sont au bas de chaque page. Pour écrire, ouvrez « Contactez-nous » dans le groupe « Plus » du menu.'],
   'ab-contact': ['Comment vous contacter ?', 'Ouvrez « Nous contacter » dans le groupe « Plus » du menu : e-mail et réseaux sociaux.'],
   'ab-free': ['Le site est-il gratuit ? Puis-je faire un don ?', 'Le site est entièrement gratuit et ne nécessite aucun compte. Les dons ne sont pas possibles pour l’instant ; qu’Allah récompense votre intention.'],
   'is-islam': ['Qu’est-ce que l’islam ?', null],
