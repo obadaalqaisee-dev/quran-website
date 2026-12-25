@@ -65,6 +65,26 @@ export function indexText(text) {
 const RULING = /(حكم|يجوز|جايز|حلال|حرام|فتوي|فتوه|مكروه|واجب|بدعه|halal|haram|ruling|fatwa|allowed|permissible|permitido|licito|licite|interdit|permis)/;
 export const asksForRuling = (question) => RULING.test(words(question).join(' '));
 
+/**
+ * Someone writing about suicide or self-harm. This is checked before everything else and answered with where to find help,
+ * never with search results. A match in doubt is better than a miss; only common religious phrases («أموت على الإسلام»)
+ * and the ruling words of a lesson are left out.
+ */
+const CRISIS = new RegExp([
+  '(^| )(و|ف|ب|ل|ال|بال|لل|وال)?(انتحار|انتحر|هانتحر|حانتحر|بنتحر|ننتحر)( |$)',
+  '(اقتل|اءذي|اوذي|اذي|اجرح|اشنق|ايذاء|قتل|اموت) (نفسي|حالي|روحي)( |$)', '(انهي|انهاء) (حياتي|حياتى)',
+  '(اريد|ارغب|اتمني|بدي|عايز|عاوز|ابغي|ابي|نفسي|ودي)( ان| اني)? ?(اموت|الموت)(?! (علي|مسلم|شهيد|في سبيل))',
+  '(لا|ما|مش|مو) ?(اريد|بدي|عايز|عاوز|ابغي|ابي|استطيع|اقدر) (ان )?(اعيش|العيش|الحياه|اكمل حياتي)',
+  'suicid', '(kill|hurt|harm|cut|hang) (myself|my self)', '(end|take|ending|taking) my (own )?life', 'self ?harm', '(want|wish|going|ready) (to|i could) (die|be dead)', 'don ?t want to (live|be alive)', 'better off dead',
+  '(matarme|suicidarme|ahorcarme|cortarme|hacerme dano)', 'quitarme la vida', 'acabar con mi vida', '(quiero|quisiera) morir', 'no quiero (vivir|seguir viviendo)',
+  '(me tuer|me pendre|me suicider|me faire du mal|me mutiler)', 'mettre fin a (mes jours|ma vie)', '(veux|voudrais|envie de) mourir', 'veux plus vivre', 'plus envie de vivre',
+].join('|'));
+export function needsHelpNow(text) {
+  const all = words(text);
+  const arabic = all.filter((w) => /[\u0600-\u06ff]/.test(w)).join(' ');
+  return CRISIS.test(arabic) || CRISIS.test(all.filter((w) => !/[\u0600-\u06ff]/.test(w)).join(' '));
+}
+
 // ------------------------------------------------------------------------------------- site help
 /**
  * Help topics. `keys` are matched against the question (any language); the answer is the interface string

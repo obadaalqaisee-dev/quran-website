@@ -347,6 +347,20 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
     return page.locator('#assistantLog .asst-msg--bot').last();
   };
 
+  test('a message about suicide is answered with where to find help, not with search results', async () => {
+    const s = await open();
+    const { page } = s;
+    await page.click('#assistantFab');
+    await page.waitForSelector('#assistantModal[open]');
+    const reply = await ask(page, 'أفكر في الانتحار');
+    assert.match(await reply.locator('[role="alert"]').textContent(), /الطوارئ/);
+    assert.doesNotMatch(await reply.textContent(), /لم أجد|🔍/);
+    await page.waitForFunction(() => { const r = [...document.querySelectorAll('#assistantLog [role="alert"]')].at(-1).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+    await reply.locator('button').click();
+    await page.waitForFunction(() => document.getElementById('ayah-52')?.classList.contains('active-ayah'));
+    await close(s);
+  });
+
   test('opens from the floating button; suggestions answer site-help questions and lead to the feature', async () => {
     const s = await open();
     const { page } = s;

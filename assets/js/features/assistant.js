@@ -1,6 +1,7 @@
 // «💬 المساعد» — the site assistant (its own page, #/assistant; the old dialog id still opens it).
 //
 // Answers, in this order (core/conversation.js decides; nothing is generated):
+//   0. a message about suicide or self-harm: where to find help now, and nothing else (needsHelpNow);
 //   1. greetings and small talk («السلام عليكم», «شكرًا», «How are you?»…), answered naturally;
 //   2. the written knowledge bases: 139 questions about using this site (data/assistant-kb.js) and introductory
 //      Islamic knowledge with Quran and hadith references, including a section for people who want to embrace
@@ -13,7 +14,7 @@
 
 import { getSurah, searchAyahs } from '../core/api.js';
 import { normalizeArabic, stripBasmala } from '../core/arabic.js';
-import { asksForRuling, buildKnowledge, excerpt, matchHelp, searchKnowledge, terms } from '../core/assistant.js';
+import { asksForRuling, buildKnowledge, excerpt, matchHelp, needsHelpNow, searchKnowledge, terms } from '../core/assistant.js';
 import { buildIndex, respond } from '../core/conversation.js';
 import { h } from '../core/dom.js';
 import { getLang, onLanguageChange, t } from '../core/i18n.js';
@@ -254,12 +255,31 @@ function fallbackParts(q) {
   return parts;
 }
 
+function helpNow() {
+  return [
+    h('p', { class: 'asst-notice', attrs: { role: 'alert' }, text: t('asst_help_now') }),
+    h('p', { text: t('asst_help_people') }),
+    h('p', { text: t('asst_help_mercy') }),
+    h('p', {}, h('button', { class: 'btn btn-soft btn-small', type: 'button', text: t('asst_help_read'), on: { click: () => { closeDialog('assistantModal'); actions.readSurah(39, 52); } } })),
+    h('p', { class: 'small muted', text: t('asst_help_bot') }),
+  ];
+}
+
+function showReply(parts, block = 'nearest') {
+  const reply = bubble('bot', ...parts);
+  el.log.append(reply);
+  // Keep the newest exchange in view; trim very long conversations.
+  while (el.log.children.length > 40) el.log.firstElementChild.remove();
+  reply.scrollIntoView({ block });
+}
+
 export function answer(question) {
   const q = String(question).trim().slice(0, 300);
   if (!q) return;
   el.log.append(bubble('user', h('p', { text: q })));
   el.suggestWrap.hidden = true; // the suggestions make room for the conversation (they return with the intro)
 
+  if (needsHelpNow(q)) { showReply(helpNow(), 'start'); return; } // its first line matters most
   const r = respond(getIndex(), q, context);
   const parts = [];
   if (asksForRuling(q)) parts.push(h('p', { class: 'asst-notice', attrs: { role: 'note' }, text: t('asst_ruling_notice') }));
@@ -281,11 +301,7 @@ export function answer(question) {
   } else {
     parts.push(...fallbackParts(r.question || q));
   }
-  const reply = bubble('bot', ...parts);
-  el.log.append(reply);
-  // Keep the newest exchange in view; trim very long conversations.
-  while (el.log.children.length > 40) el.log.firstElementChild.remove();
-  reply.scrollIntoView({ block: 'nearest' });
+  showReply(parts);
 }
 
 /** Ask a question from elsewhere in the site (e.g. a Quran Journey step): open the assistant and answer it. */
