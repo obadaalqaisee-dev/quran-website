@@ -47,7 +47,9 @@ tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.Offl
 for name, texts in json.loads(lines.read_text("utf-8")).items():
     parts, times, at = [np.zeros(int(LEAD * tts.sample_rate), np.float32)], [], LEAD
     for text in texts:
-        if isinstance(text, dict):
+        if isinstance(text, (int, float)):  # a pause, in seconds
+            sound = np.zeros(int(text * tts.sample_rate), np.float32)
+        elif isinstance(text, dict):
             sound = recitation(text, Path(sys.argv[4]), tts.sample_rate)
         else:
             sound = np.asarray(tts.generate(text, sid=VOICE, speed=0.92).samples, np.float32)

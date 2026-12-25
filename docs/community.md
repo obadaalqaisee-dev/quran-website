@@ -58,6 +58,10 @@ was the copy at <https://archive.org/details/qalb_js_hotmail_20160305_0511>, whi
 
 Every clip and the tour end with a black screen carrying the developer's name: `node scripts/end_card.mjs <file>`.
 
+The tour is recorded from the site: `scripts/tour/script.mjs` holds the words, `scripts/tour/record.mjs` what the screen shows. The voice is
+synthetic (Kokoro); the ayahs are the recitations of Mishary Alafasy and Abu Bakr al-Shatri from mp3quran. The recitation practice
+in it is simulated: no person was recorded.
+
 ## Not verified
 
 * The narrated clips follow the site's lessons but have not been reviewed by a scholar or a teacher.

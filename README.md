@@ -25,7 +25,7 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - a **Tajweed Mushaf**: optional tajweed colours (17 rules, legend with explanations) as a layer over the verified
   Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;
 - Hisn al-Muslim adhkar with the electronic rosary (its own tab), the daily wird, favourites, settings and a local profile;
-- a narrated **video tour** (at the top of the home page, and with chapters at `#/tour`) of the whole site, in English with Arabic, Spanish and English subtitles and chapters;
+- a narrated **video tour** (at the top of the home page, and with chapters at `#/tour`) of the whole site, in English with Arabic, Spanish and English subtitles and chapters (recorded from the site by `scripts/tour/record.mjs`);
 - **«نفحات» reels page** (`#/reels`): short clips, one per screen, with likes, saves, comments, sharing and visitors' posts and videos;
   clips with ayahs open them in the Mushaf. Without a backend everything a visitor adds stays on their device; with the
   community enabled it is shared after the owner's review ([docs/community.md](docs/community.md));
