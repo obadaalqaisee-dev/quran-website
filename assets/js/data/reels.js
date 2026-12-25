@@ -243,3 +243,14 @@ export const REELS = Object.freeze([
     },
   },
 ]);
+
+/** The clips in a random order. A clip of FOLLOWS stays right after the one it continues. */
+const FOLLOWS = { 'reel-pray-2': 'reel-pray-1' };
+export function shuffledReels(random = Math.random) {
+  const order = REELS.filter((r) => !FOLLOWS[r.id]);
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order.flatMap((r) => [r, ...REELS.filter((x) => FOLLOWS[x.id] === r.id)]);
+}
