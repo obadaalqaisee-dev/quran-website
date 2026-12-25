@@ -50,6 +50,15 @@ export function installScenes({ W, H }) {
     const g = c.createLinearGradient(0, base - amp * 1.6, 0, Math.min(H, base + 330)); g.addColorStop(0, css(top)); g.addColorStop(1, css(bottom)); c.fillStyle = g;
     c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 3) c.lineTo(x, base - amp * wave(x + shift)); c.lineTo(W, H); c.fill();
   };
+  const palm = (x, y, h, t, col) => {
+    const lean = 16 + 5 * Math.sin(t * 0.5), tx = x + lean, ty = y - h; c.strokeStyle = col; c.fillStyle = col; c.lineCap = 'round'; c.lineWidth = Math.max(4, h * 0.045);
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 4, y - h * 0.5, tx, ty); c.stroke();
+    for (let i = 0; i < 11; i++) { const a = -Math.PI * (0.04 + 0.092 * i) + 0.05 * Math.sin(t * 0.9 + i), l = h * 0.46, ex = tx + Math.cos(a) * l, ey = ty + Math.sin(a) * l * 0.55 + l * 0.34, mx = tx + Math.cos(a) * l * 0.55, my = ty + Math.sin(a) * l * 0.75; c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo(mx, my - 5, ex, ey); c.quadraticCurveTo(mx, my + h * 0.075, tx, ty + 3); c.fill(); }
+  };
+  const peak = (top, bottom) => {
+    const g = c.createLinearGradient(0, 860, 0, 1200); g.addColorStop(0, top); g.addColorStop(1, bottom); c.fillStyle = g;
+    c.beginPath(); c.moveTo(-20, 1220); [[90, 1120], [170, 1060], [232, 965], [285, 905], [322, 872], [362, 880], [408, 925], [470, 985], [548, 1050], [640, 1120], [760, 1190]].forEach(([x, y]) => c.lineTo(x, y)); c.lineTo(760, H); c.lineTo(-20, H); c.fill();
+  };
   const scenes = {
     // Night turning to dawn: ease after hardship.
     dawn(t, k) {
@@ -60,9 +69,9 @@ export function installScenes({ W, H }) {
       [[900, 46, 3, 5, [96, 84, 124]], [975, 54, 9, 5, [62, 58, 98]], [1070, 60, 5, 4, [34, 36, 68]], [1165, 48, 12, 4, [14, 18, 38]]].forEach(([b, a, s, n, col], i) => ridge(b, a, s, n, t * (1 + i * 1.6), mix(mix(col, [8, 12, 30], 0.45), mix(col, [255, 170, 120], 0.24 - i * 0.06), d), mix(col, [12, 16, 34], 0.55)));
     },
     // A calm sea under the moon.
-    sea(t) {
+    sea(t, k, moon = true) {
       sky([[0, [5, 16, 38]], [0.45, [16, 52, 84]], [0.66, [66, 122, 142]], [1, [8, 32, 52]]]); drawStars(t, 0.6);
-      const hz = 850; glow(360, 690, 520, [214, 236, 240], 0.5); disc(360, 690, 50, [246, 246, 230]);
+      const hz = 850; glow(360, 690, 520, [214, 236, 240], moon ? 0.5 : 0.25); if (moon) disc(360, 690, 50, [246, 246, 230]);
       const g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, '#3d7f92'); g.addColorStop(0.25, '#1b5069'); g.addColorStop(1, '#04172a'); c.fillStyle = g; c.fillRect(0, hz, W, H - hz);
       for (let i = 0; i < 95; i++) {
         const q = i / 95, y = hz + 3 + q ** 1.7 * (H - hz), wob = Math.sin(t * 0.9 + i * 1.7), wide = 30 + q * 150 + 22 * wob;
@@ -71,6 +80,8 @@ export function installScenes({ W, H }) {
         c.fillStyle = `rgba(160,214,224,${0.1 * (1 - q)})`; c.beginPath(); c.ellipse((i * 211 + t * (5 + 12 * q)) % (W + 200) - 100, y, 40 + 90 * q, 0.8 + q * 1.6, 0, 0, 7); c.fill();
       }
     },
+    // The same sea without the moon, for long texts.
+    shore(t, k) { scenes.sea(t, k, false); },
     // A clear night over a quiet town with a minaret.
     stars(t) {
       sky([[0, [6, 8, 30]], [0.5, [24, 28, 78]], [0.82, [84, 66, 124]], [1, [30, 26, 60]]]);
@@ -114,6 +125,45 @@ export function installScenes({ W, H }) {
       const leaf = (x, y, a, len) => { c.save(); c.translate(x, y); c.rotate(a); const l = c.createLinearGradient(0, 0, len, 0); l.addColorStop(0, '#3f7f3c'); l.addColorStop(1, '#a4d46c'); c.fillStyle = l; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * 0.45, -len * 0.42, len, 0); c.quadraticCurveTo(len * 0.45, len * 0.24, 0, 0); c.fill(); c.restore(); };
       const len = 26 + 74 * k; leaf(...top, -0.5 + sway * 0.008, len); leaf(...top, Math.PI + 0.5 + sway * 0.008, len);
       if (k > 0.4) { const m = (k - 0.4) * 90; leaf(357 + sway / 2, 1150 - tall * 0.5, -0.25, m); leaf(357 + sway / 2, 1150 - tall * 0.5, Math.PI + 0.25, m); }
+    },
+    // A wide river at dusk between palms.
+    river(t) {
+      sky([[0, [22, 26, 62]], [0.45, [92, 66, 104]], [0.7, [238, 158, 104]], [1, [30, 40, 66]]]); drawStars(t, 0.3);
+      glow(200, 900, 560, [255, 196, 130], 0.55); disc(200, 893, 34, [255, 226, 176]); ridge(925, 10, 6, 3, 0, [92, 62, 82], [60, 44, 66]);
+      const g = c.createLinearGradient(0, 935, 0, H); g.addColorStop(0, '#c98a78'); g.addColorStop(0.3, '#5d5478'); g.addColorStop(1, '#141d3c'); c.fillStyle = g; c.fillRect(0, 935, W, H);
+      for (let i = 0; i < 70; i++) { const q = i / 70, y = 940 + q ** 1.6 * 340; c.fillStyle = `rgba(255,214,170,${0.22 * (1 - q) + 0.04})`; c.beginPath(); c.ellipse((i * 173 + t * (10 + 26 * q)) % (W + 260) - 130, y, 30 + 90 * q, 0.9 + 2 * q, 0, 0, 7); c.fill(); }
+      palm(642, 1010, 250, t, '#17142c'); palm(706, 1030, 180, t + 2, '#17142c'); palm(30, 1000, 130, t + 4, '#241c38');
+      c.fillStyle = '#17142c'; c.beginPath(); c.moveTo(W, 985); c.quadraticCurveTo(600, 990, 520, 1050); c.quadraticCurveTo(640, 1080, W, 1090); c.fill();
+      const r = rnd(21); c.strokeStyle = '#0f1226'; for (let i = 0; i < 34; i++) { const x = r() * 250 - 20, h = 60 + r() * 130, b = 8 * Math.sin(t * 0.9 + i); c.lineWidth = 3 + r() * 3; c.beginPath(); c.moveTo(x, H); c.quadraticCurveTo(x, H - h / 2, x + b + 10, H - h); c.stroke(); }
+    },
+    // A mountain at night with a far light on its side.
+    mount(t) {
+      sky([[0, [5, 8, 26]], [0.6, [26, 30, 70]], [1, [40, 30, 50]]]); drawStars(t, 0.95);
+      ridge(930, 44, 11, 4, 0, [42, 44, 84], [20, 20, 44]); peak('#15162f', '#0b0b1c');
+      const f = 0.8 + 0.13 * Math.sin(t * 5.1) + 0.07 * Math.sin(t * 11.7); glow(492, 1020, 300, [255, 176, 80], 0.6 * f); glow(492, 1020, 44, [255, 238, 190], 0.95 * f);
+      ridge(1170, 26, 4, 3, 0, [16, 14, 30], [8, 8, 18]);
+    },
+    // Mount Hira before dawn: a quiet light over the summit.
+    hira(t, k) {
+      sky([[0, [8, 12, 34]], [0.55, mix([30, 40, 86], [70, 86, 140], k)], [0.8, mix([70, 60, 96], [226, 168, 128], k)], [1, [30, 26, 46]]]); drawStars(t, 0.9 - 0.5 * k);
+      glow(330, 830, 420, [255, 232, 180], 0.3 + 0.35 * k); peak('#2a2338', '#0e0c1a'); ridge(1175, 24, 8, 3, 0, [26, 20, 34], [10, 8, 18]);
+    },
+    // The sea, parted: walls of water on both sides of a dry path.
+    parted(t) {
+      sky([[0, [16, 34, 66]], [0.5, [70, 120, 150]], [0.75, [226, 214, 176]], [1, [120, 100, 80]]]); glow(360, 900, 520, [255, 240, 200], 0.6);
+      c.fillStyle = '#c8a77a'; c.beginPath(); c.moveTo(335, 960); c.lineTo(385, 960); c.lineTo(640, H); c.lineTo(80, H); c.fill();
+      for (const side of [-1, 1]) {
+        const X = (x) => 360 + side * x, edge = (q) => 20 + 270 * q ** 1.7, top = (q) => 955 - 60 * q - 110 * q ** 2;
+        const g = c.createLinearGradient(X(20), 0, X(380), 0); g.addColorStop(0, '#6fc0cc'); g.addColorStop(0.35, '#1f7590'); g.addColorStop(1, '#0a3354'); c.fillStyle = g;
+        c.beginPath(); c.moveTo(X(20), 960); for (let i = 0; i <= 40; i++) { const q = i / 40; c.lineTo(X(20 + 350 * q), top(q) + 5 * Math.sin(t * 2 + i * 0.9) * (0.3 + q)); } c.lineTo(X(370), H); for (let i = 40; i >= 0; i--) { const q = i / 40; c.lineTo(X(edge(q)), 960 + (H - 960) * q); } c.fill();
+        const r = rnd(side + 8); for (let i = 0; i < 60; i++) { const q = 0.08 + r() * 0.9, x = 20 + 350 * q, hi = top(q), lo = Math.min(H, 960 + 320 * Math.min(1, ((x - 20) / 270)) ** 0.6), y = hi + ((r() + t * (0.1 + 0.1 * r())) % 1) * (lo - hi); c.fillStyle = `rgba(210,244,248,${0.1 + 0.16 * r()})`; c.beginPath(); c.ellipse(X(x), y, 1.5 + 2 * q, 8 + 26 * q, 0, 0, 7); c.fill(); }
+      }
+    },
+    // Palm groves in the morning.
+    palms(t, k) {
+      sky([[0, [28, 62, 110]], [0.55, [120, 160, 180]], [0.8, [250, 214, 156]], [1, [90, 74, 50]]]); glow(420, 930, 620, [255, 238, 186], 0.5 + 0.25 * k); disc(420, 930 - 40 * k, 40, [255, 248, 220]);
+      ridge(985, 26, 5, 3, 0, [156, 142, 128], [120, 104, 88]); ridge(1090, 16, 9, 2, 0, [116, 96, 62], [52, 42, 30]);
+      [[70, 1130, 190], [160, 1150, 250], [560, 1140, 230], [650, 1165, 300], [300, 1120, 120], [470, 1118, 110]].forEach(([x, y, h], i) => palm(x, y, h, t + i * 1.3, h < 150 ? '#4d5a3c' : '#1f2c22')); ridge(1215, 12, 3, 2, 0, [44, 40, 28], [20, 18, 14]);
     },
     // A quiet background for the lessons.
     calm(t) {
