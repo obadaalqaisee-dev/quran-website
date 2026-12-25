@@ -56,7 +56,7 @@ def test_short_admin_token_is_refused():
 
 def test_site_reels_match_the_website():
     js = (REPO_ROOT / "assets/js/data/reels.js").read_text(encoding="utf-8")
-    assert set(re.findall(r"id: '(reel-[a-z-]+)'", js)) == service.SITE_REELS
+    assert set(re.findall(r"id: '(reel-[a-z0-9-]+)'", js)) == service.SITE_REELS
 
 
 def test_post_is_private_until_approved(api):

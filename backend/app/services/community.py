@@ -33,6 +33,16 @@ SITE_REELS = frozenset(
         "recitation",
         "role-models",
         "jihad-conditions",
+        "hearts-rest",
+        "look-at-the-sky",
+        "pray-1",
+        "mercy",
+        "pray-2",
+        "within-yourself",
+        "ease",
+        "wudu",
+        "near",
+        "what-is-islam",
     )
 )
 

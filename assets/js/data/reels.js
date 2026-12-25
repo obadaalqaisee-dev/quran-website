@@ -9,6 +9,108 @@ export const REEL_CATEGORIES = Object.freeze(['recitation', 'reminder', 'lesson'
 const files = (name) => ({ video: `assets/video/reels/${name}.mp4`, poster: `assets/video/reels/${name}.webp` });
 
 export const REELS = Object.freeze([
+  // Made for the site: scripts/render_quran_reels.mjs and scripts/render_narrated_reels.mjs.
+  {
+    id: 'reel-hearts-rest', cat: 'recitation', ...files('hearts-rest'), seconds: 16, quran: [13, 28, 28],
+    title: { ar: 'طمأنينة القلوب', en: 'Hearts at rest', es: 'Corazones en calma', fr: 'Des cœurs apaisés' },
+    desc: {
+      ar: 'آية من سورة الرعد بصوت الشيخ أبو بكر الشاطري، على مشهد بحر هادئ.',
+      en: 'An ayah from Surah ar-Ra’d, recited by Abu Bakr al-Shatri, over a calm sea.',
+      es: 'Una aleya de la sura ar-Ra’d, recitada por Abu Bakr al-Shatri, sobre un mar en calma.',
+      fr: 'Un verset de la sourate ar-Ra’d, récité par Abu Bakr al-Shatri, sur une mer calme.',
+    },
+  },
+  {
+    id: 'reel-look-at-the-sky', cat: 'reminder', ...files('look-at-the-sky'), seconds: 51, quran: [3, 190, 191],
+    title: { ar: 'انظر إلى السماء', en: 'Look at the sky', es: 'Mira el cielo', fr: 'Regarde le ciel' },
+    desc: {
+      ar: 'دعوة إلى التفكّر في خلق السماوات والليل والنهار. بالإنجليزية مع ترجمة عربية.',
+      en: 'An invitation to reflect on the heavens, the night and the day. In English, with Arabic subtitles.',
+      es: 'Una invitación a reflexionar sobre los cielos, la noche y el día. En inglés, con subtítulos en árabe.',
+      fr: 'Une invitation à méditer sur les cieux, la nuit et le jour. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-pray-1', cat: 'lesson', ...files('pray-1'), seconds: 60,
+    title: { ar: 'تعلّم الصلاة ١: من القيام إلى الركوع', en: 'Learn to pray 1: standing and bowing', es: 'Aprende a rezar 1: de pie e inclinación', fr: 'Apprendre à prier 1 : debout et inclinaison' },
+    desc: {
+      ar: 'من استقبال القبلة إلى الرفع من الركوع، خطوة خطوة مع الرسوم. بالإنجليزية مع ترجمة عربية.',
+      en: 'From facing the qibla to rising from the bow, step by step with drawings. In English, with Arabic subtitles.',
+      es: 'De orientarse a la qibla a levantarse de la inclinación, paso a paso con dibujos. En inglés, con subtítulos en árabe.',
+      fr: 'De l’orientation vers la qibla au relèvement de l’inclinaison, pas à pas avec des dessins. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-mercy', cat: 'recitation', ...files('mercy'), seconds: 24, quran: [39, 53, 53],
+    title: { ar: 'لا تقنطوا من رحمة الله', en: 'Do not despair of Allah’s mercy', es: 'No desesperes de la misericordia de Allah', fr: 'Ne désespère pas de la miséricorde d’Allah' },
+    desc: {
+      ar: 'آية من سورة الزمر بصوت الشيخ أبو بكر الشاطري.',
+      en: 'An ayah from Surah az-Zumar, recited by Abu Bakr al-Shatri.',
+      es: 'Una aleya de la sura az-Zumar, recitada por Abu Bakr al-Shatri.',
+      fr: 'Un verset de la sourate az-Zumar, récité par Abu Bakr al-Shatri.',
+    },
+  },
+  {
+    id: 'reel-pray-2', cat: 'lesson', ...files('pray-2'), seconds: 68,
+    title: { ar: 'تعلّم الصلاة ٢: من السجود إلى التسليم', en: 'Learn to pray 2: prostration to tasleem', es: 'Aprende a rezar 2: de la postración al taslim', fr: 'Apprendre à prier 2 : de la prosternation au taslim' },
+    desc: {
+      ar: 'السجود والجلوس والتشهد والتسليم وعدد الركعات. بالإنجليزية مع ترجمة عربية.',
+      en: 'Prostration, sitting, the tashahhud, the tasleem and the number of rak’ahs. In English, with Arabic subtitles.',
+      es: 'La postración, el asiento, el tashahhud, el taslim y el número de rak’as. En inglés, con subtítulos en árabe.',
+      fr: 'La prosternation, l’assise, le tashahhud, le taslim et le nombre de rak’as. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-within-yourself', cat: 'reminder', ...files('within-yourself'), seconds: 57, quran: [51, 20, 21],
+    title: { ar: 'وفي نفسك آية', en: 'A sign within yourself', es: 'Una señal en ti mismo', fr: 'Un signe en toi-même' },
+    desc: {
+      ar: 'قلبك ونَفَسك وسمعك وبصرك: من أين جئنا؟ بالإنجليزية مع ترجمة عربية.',
+      en: 'Your heart, your breath, your hearing and sight: where did we come from? In English, with Arabic subtitles.',
+      es: 'Tu corazón, tu respiración, tu oído y tu vista: ¿de dónde venimos? En inglés, con subtítulos en árabe.',
+      fr: 'Ton cœur, ton souffle, ton ouïe et ta vue : d’où venons-nous ? En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-ease', cat: 'recitation', ...files('ease'), seconds: 20, quran: [94, 5, 8],
+    title: { ar: 'إن مع العسر يسرا', en: 'With hardship comes ease', es: 'Con la dificultad viene la facilidad', fr: 'Avec la difficulté vient la facilité' },
+    desc: {
+      ar: 'أواخر سورة الشرح بصوت الشيخ مشاري العفاسي، والليل ينقلب فجرًا.',
+      en: 'The end of Surah ash-Sharh, recited by Mishary Al-Afasy, as night turns to dawn.',
+      es: 'El final de la sura ash-Sharh, recitado por Mishary Al-Afasy, mientras la noche se vuelve alba.',
+      fr: 'La fin de la sourate ash-Sharh, récitée par Mishary Al-Afasy, tandis que la nuit devient aube.',
+    },
+  },
+  {
+    id: 'reel-wudu', cat: 'lesson', ...files('wudu'), seconds: 70,
+    title: { ar: 'تعلّم الوضوء', en: 'Learn wudu', es: 'Aprende el wudu', fr: 'Apprendre les ablutions' },
+    desc: {
+      ar: 'خطوات الوضوء بالترتيب مع الرسوم. بالإنجليزية مع ترجمة عربية.',
+      en: 'The steps of wudu in order, with drawings. In English, with Arabic subtitles.',
+      es: 'Los pasos del wudu en orden, con dibujos. En inglés, con subtítulos en árabe.',
+      fr: 'Les étapes des ablutions dans l’ordre, avec des dessins. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-near', cat: 'recitation', ...files('near'), seconds: 27, quran: [2, 186, 186],
+    title: { ar: 'فإني قريب', en: 'I am near', es: 'Estoy cerca', fr: 'Je suis proche' },
+    desc: {
+      ar: 'آية الدعاء من سورة البقرة بصوت الشيخ مشاري العفاسي.',
+      en: 'The ayah of supplication from Surah al-Baqarah, recited by Mishary Al-Afasy.',
+      es: 'La aleya de la súplica, de la sura al-Baqara, recitada por Mishary Al-Afasy.',
+      fr: 'Le verset de l’invocation, de la sourate al-Baqara, récité par Mishary Al-Afasy.',
+    },
+  },
+  {
+    id: 'reel-what-is-islam', cat: 'lesson', ...files('what-is-islam'), seconds: 61, quran: [112, 1, 4],
+    title: { ar: 'ما الإسلام؟', en: 'What is Islam?', es: '¿Qué es el islam?', fr: 'Qu’est-ce que l’islam ?' },
+    desc: {
+      ar: 'تعريف هادئ بالإسلام وبالله الواحد. بالإنجليزية مع ترجمة عربية.',
+      en: 'A calm introduction to Islam and to the One God. In English, with Arabic subtitles.',
+      es: 'Una presentación serena del islam y del Dios Único. En inglés, con subtítulos en árabe.',
+      fr: 'Une présentation sereine de l’islam et du Dieu Unique. En anglais, sous-titré en arabe.',
+    },
+  },
+  // Supplied by the owner.
   {
     id: 'reel-firdaws', cat: 'recitation', ...files('firdaws'), wide: true, seconds: 19, quran: [23, 9, 11],
     title: { ar: 'ورثة الفردوس', en: 'The heirs of al-Firdaws', es: 'Los herederos del Firdaus', fr: 'Les héritiers du Firdaws' },
