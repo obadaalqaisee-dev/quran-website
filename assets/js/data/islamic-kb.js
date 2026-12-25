@@ -402,6 +402,18 @@ export const ISLAMIC_KB = [
     refs: [q('4:59'), q('16:43')],
   },
 
+  {
+    id: 'is-aqsa', cat: 'practice', subject: 'aqsa', level: 'agreed',
+    k: ['المسجد الاقصي', 'الاقصي', 'مسجد القدس', 'اولي القبلتين', 'al aqsa', 'aqsa mosque', 'jerusalem mosque', 'mezquita al aqsa', 'mosquee al aqsa'],
+    q: { ar: 'ما مكانة المسجد الأقصى في الإسلام؟', en: 'What is the place of Al-Aqsa Mosque in Islam?', es: '¿Qué lugar ocupa la mezquita de Al-Aqsa en el islam?', fr: 'Quelle est la place de la mosquée Al-Aqsa en islam ?' },
+    a: {
+      ar: 'المسجد الأقصى المبارك أولى القبلتين: صلّى إليه النبي ﷺ ستة عشر أو سبعة عشر شهرًا قبل التحويل إلى الكعبة. وهو ثاني مسجد وُضع في الأرض بعد المسجد الحرام، وبينهما أربعون سنة، وأحد المساجد الثلاثة التي تُشدّ إليها الرحال، ومسرى النبي ﷺ. ويشمل كل ما داخل سوره، ومنه المسجد القبلي وقبة الصخرة.',
+      en: 'Al-Aqsa was the first qibla: the Prophet ﷺ prayed towards it for sixteen or seventeen months before the change to the Kaaba. It is the second mosque established on earth, forty years after the Sacred Mosque, one of the three mosques to which journeys are made, and the destination of the Prophet’s ﷺ night journey. It includes everything within its walls, among it the Qibli Mosque and the Dome of the Rock.',
+      es: 'Al-Aqsa fue la primera qibla: el Profeta ﷺ rezó hacia ella dieciséis o diecisiete meses antes del cambio hacia la Kaaba. Es la segunda mezquita establecida en la tierra, cuarenta años después de la Mezquita Sagrada, una de las tres a las que se viaja, y el destino del viaje nocturno del Profeta ﷺ. Incluye todo lo que hay dentro de sus muros, como la mezquita Qibli y la Cúpula de la Roca.',
+      fr: 'Al-Aqsa fut la première qibla : le Prophète ﷺ pria vers elle seize ou dix-sept mois avant le changement vers la Kaaba. C’est la deuxième mosquée établie sur terre, quarante ans après la Mosquée sacrée, l’une des trois vers lesquelles on voyage, et la destination du voyage nocturne du Prophète ﷺ. Elle comprend tout ce qui se trouve dans son enceinte, dont la mosquée Qibli et le Dôme du Rocher.',
+    },
+    refs: [q('17:1'), hd('صحيح البخاري 40 (القبلة الأولى) و3366 (ثاني مسجد) و1189 (شد الرحال)', 'Sahih al-Bukhari 40 (the first qibla), 3366 (the second mosque) and 1189 (the three mosques)')], go: { route: 'reels/reel-al-aqsa' },
+  },
   // ------------------------------------------------------------------------------------------ embracing Islam
   {
     id: 'nm-become', cat: 'new_muslim', subject: 'new_muslim', level: 'agreed',

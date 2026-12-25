@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v6.5.0';
+const VERSION = 'v7.0.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -32,14 +32,14 @@ const SHELL_FILES = [
   'assets/fonts/amiri-latin-700-normal.woff2', 'assets/fonts/cairo-latin-wght-normal.woff2',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/favicon-32.png',
   'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/img/backdrop.svg',
-  'assets/img/icon.svg', 'assets/img/pattern.svg', 'assets/img/prayer/itidal.svg', 'assets/img/prayer/jalsa.svg',
+  'assets/img/icon.svg', 'assets/img/scenes/academy.svg', 'assets/img/scenes/adhkar.svg', 'assets/img/scenes/audio.svg', 'assets/img/scenes/islam.svg', 'assets/img/scenes/journey.svg', 'assets/img/scenes/learn-prayer.svg', 'assets/img/scenes/memorize.svg', 'assets/img/scenes/prayer.svg', 'assets/img/scenes/progress.svg', 'assets/img/scenes/quran.svg', 'assets/img/scenes/tafsir.svg', 'assets/img/pattern.svg', 'assets/img/prayer/itidal.svg', 'assets/img/prayer/jalsa.svg',
   'assets/img/prayer/qabd.svg', 'assets/img/prayer/qiyam.svg', 'assets/img/prayer/ruku.svg',
   'assets/img/prayer/sujud.svg', 'assets/img/prayer/takbir.svg', 'assets/img/prayer/tashahhud.svg',
   'assets/img/prayer/tasleem.svg', 'assets/img/prayer/tawarruk.svg', 'assets/img/wudu/niyyah.svg', 'assets/img/wudu/hands.svg',
   'assets/img/wudu/mouth.svg', 'assets/img/wudu/nose.svg', 'assets/img/wudu/face.svg', 'assets/img/wudu/arm-right.svg', 'assets/img/wudu/arm-left.svg', 'assets/img/wudu/head.svg', 'assets/img/wudu/ears.svg',
   'assets/img/wudu/foot-right.svg', 'assets/img/wudu/foot-left.svg', 'assets/img/wudu/dhikr.svg', 'assets/js/core/icons.js', 'assets/js/core/art.js', 'assets/js/data/lesson-steps.js', 'assets/js/data/lesson-i18n.js', 'assets/js/data/journey-i18n.js', 'assets/img/star8.svg',
   'assets/js/core/prayer-places.js', 'assets/vendor/tz-lookup.js', 'assets/data/zone-countries.json', 'assets/data/zone-borders.json',
-  'assets/js/core/assistant.js', 'assets/js/features/assistant.js', 'assets/js/features/assistant-loader.js', 'assets/js/core/lesson-texts.js', 'assets/js/data/translations-assistant.js',
+  'assets/js/core/assistant.js', 'assets/js/features/assistant.js', 'assets/js/features/assistant-loader.js', 'assets/js/core/lesson-texts.js', 'assets/js/features/consent.js', 'assets/js/data/translations-privacy.js', 'assets/js/data/translations-assistant.js',
   'assets/js/core/backup.js', 'assets/js/core/challenge.js', 'assets/js/core/insights.js', 'assets/js/core/listening-log.js',
   'assets/js/core/notes.js', 'assets/js/features/backup-panel.js', 'assets/js/features/insights.js', 'assets/js/features/notes.js',
   'assets/js/core/routes.js', 'assets/js/core/router.js', 'assets/js/core/conversation.js', 'assets/js/core/journey.js', 'assets/js/core/reminders.js', 'assets/js/features/sidebar.js', 'assets/js/features/home.js', 'assets/js/features/journey.js', 'assets/js/data/assistant-kb.js', 'assets/js/data/islamic-kb.js', 'assets/js/data/journey-paths.js', 'assets/js/data/translations-platform.js',
@@ -49,7 +49,6 @@ const SHELL_FILES = [
   'assets/js/core/prayer-calc.js', 'assets/js/features/hijri-calendar.js', 'assets/js/features/ayah-card.js', 'assets/js/features/tajweed.js', 'assets/js/features/tutor.js', 'assets/js/features/tour.js', 'assets/js/data/tour.js',
   'assets/video/tour/poster.webp', 'assets/video/tour/poster-home.webp', 'assets/video/tour/ar.vtt', 'assets/video/tour/es.vtt', 'assets/video/tour/en.vtt',
   'assets/js/core/reels-store.js', 'assets/js/data/reels.js', 'assets/js/data/translations-reels.js', 'assets/js/features/reels.js',
-  'about.html', 'assets/js/about.js', 'assets/js/data/about-media.js', 'assets/video/about/al-aqsa-courtyard-poster.webp',
 ];
 
 self.addEventListener('install', (event) => {

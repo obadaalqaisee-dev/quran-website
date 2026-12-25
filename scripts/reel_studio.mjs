@@ -176,6 +176,12 @@ export function installScenes({ W, H }) {
   window.scene = (name, t, k) => scenes[name](t, k);
 }
 
+/** An empty page of the same browser (scripts/end_card.mjs). */
+export async function openPage() {
+  const browser = await chromium.launch();
+  return { browser, page: await browser.newPage() };
+}
+
 /** A page with `html` in it, the scenes, and `play` (which defines window.load and window.draw). */
 export async function openStage(html, play) {
   const browser = await chromium.launch();

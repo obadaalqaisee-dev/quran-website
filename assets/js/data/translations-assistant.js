@@ -94,7 +94,7 @@ export const ASSISTANT = {
     help_wird_q: 'ما هو الورد اليومي؟',
     help_wird: 'في لوحة التحكم «📖 وردك اليومي»: أربعة عناصر (القرآن، أذكار الصباح، أذكار المساء، المحافظة على الصلاة) تؤشّر عليها كل يوم. وهدف القراءة اليومي تضبطه من الإعدادات.',
     help_about_q: 'من طوّر الموقع؟',
-    help_about: 'صفحة «🕊️ من أنا» تعرّف بالمطوّرَين وإهداء الموقع. وللتواصل افتح القائمة الجانبية ← «✉️ تواصل معنا».',
+    help_about: 'طوّر الموقع Oba_Alqaisee، وحساباته في أسفل كل صفحة. وللتواصل افتح القائمة الجانبية ← «✉️ تواصل معنا».',
   },
   en: {
     asst_open: 'Assistant',
@@ -187,7 +187,7 @@ export const ASSISTANT = {
     help_wird_q: 'What is the daily wird?',
     help_wird: 'On the dashboard, “📖 Daily Wird”: four items (Quran, morning adhkar, evening adhkar, keeping the prayers) to tick each day. Set your daily reading goal in Settings.',
     help_about_q: 'Who developed the site?',
-    help_about: 'The “🕊️ About us” page introduces the two developers and the site’s dedication. To get in touch, open the side menu → “✉️ Contact Us”.',
+    help_about: 'The site is developed by Oba_Alqaisee, whose accounts are at the bottom of every page. To get in touch, open the side menu → “✉️ Contact us”.',
   },
   es: {
     asst_open: 'Asistente',
@@ -280,7 +280,7 @@ export const ASSISTANT = {
     help_wird_q: '¿Qué es el wird diario?',
     help_wird: 'En el panel, «📖 Wird Diario»: cuatro elementos (Corán, adhkar de la mañana, de la tarde y cuidar las oraciones) para marcar cada día. La meta de lectura diaria se fija en Ajustes.',
     help_about_q: '¿Quién desarrolló el sitio?',
-    help_about: 'La página «🕊️ Quiénes somos» presenta a los dos desarrolladores y la dedicatoria del sitio. Para contactar, abre el menú lateral → «✉️ Contáctenos».',
+    help_about: 'El sitio lo desarrolla Oba_Alqaisee; sus cuentas están al pie de cada página. Para contactar, abre el menú lateral → «✉️ Contáctanos».',
   },
   fr: {
     asst_open: 'Assistant',
@@ -373,6 +373,6 @@ export const ASSISTANT = {
     help_wird_q: 'Qu’est-ce que le wird quotidien ?',
     help_wird: 'Sur le tableau de bord, « 📖 Wird Quotidien » : quatre éléments (Coran, adhkar du matin, du soir, assiduité aux prières) à cocher chaque jour. L’objectif de lecture se règle dans les Paramètres.',
     help_about_q: 'Qui a développé le site ?',
-    help_about: 'La page « 🕊️ Qui sommes-nous » présente les deux développeurs et la dédicace du site. Pour nous contacter, ouvrez le menu latéral → « ✉️ Contactez-nous ».',
+    help_about: 'Le site est développé par Oba_Alqaisee ; ses comptes sont au bas de chaque page. Pour écrire, ouvrez le menu latéral → « ✉️ Contactez-nous ».',
   },
 };

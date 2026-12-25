@@ -116,7 +116,7 @@ export const HELP_TOPICS = [
   { id: 'install', icon: '📲', action: null, keys: ['تثبيت', 'تطبيق', 'شاشه رئيسيه', 'بدون انترنت', 'اوفلاين', 'install', 'app', 'offline', 'instalar', 'aplicacion', 'installer', 'hors ligne'] },
   { id: 'sleep', icon: '⏲️', action: { anchor: '#audio' }, keys: ['مؤقت', 'نوم', 'ايقاف تلقائي', 'قائمه تشغيل', 'sleep', 'timer', 'queue', 'temporizador', 'minuterie'] },
   { id: 'wird', icon: '✅', action: { anchor: '#dashboardSection' }, keys: ['ورد', 'وردي', 'هدف يومي', 'هدف', 'wird', 'daily goal', 'goal', 'meta', 'objectif'] },
-  { id: 'about', icon: '🕊️', action: { href: 'about.html' }, keys: ['من انتم', 'من انا', 'المطور', 'طورو', 'نشيد', 'تواصل', 'about', 'developer', 'contact', 'acerca', 'propos'] },
+  { id: 'about', icon: '🕊️', action: { dialog: 'contactModal' }, keys: ['من انتم', 'من انا', 'المطور', 'طورو', 'نشيد', 'تواصل', 'about', 'developer', 'contact', 'acerca', 'propos'] },
 ];
 
 const TOPIC_INDEX = HELP_TOPICS.map((topic) => ({

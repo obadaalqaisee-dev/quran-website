@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
-const pages = ['index.html', 'about.html', '404.html'].map((f) => [f, readFileSync(join(ROOT, f), 'utf8')]);
+const pages = ['index.html', '404.html'].map((f) => [f, readFileSync(join(ROOT, f), 'utf8')]);
 const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.js') ? [p] : []; });
 
 test('links that open a new tab carry rel="noopener noreferrer" (pages)', () => {

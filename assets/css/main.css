@@ -48,7 +48,7 @@
   --header-bg: #102a5c;
   --header-bg-2: #1f4e96;
   --header-text: #ffffff;
-  --hero-overlay: linear-gradient(180deg, rgba(6, 18, 42, 0.52), rgba(6, 18, 42, 0.84));
+  --hero-overlay: linear-gradient(180deg, rgba(6, 18, 42, 0.42), rgba(6, 18, 42, 0.48) 60%, rgba(6, 18, 42, 0.10));
   --player-bg: linear-gradient(135deg, #102a5c, #1f4e96 60%, #2a5fae);
   --footer-bg: #0a1d42;
   --pattern: url("../img/pattern.svg");
@@ -90,7 +90,7 @@
   --warn-bg: #3a2f14;
   --header-bg: #070d1a;
   --header-bg-2: #0f1a33;
-  --hero-overlay: linear-gradient(180deg, rgba(3, 7, 16, 0.6), rgba(3, 7, 16, 0.88));
+  --hero-overlay: linear-gradient(180deg, rgba(3, 7, 16, 0.45), rgba(3, 7, 16, 0.62) 55%, rgba(3, 7, 16, 0.35));
   --player-bg: linear-gradient(135deg, #070d1a, #0f1a33 60%, #16264a);
   --footer-bg: #050a14;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -255,7 +255,7 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary)
   min-height: clamp(420px, 68vh, 640px); display: grid; place-items: center; padding: 64px 0 100px;
   background: var(--header-bg); /* shown if the photo cannot load */
 }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; z-index: -2; }
 .hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-overlay); z-index: -1; }
 .hero h1 { font-family: var(--font-quran); font-size: clamp(2.7rem, 8vw, 4.9rem); line-height: 1.25; margin-bottom: 8px; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35); }
 .hero::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 90px; z-index: -1; background: linear-gradient(180deg, transparent, var(--bg)); opacity: .18; }
@@ -834,7 +834,6 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
   transition: background .2s, color .2s;
 }
 .drawer-links .drawer-link:hover { background: var(--primary); color: var(--on-primary); }
-.nav-links .nav-link--about { border: 1px solid rgba(216, 189, 122, 0.45); }
 
 /* Rosary inside Hisn al-Muslim */
 .tasbeeh-panel { display: grid; justify-items: center; gap: 10px; padding: 8px 0 4px; }
@@ -856,66 +855,7 @@ input[type="number"] { min-height: 42px; padding: 6px 12px; border: 2px solid va
 .lesson-content .prayer-step { display: flex; gap: 14px; align-items: flex-start; }
 .lesson-content .prayer-step img { width: min(100%, 220px); height: auto; border: 0; background: none; }
 
-/* «من أنا» page */
-.about-page main { display: block; }
-/* The photograph keeps its natural proportions (no cropping): the width/height attributes set the ratio. */
-.about-photo {
-  margin: 0 auto; width: 100%; max-width: 1060px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
-}
-.about-photo img { display: block; width: 100%; height: auto; background: var(--primary-soft); }
-.about-photo figcaption { padding: 12px clamp(14px, 3vw, 22px) 14px; display: grid; gap: 4px; text-align: center; }
-.about-photo-label { font-family: var(--font-quran); font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.8; color: var(--primary-strong); }
-.about-photo-credit { color: var(--muted); }
-/* The owner's portrait video (478×850): sized so the whole frame fits the viewport height on any screen, centred. */
-.about-video { width: min(100%, 440px, calc(78vh * 478 / 850)); width: min(100%, 440px, calc(78svh * 478 / 850)); }
-.about-video-media { display: block; width: 100%; height: auto; aspect-ratio: 478 / 850; object-fit: cover; background: var(--primary-soft); pointer-events: none; }
-.about-body { display: grid; gap: clamp(28px, 5vw, 48px); padding-block: clamp(28px, 5vw, 56px); }
-.about-section-title { font-family: var(--font-display); text-align: center; color: var(--primary-strong); font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin-bottom: 18px; }
-
-.nasheed-card {
-  position: relative; z-index: 2; max-width: 760px; width: 100%; margin-inline: auto;
-  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px;
-}
-.nasheed-head { display: flex; gap: 14px; align-items: flex-start; }
-.nasheed-icon { font-size: 1.8rem; width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--primary-soft); }
-.nasheed-head h2 { font-size: 1.15rem; color: var(--primary-strong); }
-.nasheed-line { font-family: var(--font-quran); font-size: 1.3rem; line-height: 1.9; color: var(--quran); }
-.nasheed-start {
-  justify-self: center; min-height: 56px; padding: 10px 28px; border-radius: 999px; font-weight: 800; font-size: 1.1rem;
-  background: var(--primary); color: var(--on-primary); box-shadow: 0 10px 26px rgba(16, 42, 92, 0.32); animation: nasheed-pulse 1.6s ease-in-out infinite;
-}
-@keyframes nasheed-pulse { 50% { transform: scale(1.04); } }
-.nasheed-player { display: flex; align-items: center; gap: 14px; }
-.nasheed-play { width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.4rem; display: grid; place-items: center; }
-.nasheed-play:disabled, .nasheed-player input:disabled { opacity: .45; cursor: not-allowed; }
-.nasheed-timeline { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.nasheed-player input[type="range"] { width: 100%; min-height: 40px; accent-color: var(--primary); }
-.nasheed-time { color: var(--muted); font-variant-numeric: tabular-nums; }
-.nasheed-volume { display: flex; align-items: center; gap: 6px; width: 150px; }
-.nasheed-status { min-height: 1.4em; text-align: center; color: var(--muted); }
-.nasheed-status[data-state="playing"] { color: var(--success); font-weight: 700; }
-.nasheed-status[data-state="blocked"], .nasheed-status[data-state="unavailable"] { color: var(--accent-text); font-weight: 700; }
-.nasheed-status[data-state="error"] { color: var(--danger); font-weight: 700; }
-
-
-.dedication {
-  position: relative; isolation: isolate; overflow: hidden; text-align: center; display: grid; justify-items: center; gap: 8px;
-  max-width: 880px; width: 100%; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(18px, 4vw, 40px);
-  border-radius: var(--radius-lg); color: #fff; background: var(--player-bg); box-shadow: var(--shadow);
-}
-.dedication::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pattern) center / 80px; opacity: .22; }
-.dedication-ornament { width: 160px; height: 16px; background: var(--accent-on-dark); -webkit-mask: linear-gradient(#000 0 0) left center / 62px 1px no-repeat, linear-gradient(#000 0 0) right center / 62px 1px no-repeat, url("../img/star8.svg") center / 16px 16px no-repeat; mask: linear-gradient(#000 0 0) left center / 62px 1px no-repeat, linear-gradient(#000 0 0) right center / 62px 1px no-repeat, url("../img/star8.svg") center / 16px 16px no-repeat; }
-.dedication-text { font-family: var(--font-quran); font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 2; max-width: 720px; }
-.dedication-by { color: var(--accent-on-dark); font-weight: 700; margin-top: 4px; font-size: clamp(1.1rem, 2.4vw, 1.35rem); }
-.aqsa-facts { list-style: none; margin: 4px 0 0; padding: 0; max-width: 720px; display: grid; gap: 10px; text-align: start; line-height: 1.9; }
-.aqsa-facts li { position: relative; padding-inline-start: 22px; }
-.aqsa-facts li::before { content: "۞"; position: absolute; inset-inline-start: 0; color: var(--accent-on-dark); }
-
 @media (max-width: 720px) {
-  .nasheed-player { flex-wrap: wrap; }
-  .nasheed-volume { width: 100%; }
   .lesson-content .prayer-step { flex-direction: column; align-items: center; text-align: center; }
 }
 
@@ -1844,3 +1784,34 @@ summary:has(> .emo), .btn:has(> .emo) { gap: 8px; }
 .home-reel img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
 .home-reel:hover img { transform: scale(1.05); }
 .home-reel-title { position: absolute; inset-inline: 0; bottom: 0; padding: 34px 10px 8px; font-size: .85rem; font-weight: 700; line-height: 1.45; background: linear-gradient(to top, rgba(7, 13, 26, .94) 45%, transparent); }
+
+/* Privacy page and the visit-statistics notice */
+.privacy-grid { display: grid; gap: 16px; padding-bottom: 32px; }
+.privacy-card { padding: 20px 22px; }
+.privacy-card h3 { color: var(--primary-strong); margin-bottom: 6px; }
+.privacy-state { font-weight: 700; margin-block: 10px; }
+.consent { position: fixed; z-index: 4000; inset-inline: 12px; bottom: 12px; margin-inline: auto; max-width: 720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 18px; border-radius: var(--radius); background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: .95rem; }
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 300px; margin: 0; }
+.consent-actions { display: flex; gap: 8px; }
+.consent-actions .btn { min-width: 96px; }
+body.has-mini-player .consent { bottom: calc(var(--player-height, 84px) + 10px); }
+.footer-link { color: inherit; }
+
+/* Landscapes at the head of the pages (scripts/scenes.mjs). A hidden page does not fetch its picture. */
+.page-scene { height: clamp(112px, 17vw, 230px); background: center bottom / cover no-repeat; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.page-scene + .page-header { padding-top: 6px; }
+.page-scene + .container, .page-scene + section, .page-scene + .stats { margin-top: 0; }
+:root.dark-mode .page-scene { filter: brightness(.78) saturate(.92); }
+@media print { .page-scene { display: none; } }
+.page-scene--academy { background-image: url("../img/scenes/academy.svg"); }
+.page-scene--adhkar { background-image: url("../img/scenes/adhkar.svg"); }
+.page-scene--audio { background-image: url("../img/scenes/audio.svg"); }
+.page-scene--islam { background-image: url("../img/scenes/islam.svg"); }
+.page-scene--journey { background-image: url("../img/scenes/journey.svg"); }
+.page-scene--learn-prayer { background-image: url("../img/scenes/learn-prayer.svg"); }
+.page-scene--memorize { background-image: url("../img/scenes/memorize.svg"); }
+.page-scene--prayer { background-image: url("../img/scenes/prayer.svg"); }
+.page-scene--progress { background-image: url("../img/scenes/progress.svg"); }
+.page-scene--quran { background-image: url("../img/scenes/quran.svg"); }
+.page-scene--tafsir { background-image: url("../img/scenes/tafsir.svg"); }

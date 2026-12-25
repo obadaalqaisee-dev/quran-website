@@ -143,22 +143,23 @@ const callout = (i, mx, my, tx, ty) => {
 const move = (pts, rot) => { const e = pts[pts.length - 1]; return `${line('move', pts)}<path class="move-head" d="M9 0-5-7-5 7Z" transform="translate(${e[0]} ${e[1]}) rotate(${rot})"/>`; };
 const arrow = (pts, rot) => { const e = pts[pts.length - 1]; return `${line('arrow', pts)}<path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(${e[0]} ${e[1]}) rotate(${rot})"/>`; };
 
-const kaaba = '<g transform="translate(276 20)"><rect class="kaaba" width="24" height="24" rx="2"/><path class="trim" d="M0 8H24"/></g><path class="arrow" d="M240 32H262"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(264 32)"/>';
-const mat = '<path class="mat" d="M34 208H286L300 222H20Z"/><path class="mat-line" d="M42 212H278M31 218H289"/>';
+const kaaba = '<g transform="translate(272 14)"><path class="kaaba" d="M0 6 18 2V32L0 28ZM18 2 32 7V29L18 32Z"/><path class="kaaba-side" d="M18 2 32 7V29L18 32Z"/><path class="trim" d="M0 12.500 18 9 32 13.500"/><path class="trim-fill" d="M22.500 18.500 27 19.500V30L22.500 31Z" style="stroke:none"/></g><path class="arrow" d="M238 32H258"/><path class="arrow-head" d="M7 0-4-5.5-4 5.5Z" transform="translate(260 32)"/>';
+const fringe = Array.from({ length: 20 }, (_, i) => `M${n(33.4 - i * 0.7)} ${n(208.600 + i * 0.7)}h-6M${n(286.6 + i * 0.7)} ${n(208.600 + i * 0.7)}h6`).filter((_, i) => i % 3 === 0).join('');
+const mat = `<ellipse class="shade" cx="160" cy="223" rx="146" ry="6"/><path class="mat-line" d="${fringe}"/><path class="mat" d="M34 208H286L300 222H20Z"/><path class="mat-in" d="M46 210.5H274L282 219.5H38Z"/><path class="mat-line" d="M46 210.5H274L282 219.5H38Z"/><path class="mat-line" d="${Array.from({ length: 11 }, (_, i) => `M${60 + i * 20} 215l5-2.500 5 2.500-5 2.500Z`).join('')}"/>`;
 
 const STYLE = `<style>
-svg{--bg:#dcebf2;--halo:#c9dfe9;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#1b2536;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
-svg:target{--bg:#14233f;--halo:#1d3157;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#070c16;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
+svg{--bg:#eef5f8;--bg2:#cfe3ec;--halo:#dcebf3;--halo2:#b4d3e2;--floor:#b9cfda;--mat-in:#2f66b8;--shade:#14233f;--cloth:#ffffff;--cloth-dark:#cfd9e8;--fold:#a9b8cf;--edge:#33425e;--skin:#f0b98e;--skin-dark:#d68f61;--line:#8a4f2c;--nail:#fbe0cd;--hair:#3a2a22;--hair-dark:#1d1410;--cap:#2a62b8;--cap-dark:#173f80;--gold:#c0912f;--mark:#14336b;--mark-text:#ffffff;--mat:#1f4e96;--water:#2a86d1;--water-light:#a8dbff;--metal:#b9c4d3;--metal-dark:#7f8da3;--move:#d0342c}
+svg:target{--bg:#1a2c50;--bg2:#0f1c37;--halo:#26406f;--halo2:#192c52;--floor:#0c172d;--mat-in:#4470bd;--shade:#000;--cloth:#eef2f9;--cloth-dark:#b4c1d8;--fold:#8fa0be;--edge:#0a1222;--skin:#e6ab80;--skin-dark:#bd7a4f;--line:#7a4324;--nail:#f6d5be;--hair:#33251e;--hair-dark:#150e0a;--cap:#6a9df0;--cap-dark:#3f70c4;--gold:#e0bb66;--mark:#f0d38c;--mark-text:#14233f;--mat:#33589c;--water:#62b4f5;--water-light:#c6e8ff;--metal:#a8b5c8;--metal-dark:#6b7a92;--move:#ff8a7a}
 path,ellipse,circle,rect{vector-effect:non-scaling-stroke}
 path,ellipse,circle,rect,use{stroke-linecap:round;stroke-linejoin:round}
-.bg{fill:var(--bg)}.halo{fill:var(--halo)}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:3.4}
+.bg0{stop-color:var(--bg)}.bg1{stop-color:var(--bg2)}.ha0{stop-color:var(--halo)}.ha1{stop-color:var(--halo2)}.floor{fill:var(--floor)}.shade{fill:var(--shade);opacity:.16}.tile{fill:none;stroke:var(--gold);stroke-width:1;opacity:.2}.niche{fill:none;stroke:var(--gold);stroke-width:2.2;opacity:.75}.edge{fill:var(--edge);stroke:var(--edge);stroke-width:2.5}
 .cloth,.basin{fill:var(--cloth)}.cloth-dark,.basin-dark{fill:var(--cloth-dark)}.fold{fill:none;stroke:var(--fold);stroke-width:2}
 .skin{fill:var(--skin)}.skin-dark{fill:var(--skin-dark)}.skin-line{fill:none;stroke:var(--line);stroke-width:1.5}.nail{fill:var(--nail)}
 .hair,.beard{fill:var(--hair)}.hair-dark,.beard-dark{fill:var(--hair-dark)}.cap{fill:var(--cap)}.cap-dark{fill:var(--cap-dark)}
 .metal{fill:var(--metal)}.metal-dark{fill:var(--metal-dark)}.pipe{fill:none;stroke:var(--edge);stroke-width:7}
 .trim{fill:none;stroke:var(--gold);stroke-width:2.4}.trim-fill{fill:var(--gold);stroke:var(--edge);stroke-width:1}
-.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.85}
-.kaaba{fill:#141b29;stroke:var(--gold);stroke-width:1}
+.mat{fill:var(--mat);stroke:var(--edge);stroke-width:1.6}.mat-in{fill:var(--mat-in)}.mat-line{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:.9}
+.kaaba{fill:#141b29}.kaaba-side{fill:#2a3245}
 .arrow{fill:none;stroke:var(--gold);stroke-width:3}.arrow-head{fill:var(--gold)}.guide{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-dasharray:2 6}
 .move{fill:none;stroke:var(--move);stroke-width:4}.move-head{fill:var(--move)}
 .lead{fill:none;stroke:var(--mark);stroke-width:1.6}.lead-dot{fill:var(--mark)}
@@ -174,9 +175,11 @@ const frame = (title, body, { ground = true, qibla = true } = {}) => `<svg id="d
 ${STYLE}
 <clipPath id="card"><rect width="320" height="240" rx="18"/></clipPath>
 <g clip-path="url(#card)">
-<rect class="bg" width="320" height="240"/>
-<circle class="halo" cx="160" cy="118" r="98"/>
-${ground ? mat : ''}${qibla ? kaaba : ''}
+<defs><linearGradient id="bg" x2="0" y2="1"><stop class="bg0"/><stop class="bg1" offset="1"/></linearGradient><radialGradient id="ha" cy=".42" r=".72"><stop class="ha0"/><stop class="ha1" offset="1"/></radialGradient>
+<pattern id="ti" width="32" height="32" patternUnits="userSpaceOnUse"><path class="tile" d="M16 6 19 13 26 16 19 19 16 26 13 19 6 16 13 13Z"/></pattern></defs>
+<rect width="320" height="240" fill="url(#bg)"/><rect width="320" height="240" fill="url(#ti)"/>
+<path id="ni" fill="url(#ha)" d="M62 ${ground ? 200 : 262}V112C62 58 118 42 160 10 202 42 258 58 258 112V${ground ? 200 : 262}Z"/><use href="#ni" class="niche" style="fill:none"/>
+${ground ? '<path class="floor" d="M0 200H320V240H0Z"/>' : ''}${ground ? mat : ''}${qibla ? kaaba : ''}
 ${body.join('\n')}
 </g>
 </svg>

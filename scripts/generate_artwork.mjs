@@ -3,18 +3,20 @@
 //   * assets/img/prayer/*.svg   — ten prayer-position illustrations (drawn in scripts/illustrations.mjs)
 //   * assets/img/wudu/*.svg     — nine wudu-step illustrations (same file)
 //   * assets/img/pattern.svg    — tileable eight-point-star (khatam) geometric pattern
-//   * assets/img/backdrop.svg   — arch-and-pattern backdrop for the hero and the installed app
+//   * assets/img/backdrop.svg   — the home page's night scene, also shown while the installed app starts
+//   * assets/img/scenes/*.svg   — the landscape at the head of each page (scripts/scenes.mjs)
 //   * assets/icons/*.png        — PWA / favicon icons, rasterised with the test suite's Chromium
 //
 // Usage: node scripts/generate_artwork.mjs            (needs `npm ci` in tests/ for the PNG icons)
 //        node scripts/generate_artwork.mjs --svg-only
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PRAYER_ART, WUDU_ART } from './illustrations.mjs';
+import { SCENES, backdrop } from './scenes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (rel, data) => { mkdirSync(dirname(join(ROOT, rel)), { recursive: true }); writeFileSync(join(ROOT, rel), data); };
@@ -47,30 +49,8 @@ function patternTile(stroke, opacity) {
 out('assets/img/pattern.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">${patternTile('#d8bd7a', 0.55)}</svg>\n`);
 
 // --------------------------------------------------------------------------- backdrop (hero / installed app)
-const backdrop = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <pattern id="khatam" width="80" height="80" patternUnits="userSpaceOnUse">${patternTile('#d8bd7a', 0.22)}</pattern>
-    <radialGradient id="glow" cx="50%" cy="38%" r="60%">
-      <stop offset="0" stop-color="#2b5f9e"/><stop offset="0.55" stop-color="#102a5c"/><stop offset="1" stop-color="#06142e"/>
-    </radialGradient>
-    <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f4e96" stop-opacity="0.0"/><stop offset="1" stop-color="#030b1c" stop-opacity="0.55"/>
-    </linearGradient>
-  </defs>
-  <rect width="1600" height="1000" fill="url(#glow)"/>
-  <rect width="1600" height="1000" fill="url(#khatam)"/>
-  <!-- a pointed (Islamic) arch framing the centre -->
-  <path d="M520,1000 V520 C520,330 640,210 800,120 C960,210 1080,330 1080,520 V1000 Z" fill="url(#archFill)" stroke="#d8bd7a" stroke-opacity="0.45" stroke-width="3"/>
-  <path d="M560,1000 V530 C560,360 665,250 800,170 C935,250 1040,360 1040,530 V1000" fill="none" stroke="#d8bd7a" stroke-opacity="0.25" stroke-width="2"/>
-  <!-- side arcades -->
-  <g fill="none" stroke="#d8bd7a" stroke-opacity="0.18" stroke-width="2">
-    <path d="M120,1000 V640 C120,540 180,480 250,440 C320,480 380,540 380,640 V1000"/>
-    <path d="M1220,1000 V640 C1220,540 1280,480 1350,440 C1420,480 1480,540 1480,640 V1000"/>
-  </g>
-  <polygon points="${star(800, 340, 46)}" fill="none" stroke="#d8bd7a" stroke-opacity="0.6" stroke-width="2"/>
-</svg>
-`;
-out('assets/img/backdrop.svg', backdrop);
+out('assets/img/backdrop.svg', backdrop());
+for (const [id, draw] of Object.entries(SCENES)) out(`assets/img/scenes/${id}.svg`, draw());
 
 // --------------------------------------------------------------------------- app icon
 function iconSvg({ maskable = false } = {}) {
@@ -114,5 +94,11 @@ await png(iconSvg(), 512, 'assets/icons/icon-512.png');
 await png(iconSvg({ maskable: true }), 512, 'assets/icons/maskable-512.png');
 await png(iconSvg({ maskable: true }), 180, 'assets/icons/apple-touch-icon.png');
 await png(iconSvg(), 32, 'assets/icons/favicon-32.png');
+// The picture shown when a link to the site is shared (1200×630).
+await page.setViewportSize({ width: 1200, height: 630 });
+const amiri = readFileSync(join(ROOT, 'assets/fonts/amiri-arabic-700-normal.woff2')).toString('base64');
+await page.setContent(`<!doctype html><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${amiri})}body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:A;text-align:center;color:#fff}svg{position:absolute;inset:0;width:100%;height:100%}div{position:absolute;inset:0;background:linear-gradient(#06122a99,#06122a11 70%)}h1{position:absolute;top:44px;width:100%;margin:0;font-size:112px;line-height:1.5;text-shadow:0 4px 30px #000a}p{position:absolute;top:212px;width:100%;margin:0;font-size:44px;color:#e6c98a;text-shadow:0 2px 14px #000c}</style>${backdrop()}<div></div><h1 dir="rtl">القرآن الكريم</h1><p dir="rtl">كتاب الله هدى ورحمة</p>`);
+await page.evaluate(() => document.fonts.ready);
+out('assets/img/share.png', await page.screenshot());
 await browser.close();
 console.log('artwork generated');

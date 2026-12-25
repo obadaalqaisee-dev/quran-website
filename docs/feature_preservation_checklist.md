@@ -192,7 +192,7 @@ original keys, uses the new features, and checks every original value byte-for-b
 ## L. Reorganisation and «من أنا» (requested by the site owners)
 
 Two entry points were removed **only after** their functionality and content were moved (details in
-[`about_page.md`](about_page.md)):
+`about_page.md`, removed with the page on 2026-12-25):
 
 | Removed entry | Where it is now | Preserved | Verified by |
 |---|---|---|---|
@@ -233,3 +233,8 @@ translation or icon was removed.** Details are in [`innovation_phase.md`](innova
 | «من أنا» photo | Close crop of the Dome of the Rock as the header background (`object-fit: cover`) | Aerial view of the whole Al-Aqsa compound (Qibli Mosque and Dome of the Rock), shown uncropped below the header with a caption, credit and licence (`about_page.md` §2) | Requested by the site owner |
 | Start-up | One failing feature stopped every later one | Each feature starts in isolation (`safely()` in `main.js`) | A corrupt stored entry made most of the page inert |
 | Memorisation history | An entry without a date crashed the page | Tolerated; malformed entries dropped on load | Robustness (regression test added) |
+
+## Removed at the owner's request (2026-12-25)
+
+* The «من أنا» page (`about.html`), its scripts, its media and `docs/about_page.md`. The Al-Aqsa video is a clip of the reels page now
+  (`reel-al-aqsa`, with a part of the nasheed), and the facts about Al-Aqsa are an answer of the assistant (`is-aqsa`).

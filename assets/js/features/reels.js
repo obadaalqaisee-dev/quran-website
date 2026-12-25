@@ -163,6 +163,9 @@ function railButton(name, label, onClick, { count = null, pressed = null, classN
     icon(name), h('span', { class: 'reel-act-label', text: label }), count === null ? null : h('span', { class: 'reel-count', text: String(count) }));
 }
 
+/** The surah's name without vowel marks, which the interface font draws badly. */
+const plainName = (n) => surahName(n).normalize('NFC').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g, '').replace(/ٱ/g, 'ا');
+
 function buildSlide(item) {
   const video = isPost(item) ? item.video : true;
   const frame = h('div', { class: 'reel-frame' });
@@ -182,7 +185,7 @@ function buildSlide(item) {
   } else if (text) frame.append(h('div', { class: 'reel-text', tabIndex: 0, attrs: { role: 'group', 'aria-labelledby': titleId } }, h('p', { dir: 'auto', text })));
   if (item.quran) {
     const [surah, from, to] = item.quran;
-    const ref = `${surahName(surah)} ${from === to ? from : `${from}–${to}`}`;
+    const ref = `${plainName(surah)} ${from === to ? from : `${from}–${to}`}`;
     info.append(h('button', { class: 'reel-quran', type: 'button', on: { click: () => readSurah(surah, from - 1, { play: false }) } }, icon('book'), t('rl_open_quran', { ref })));
   }
   if (seek) info.append(seek);

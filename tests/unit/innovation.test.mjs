@@ -244,45 +244,6 @@ test('daily challenge: every question comes from an existing lesson quiz; one an
   assert.deepEqual(loadChallenge().days, {});
 });
 
-// ------------------------------------------------------------------------------------- nasheed media
-test('nasheed «فردوس الرحمن ظلال»: the shipped file is the documented recording (provenance checksum)', async () => {
-  const { createHash } = await import('node:crypto');
-  const { existsSync, readFileSync } = await import('node:fs');
-  const { ABOUT_MEDIA, isConfigured } = await import('../../assets/js/data/about-media.js');
-  const n = ABOUT_MEDIA.nasheed;
-  assert.equal(n.src, 'assets/audio/firdaws-al-rahman-dhilal.mp3');
-  assert.equal(n.firstLine, 'فردوس الرحمن ظلال');
-  assert.ok(isConfigured(n));
-  const file = readFileSync(new URL(`../../${n.src}`, import.meta.url));
-  assert.equal(createHash('md5').update(file).digest('hex'), n.md5, 'byte-identical to the Internet Archive copy');
-  assert.equal(file.subarray(0, 3).toString('latin1'), 'ID3', 'a real MP3, not a placeholder');
-  assert.ok(file.length > 4_000_000);
-  for (const old of ['ya-dhakir-al-ashab.mp3', 'abadan-la-lan-nahid.mp3']) {
-    assert.ok(!existsSync(new URL(`../../assets/audio/${old}`, import.meta.url)), `the replaced recording ${old} is not shipped`);
-  }
-});
-
-test('about video: the owner\'s Al-Aqsa courtyard video replaced the photo; a real MP4 with no audio track', async () => {
-  const { existsSync, readFileSync } = await import('node:fs');
-  const { ABOUT_MEDIA } = await import('../../assets/js/data/about-media.js');
-  const v = ABOUT_MEDIA.video;
-  assert.equal(v.src, 'assets/video/about/al-aqsa-courtyard.mp4');
-  assert.equal(ABOUT_MEDIA.image, undefined, 'the photograph is no longer configured');
-  const file = readFileSync(new URL(`../../${v.src}`, import.meta.url));
-  assert.equal(file.subarray(4, 8).toString('latin1'), 'ftyp', 'a real MP4');
-  // faststart: the 'moov' index comes before the media data, so playback starts before the download ends.
-  assert.ok(file.indexOf('moov') > 0 && file.indexOf('moov') < file.indexOf('mdat'));
-  // Video-only: the file has a video handler and no sound handler, so it can never produce sound.
-  assert.ok(file.includes('vide'));
-  assert.ok(!file.includes('soun'), 'no audio track');
-  assert.ok(file.length < 4_000_000, 'kept light');
-  const poster = readFileSync(new URL(`../../${v.poster}`, import.meta.url));
-  assert.equal(poster.subarray(8, 12).toString('latin1'), 'WEBP');
-  for (const old of ['al-aqsa-compound-800.webp', 'al-aqsa-compound-1440.webp', 'dome-of-the-rock.webp']) {
-    assert.ok(!existsSync(new URL(`../../assets/img/about/${old}`, import.meta.url)), `the replaced photo ${old} is not shipped`);
-  }
-});
-
 // ----------------------------------------------------------------------------------- site assistant
 const assistant = await import('../../assets/js/core/assistant.js');
 const { LESSONS: P_LESSONS } = await import('../../assets/js/data/prayer-lessons.js');

@@ -167,4 +167,4 @@ entries, module preloads), `about.html` (preload), `sw.js` (precache list, `VERS
 `backend/app/core/rate_limit.py`, `backend/tests/test_security.py`, `tests/e2e/about.test.mjs`, the docs.
 
 Removed: `assets/audio/ya-dhakir-al-ashab.mp3`, the recording replaced at the owner's request (see
-[`about_page.md`](about_page.md) §2).
+`about_page.md`, removed with the page on 2026-12-25 §2).

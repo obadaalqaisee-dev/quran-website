@@ -15,7 +15,7 @@ export const PAGES = Object.freeze([
   'learn-prayer', 'academy', 'islam',
   'adhkar',
   'prayer',
-  'progress', 'notes', 'profile', 'settings',
+  'progress', 'notes', 'profile', 'settings', 'privacy',
 ]);
 
 /** Route names that are not pages themselves but open one (with an action, see main.js). */
