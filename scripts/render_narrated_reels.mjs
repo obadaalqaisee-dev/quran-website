@@ -1,18 +1,19 @@
 // Renders the narrated reels: learning the prayer, and reflecting on creation. English speech, Arabic subtitles.
 //
 //   node scripts/render_narrated_reels.mjs --lines lines.json          # 1. the texts to speak
-//   python3 scripts/narrate_reels.py <model dir> lines.json <dir>      # 2. the speech
+//   python3 scripts/narrate_reels.py <model dir> lines.json <dir> <recitations dir>   # 2. the sound
 //   node scripts/render_narrated_reels.mjs --audio <dir> [--only <name>] [--stills <dir>]
 //
 // Content follows the site's own reviewed lessons (assets/js/data/prayer-lessons.js, lesson-steps.js) and answers
 // (islamic-kb.js). Ayahs are never typed: `ayahs` takes the Arabic and the Sahih International meaning from backend/app/data.
-// The synthetic voice reads only English: Arabic words of the prayer are shown (`dhikr`), and the ayahs are not recited by it.
+// The synthetic voice reads only English: Arabic words of the prayer are shown (`dhikr`), and the ayahs are never recited by it.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { BASE_CSS, H, REPO, W, arabic, arg, ayahId, ayahText, encode, openStage, readRows, takeStills } from './reel_studio.mjs';
 
 const prayer = (name) => `prayer/${name}`, wudu = (name) => `wudu/${name}`;
+const SHATRI = { read: 4, name: 'أبو بكر الشاطري' }, SHURAIM = { read: 31, name: 'سعود الشريم' };
 const CLIPS = [
   {
     name: 'pray-1', scene: 'calm', title: 'تعلّم الصلاة ١', sub: 'Learn to pray · Part 1',
@@ -102,6 +103,71 @@ const CLIPS = [
       { en: 'So read the Quran, ask your questions, and ask Allah to show you the truth.', ar: 'فاقرأ القرآن، واطرح أسئلتك، واسأل الله أن يريك الحق.' },
     ],
   },
+  // ---- With a real recitation of the ayahs (`reciter`), and the source of every statement (`src`). No prophet, companion or
+  // angel is ever drawn: the pictures are landscapes only. Hadith numbers are those of sunnah.com.
+  {
+    name: 'think-well', scene: 'dawn', reciter: SHATRI, title: 'حسن الظن بالله', sub: 'Thinking well of Allah',
+    lines: [
+      { en: 'Have you ever felt that your worries are bigger than you?', ar: 'هل شعرت يومًا أن همومك أكبر منك؟' },
+      { en: 'Remember who your Lord is. The Prophet, peace be upon him, told us that Allah says:', ar: 'تذكّر من هو ربك. أخبرنا النبي ﷺ أن الله تعالى يقول:' },
+      { hadith: 'أَنَا عِنْدَ ظَنِّ عَبْدِي بِي، وَأَنَا مَعَهُ إِذَا ذَكَرَنِي', en: 'I am as My servant thinks of Me, and I am with him when he remembers Me.', src: 'صحيح البخاري 7405' },
+      { en: 'So expect good from Him. When you repent, hope for His forgiveness. When you call upon Him, trust that He hears you.', ar: 'فأحسن الظن به: إذا تبت فارجُ مغفرته، وإذا دعوته فثق أنه يسمعك.' },
+      { en: 'The Prophet once saw a mother hold her child close and feed him. He said:', ar: 'ورأى النبي ﷺ أمًّا تضم صبيًّا وترضعه، فقال لأصحابه:' },
+      { hadith: 'اللَّهُ أَرْحَمُ بِعِبَادِهِ مِنْ هَذِهِ بِوَلَدِهَا', en: 'Allah is more merciful to His servants than this mother is to her child.', src: 'صحيح البخاري 5999' },
+      { en: 'Prophet Jacob lost his son Joseph for a long time, yet he never lost hope. He told his sons:', ar: 'وفقد يعقوب عليه السلام ابنه يوسف زمنًا طويلًا، ولم يفقد الأمل، فقال لبنيه:' },
+      { ayahs: [12, 87, 87] },
+      { en: 'Thinking well of Allah does not mean doing nothing. The believer hopes, and repents, and works.', ar: 'وحسن الظن بالله ليس ترك العمل؛ فالمؤمن يرجو ويتوب ويعمل.' },
+      { en: 'So whatever you are facing, think well of your Lord. He knows what is good for you, even when you do not.', ar: 'فمهما كان ما تمر به، أحسن الظن بربك؛ فهو يعلم ما فيه خيرك وأنت لا تعلم.' },
+    ],
+  },
+  {
+    name: 'musa', scene: 'river', reciter: SHATRI, title: 'قصة موسى عليه السلام', sub: 'The story of Moses',
+    lines: [
+      { en: 'Pharaoh ruled with cruelty. He oppressed the Children of Israel, and killed their newborn sons.', ar: 'طغى فرعون في الأرض، واستضعف بني إسرائيل، وكان يذبّح أبناءهم.', src: 'سورة القصص 4' },
+      { en: 'In that time of fear, Moses was born. His mother was afraid for him, so Allah inspired her:', ar: 'وفي زمن الخوف هذا وُلد موسى عليه السلام، فخافت عليه أمه، فألهمها الله:' },
+      { ayahs: [28, 7, 7] },
+      { en: 'She trusted Allah, and gave her baby to the river. The family of Pharaoh themselves picked him up.', ar: 'فوثقت بالله وألقته في اليم، فالتقطه آل فرعون أنفسهم.', src: 'سورة القصص 8' },
+      { en: 'Pharaoh’s wife said: He will be a comfort to me and to you. Do not kill him.', ar: 'وقالت امرأة فرعون: قرة عين لي ولك، لا تقتلوه.', src: 'سورة القصص 9' },
+      { en: 'But the baby would not accept any nurse. His sister was watching from afar, and she said: Shall I show you a family who will care for him?', ar: 'لكن الرضيع لم يقبل أي مرضعة، وكانت أخته تراقبه من بعيد، فدلّتهم على أهل بيت يكفلونه.', src: 'سورة القصص 11–12' },
+      { en: 'And so he came back, to the arms of his own mother.', ar: 'وهكذا عاد إلى حضن أمه.' },
+      { ayahs: [28, 13, 13] },
+      { en: 'The promise of Allah is true, even when every door looks closed.', ar: 'وعد الله حق، ولو بدت الأبواب كلها مغلقة.' },
+      { scene: 'mount', en: 'Moses grew up, and left Egypt for the land of Madyan, where he stayed for years.', ar: 'كبر موسى عليه السلام، وخرج إلى مدين وأقام فيها سنين.', src: 'سورة القصص 22–28' },
+      { scene: 'mount', en: 'Then, travelling with his family, he saw a fire on the side of the mountain. He went to it, and there his Lord called him:', ar: 'ثم سار بأهله، فرأى نارًا من جانب الطور، فلما أتاها ناداه ربه:', src: 'سورة القصص 29–30' },
+      { scene: 'mount', ayahs: [20, 14, 14] },
+      { scene: 'mount', en: 'Allah sent him, with his brother Aaron, to Pharaoh the tyrant. And how were they to speak to him?', ar: 'وأرسله الله مع أخيه هارون إلى فرعون الطاغية. وكيف يخاطبانه؟', src: 'سورة طه 42–43' },
+      { scene: 'mount', ayahs: [20, 44, 44] },
+      { scene: 'shore', en: 'Pharaoh refused. So Moses left by night with his people, and Pharaoh followed them with his army.', ar: 'فأبى فرعون، فخرج موسى بقومه ليلًا، ولحقهم فرعون بجنوده.', src: 'سورة الشعراء 52–60' },
+      { scene: 'shore', en: 'The sea was before them, and the army behind them. His companions cried: We are caught! Moses said:', ar: 'البحر أمامهم والجيش خلفهم. قال أصحابه: إنا لمدركون! فقال موسى:', src: 'سورة الشعراء 61' },
+      { scene: 'shore', ayahs: [26, 62, 62] },
+      { scene: 'parted', en: 'Allah told him to strike the sea with his staff. It split apart, and each side stood like a great mountain.', ar: 'فأوحى الله إليه أن اضرب بعصاك البحر، فانفلق، فكان كل فرق كالجبل العظيم.', src: 'سورة الشعراء 63' },
+      { scene: 'parted', en: 'Allah saved Moses and everyone who was with him, and Pharaoh and his army were drowned.', ar: 'وأنجى الله موسى ومن معه أجمعين، وأغرق فرعون وجنوده.', src: 'سورة الشعراء 65–66' },
+      { scene: 'parted', en: 'When the road ahead looks closed, remember that your Lord is able to open it.', ar: 'فإذا بدا الطريق أمامك مسدودًا، فتذكّر أن ربك قادر على أن يفتحه.' },
+    ],
+  },
+  {
+    name: 'muhammad', scene: 'dunes', reciter: SHURAIM, title: 'سيرة النبي محمد ﷺ', sub: 'The story of Prophet Muhammad ﷺ',
+    lines: [
+      { en: 'More than fourteen centuries ago, in Makkah, Muhammad was born, peace be upon him. He grew up as an orphan, in the care of Allah.', ar: 'قبل أكثر من أربعة عشر قرنًا، وُلد محمد ﷺ في مكة، ونشأ يتيمًا في رعاية الله.' },
+      { ayahs: [93, 6, 8] },
+      { en: 'He herded sheep for the people of Makkah, as every prophet before him had been a shepherd.', ar: 'ورعى الغنم لأهل مكة، وما بعث الله نبيًّا إلا رعى الغنم.', src: 'صحيح البخاري 2262' },
+      { en: 'His people knew his honesty. Before the message, even his opponents had never accused him of lying.', ar: 'وعرفه قومه بالصدق، ولم يتهمه حتى خصومه بالكذب قبل أن يُبعث.', src: 'صحيح البخاري 7' },
+      { scene: 'hira', en: 'He used to go alone to a cave called Hira, to worship. When he was forty years old, the angel Gabriel came to him, and told him to read.', ar: 'وكان يخلو في غار حراء يتعبّد، فلما بلغ الأربعين جاءه جبريل عليه السلام فقال: اقرأ!', src: 'صحيح البخاري 3 و3902' },
+      { scene: 'hira', ayahs: [96, 1, 5] },
+      { scene: 'hira', en: 'He went home trembling. His wife Khadijah comforted him: Allah will never disgrace you. You keep your family ties, you help the weak, and you honour the guest.', ar: 'فرجع يرجف فؤاده، فطمأنته خديجة رضي الله عنها: والله لا يخزيك الله أبدًا؛ إنك تصل الرحم، وتعين الضعيف، وتكرم الضيف.', src: 'بمعناه من صحيح البخاري 3' },
+      { scene: 'hira', en: 'That was the beginning of a message for all people: to worship Allah alone.', ar: 'وكانت تلك بداية رسالة إلى الناس كافة: أن يعبدوا الله وحده.' },
+      { scene: 'dunes', en: 'For thirteen years in Makkah, he called people to worship Allah alone. He was harmed, and he was patient.', ar: 'دعا النبي ﷺ الناس في مكة ثلاث عشرة سنة إلى عبادة الله وحده، وأوذي فصبر.', src: 'صحيح البخاري 3902' },
+      { scene: 'dunes', en: 'On one of his hardest days, the angel of the mountains offered to crush those who had hurt him. He answered:', ar: 'وفي يوم من أشد أيامه عرض عليه ملك الجبال أن يهلك من آذوه، فقال:' },
+      { scene: 'dunes', hadith: 'بَلْ أَرْجُو أَنْ يُخْرِجَ اللَّهُ مِنْ أَصْلاَبِهِمْ مَنْ يَعْبُدُ اللَّهَ وَحْدَهُ لاَ يُشْرِكُ بِهِ شَيْئًا', en: 'No. I hope that Allah will bring from their descendants people who worship Him alone.', src: 'صحيح البخاري 3231' },
+      { scene: 'hira', en: 'Then he was ordered to migrate to Madinah. He hid in a cave with his friend Abu Bakr, who said: If one of them looks down, he will see us! He replied:', ar: 'ثم أُمر بالهجرة إلى المدينة، فاختبأ في الغار مع أبي بكر رضي الله عنه، فقال: لو نظر أحدهم تحت قدميه لأبصرنا! فقال ﷺ:' },
+      { scene: 'hira', hadith: 'مَا ظَنُّكَ يَا أَبَا بَكْرٍ بِاثْنَيْنِ اللَّهُ ثَالِثُهُمَا', en: 'O Abu Bakr, what do you think of two, when Allah is the third of them?', src: 'صحيح البخاري 3653' },
+      { scene: 'palms', en: 'In Madinah he lived among his companions, and taught them faith, justice and mercy.', ar: 'وفي المدينة عاش بين أصحابه، يعلّمهم الإيمان والعدل والرحمة.' },
+      { scene: 'palms', ayahs: [21, 107, 107] },
+      { scene: 'palms', en: 'In his farewell pilgrimage, he declared that people’s lives, property and honour are sacred.', ar: 'وفي حجة الوداع أعلن حرمة الدماء والأموال والأعراض.', src: 'صحيح البخاري 67' },
+      { scene: 'palms', en: 'He passed away at the age of sixty-three, and left us the Quran and his example. He is the last of the prophets.', ar: 'وتوفي وهو ابن ثلاث وستين سنة، وترك لنا القرآن وسنّته، وهو خاتم النبيين.', src: 'صحيح البخاري 3902 · سورة الأحزاب 40' },
+      { scene: 'palms', en: 'May Allah send blessings and peace upon him.', ar: 'اللهم صلِّ وسلّم على نبينا محمد.' },
+    ],
+  },
 ];
 
 const meanings = readRows('edition-en.sahih.json.gz');
@@ -117,10 +183,11 @@ for (const clip of CLIPS) for (const line of clip.lines) {
   line.ref = `${surahName(s)} · ${from === to ? arabic(from) : `${arabic(from)}–${arabic(to)}`}`;
   line.show = all.map(row).join(' ');
   line.en = line.show.replace(/\[|\]/g, '').replace(/ - /g, ', ').replace(/["“”]/g, ''); // for the voice
+  if (clip.reciter) { line.sound = { read: clip.reciter.read, surah: s, from, to }; line.ref += ` · تلاوة: ${clip.reciter.name}`; }
 }
 
 const linesFile = arg('lines'), audio = arg('audio'), only = arg('only'), stills = arg('stills');
-if (linesFile) { writeFileSync(linesFile, JSON.stringify(Object.fromEntries(CLIPS.map((x) => [x.name, x.lines.map((l) => l.en)])), null, 1)); process.exit(0); }
+if (linesFile) { writeFileSync(linesFile, JSON.stringify(Object.fromEntries(CLIPS.map((x) => [x.name, x.lines.map((l) => l.sound ?? l.en)])), null, 1)); process.exit(0); }
 if (!audio) throw new Error('--lines <file> or --audio <dir> is required');
 
 const HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>${BASE_CSS}
@@ -135,12 +202,14 @@ img{width:600px;height:450px;border-radius:26px;box-shadow:0 14px 44px #0007;bor
 .en{font:500 24px/1.45 U;color:#ffffffd9;direction:ltr;text-shadow:0 2px 8px #000b;text-wrap:balance}
 .big .ar{font-size:47px}.big .en{font-size:28px}
 .verse{font:400 50px/1.95 Q;text-shadow:0 2px 6px #000a,0 0 30px #000a;text-wrap:balance}.verse.long{font-size:41px}
+
+.hadith{color:#fbeecb}
 .ref{font:600 23px U;color:#f4dfae}
 </style><canvas id="c" width="${W}" height="${H}"></canvas><div class="shade"></div>
 <div class="head"><span id="t"></span><small id="s"></small></div><div id="body"></div></html>`;
 
 function play() {
-  const { ease } = window, body = document.getElementById('body');
+  const { ease } = window, body = document.getElementById('body'), canvas = document.getElementById('c');
   const add = (parent, tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; parent.append(e); return e; };
   let clip, shown;
   window.load = async (next) => {
@@ -149,15 +218,20 @@ function play() {
     for (const [key, src] of Object.entries(clip.images)) { const i = new Image(); i.src = src; await i.decode(); clip.pictures[key] = i; }
   };
   window.draw = (t) => {
-    window.scene(clip.scene, t, Math.min(1, t / clip.total));
     const n = Math.max(0, clip.lines.findLastIndex((x) => t >= x.at - 0.3)), p = clip.lines[n];
+    const sceneOf = (x) => x?.scene || clip.scene, now = sceneOf(p);
+    window.scene(now, t, Math.min(1, t / clip.total));
+    const next = clip.lines[n + 1], before = clip.lines[n - 1]; // a change of scene passes through black
+    canvas.style.opacity = Math.min(before && sceneOf(before) !== now ? ease((t - p.at + 0.3) / 0.6) : 1, next && sceneOf(next) !== now ? ease((next.at - 0.3 - t) / 0.4) : 1);
     if (p !== shown) {
       shown = p; body.replaceChildren(); body.className = p.img ? 'pic' : 'big';
       if (p.img) body.append(clip.pictures[p.img]);
       if (p.dhikr) add(add(body, 'p', 'dhikr', p.dhikr[0]), 'small', '', p.dhikr[1]);
       if (p.verse) { add(body, 'p', `verse${p.verse.length > 190 ? ' long' : ''}`, p.verse); add(body, 'p', 'ref', p.ref); }
+      if (p.hadith) add(body, 'p', 'verse hadith', `«${p.hadith}»`);
       if (p.ar) add(body, 'p', 'ar', p.ar);
       add(body, 'p', 'en', p.show || p.en);
+      if (p.src) add(body, 'p', 'ref', p.src.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]));
       if (p.verse) body.className = '';
     }
     const last = n === clip.lines.length - 1, until = last ? clip.total : clip.lines[n + 1].at;

@@ -11,6 +11,36 @@ const files = (name) => ({ video: `assets/video/reels/${name}.mp4`, poster: `ass
 export const REELS = Object.freeze([
   // Made for the site: scripts/render_quran_reels.mjs and scripts/render_narrated_reels.mjs.
   {
+    id: 'reel-think-well', cat: 'reminder', ...files('think-well'), seconds: 84, quran: [12, 87, 87],
+    title: { ar: 'حسن الظن بالله', en: 'Thinking well of Allah', es: 'Pensar bien de Allah', fr: 'Avoir une bonne opinion d’Allah' },
+    desc: {
+      ar: '«أنا عند ظن عبدي بي»: رجاء وتوبة وعمل. التلاوة: أبو بكر الشاطري. بالإنجليزية مع ترجمة عربية.',
+      en: '“I am as My servant thinks of Me”: hope, repentance and work. Recitation: Abu Bakr al-Shatri. In English, with Arabic subtitles.',
+      es: '«Yo soy como Mi siervo piensa de Mí»: esperanza, arrepentimiento y obras. Recitación: Abu Bakr al-Shatri. En inglés, con subtítulos en árabe.',
+      fr: '« Je suis tel que Mon serviteur pense de Moi » : espoir, repentir et œuvres. Récitation : Abu Bakr al-Shatri. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-musa', cat: 'lesson', ...files('musa'), seconds: 186, quran: [28, 4, 13],
+    title: { ar: 'قصة موسى عليه السلام', en: 'The story of Moses', es: 'La historia de Moisés', fr: 'L’histoire de Moïse' },
+    desc: {
+      ar: 'من ولادته إلى انفلاق البحر، كما في القرآن الكريم. التلاوة: أبو بكر الشاطري. بالإنجليزية مع ترجمة عربية.',
+      en: 'From his birth to the parting of the sea, as told in the Quran. Recitation: Abu Bakr al-Shatri. In English, with Arabic subtitles.',
+      es: 'De su nacimiento a la apertura del mar, según el Corán. Recitación: Abu Bakr al-Shatri. En inglés, con subtítulos en árabe.',
+      fr: 'De sa naissance à l’ouverture de la mer, selon le Coran. Récitation : Abu Bakr al-Shatri. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
+    id: 'reel-muhammad', cat: 'lesson', ...files('muhammad'), seconds: 134, quran: [21, 107, 107],
+    title: { ar: 'سيرة النبي محمد ﷺ', en: 'The story of Prophet Muhammad ﷺ', es: 'La vida del Profeta Muhammad ﷺ', fr: 'La vie du Prophète Muhammad ﷺ' },
+    desc: {
+      ar: 'من مولده إلى وفاته ﷺ، من القرآن وصحيح البخاري. التلاوة: سعود الشريم. بالإنجليزية مع ترجمة عربية.',
+      en: 'From his birth to his passing, from the Quran and Sahih al-Bukhari. Recitation: Saud al-Shuraim. In English, with Arabic subtitles.',
+      es: 'De su nacimiento a su fallecimiento, según el Corán y Sahih al-Bujari. Recitación: Saud al-Shuraim. En inglés, con subtítulos en árabe.',
+      fr: 'De sa naissance à son décès, selon le Coran et Sahih al-Bukhari. Récitation : Saud al-Shuraim. En anglais, sous-titré en arabe.',
+    },
+  },
+  {
     id: 'reel-hearts-rest', cat: 'recitation', ...files('hearts-rest'), seconds: 16, quran: [13, 28, 28],
     title: { ar: 'طمأنينة القلوب', en: 'Hearts at rest', es: 'Corazones en calma', fr: 'Des cœurs apaisés' },
     desc: {

@@ -43,6 +43,9 @@ SITE_REELS = frozenset(
         "wudu",
         "near",
         "what-is-islam",
+        "think-well",
+        "musa",
+        "muhammad",
     )
 )
 

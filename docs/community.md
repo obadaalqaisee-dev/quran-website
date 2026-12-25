@@ -39,13 +39,17 @@ Titles say only what the video shows. Ayahs are referenced, never typed. A recit
 
 ## Clips made for the site
 
-Ten clips are drawn and rendered by scripts, so they can be corrected and made again:
+Thirteen clips are drawn and rendered by scripts, so they can be corrected and made again:
 
 * `scripts/render_quran_reels.mjs`: `hearts-rest`, `mercy` (Abu Bakr al-Shatri), `ease`, `near` (Mishary Al-Afasy). The ayahs come from
   `backend/app/data`; the recitations from mp3quran.net, which allows any visitor or developer to use its material.
 * `scripts/render_narrated_reels.mjs` with `scripts/narrate_reels.py`: `pray-1`, `pray-2`, `wudu`, `look-at-the-sky`, `within-yourself`,
   `what-is-islam`. English speech by a synthetic voice (Kokoro, Apache-2.0), Arabic subtitles in the picture. The voice reads only English,
   including the Sahih International meaning of the ayahs; it never recites the Quran.
+
+  `think-well`, `musa` (recitation: Abu Bakr al-Shatri) and `muhammad` (Saud al-Shuraim) use the reciter's recording
+  for the ayahs and show the source of each statement: the Quran, or Sahih al-Bukhari by number. The hadith texts were compared with an open copy
+  of the Sahih (github.com/fawazahmed0/hadith-api); dorar.net and sunnah.com refuse automated access. Prophets, angels and companions are never drawn.
 
 The landscapes are drawn by `scripts/reel_studio.mjs`; no third-party pictures or music are used.
 
