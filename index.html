@@ -122,6 +122,8 @@
   <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
   <link rel="modulepreload" href="assets/js/data/translations-reels.js">
   <link rel="modulepreload" href="assets/js/data/translations.js">
+  <link rel="modulepreload" href="assets/js/features/consent.js">
+  <link rel="modulepreload" href="assets/js/data/translations-privacy.js">
   <link rel="modulepreload" href="assets/js/features/adhkar.js">
   <link rel="modulepreload" href="assets/js/features/assistant-loader.js">
   <link rel="modulepreload" href="assets/js/features/ayah-card.js">
@@ -1314,8 +1316,42 @@
             <button class="btn btn-soft btn-small" type="button" id="setNotifyBtn" data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
             <p class="small muted" data-i18n="settings_notify_note">تصل التنبيهات ما دام الموقع مفتوحًا في المتصفح أو مثبتًا كتطبيق ونشطًا.</p>
           </fieldset>
+          <p><a class="btn btn-soft btn-small" href="#/privacy" data-i18n="pv_title">الخصوصية</a></p>
         </div>
       </dialog>
+      </div>
+    </section>
+
+    <!-- ================= Page: privacy (features/consent.js; linked from the footer, the settings and the notice) ================= -->
+    <section class="page" id="page-privacy" data-page="privacy" data-i18n-aria-label="pv_title" aria-label="الخصوصية" hidden>
+      <header class="page-header container">
+        <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#shield"/></svg> <span data-i18n="pv_title">الخصوصية</span></h2>
+        <p class="page-sub" data-i18n="pv_sub">ما الذي يُحفظ، وأين، ومع من يتواصل الموقع.</p>
+      </header>
+      <div class="container privacy-grid">
+        <section class="card privacy-card">
+          <h3 data-i18n="pv_h_stats">إحصاء الزيارات</h3>
+          <p data-i18n="pv_stats">إذا سمحت بذلك، يسجل Google Analytics الصفحات المفتوحة ونوع الجهاز والمنطقة التقريبية، ويضع ملفات تعريف (cookies) باسم ‎_ga‎. إن لم تسمح فلا يُحمَّل شيء منه، ويمكنك تغيير رأيك هنا في أي وقت.</p>
+          <p id="privacyState" class="privacy-state" role="status">إحصاء الزيارات متوقف.</p>
+          <p><button class="btn btn-soft btn-small" type="button" id="privacyYes" data-i18n="pv_turn_on">اسمح بالإحصاء</button>
+            <button class="btn btn-soft btn-small" type="button" id="privacyNo" data-i18n="pv_turn_off" hidden>أوقف الإحصاء</button></p>
+        </section>
+        <section class="card privacy-card">
+          <h3 data-i18n="pv_h_device">على جهازك</h3>
+          <p data-i18n="pv_device">لا توجد حسابات. تقدمك وملاحظاتك ومفضلتك وإعداداتك وما تضيفه في «نفحات» محفوظ في متصفحك فقط، ولا يصل إلينا. لحذفه كله احذف بيانات الموقع من إعدادات المتصفح.</p>
+        </section>
+        <section class="card privacy-card">
+          <h3 data-i18n="pv_h_location">موقعك الجغرافي</h3>
+          <p data-i18n="pv_location">لا يُطلب إلا إذا ضغطت زر تحديد الموقع. تُحسب المواقيت على جهازك، وتُرسل الإحداثيات مقرّبة إلى نحو 1 كم إلى aladhan.com للمقارنة فقط.</p>
+        </section>
+        <section class="card privacy-card">
+          <h3 data-i18n="pv_h_voice">صوتك في التسميع</h3>
+          <p data-i18n="pv_voice">الموقع لا يسجل صوتك ولا يحفظه. تحويل الكلام إلى نص يقوم به متصفحك، وبعض المتصفحات (مثل Chrome) ترسل الصوت إلى خدمة الشركة المطوّرة لها.</p>
+        </section>
+        <section class="card privacy-card">
+          <h3 data-i18n="pv_h_services">خدمات يتصل بها متصفحك</h3>
+          <p data-i18n="pv_services">ليعمل الموقع يطلب متصفحك الملفات من: GitHub (استضافة الموقع)، وalquran.cloud (نص القرآن والتفسير)، وmp3quran.net وislamic.network (التلاوات)، وYouTube (صورة درس). وترى كل خدمة منها عنوان شبكتك كأي موقع تزوره.</p>
+        </section>
       </div>
     </section>
   </main>
@@ -1334,11 +1370,21 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.312h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
         </a>
       </div>
+      <p><a class="footer-link" href="#/privacy" data-i18n="pv_title">الخصوصية</a></p>
       <p data-i18n="footer_rights">© 2026 جميع الحقوق محفوظة</p>
     </div>
   </footer>
     </div>
   </div>
+
+  <!-- Asked once, before any visit statistics (features/consent.js) -->
+  <section id="consentBanner" class="consent" data-i18n-aria-label="pv_region" aria-label="إحصاء الزيارات" hidden>
+    <p><span data-i18n="pv_banner">هل تسمح بإحصاء الزيارات عبر Google Analytics؟ يساعدنا على تحسين الموقع، والموقع يعمل كاملًا دونه.</span> <a href="#/privacy" data-i18n="pv_more">التفاصيل</a></p>
+    <div class="consent-actions">
+      <button class="btn btn-soft btn-small" type="button" id="consentNo" data-i18n="pv_no">لا أسمح</button>
+      <button class="btn btn-soft btn-small" type="button" id="consentYes" data-i18n="pv_yes">أسمح</button>
+    </div>
+  </section>
 
   <!-- ================= Global Quran player (always visible; features/global-player.js) =================
        The original mini player's controls (miniPrev, miniPlay, miniNext, miniTitle, miniReciter, miniProgress) are kept

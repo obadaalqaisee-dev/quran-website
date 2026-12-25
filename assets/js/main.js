@@ -5,6 +5,7 @@ import { initialLanguage, onLanguageChange, setLanguage } from './core/i18n.js';
 import { loadLessonTexts } from './core/lesson-texts.js';
 import { initIcons } from './core/icons.js';
 import { initDialogs, openDialog } from './core/modal.js';
+import { initConsent } from './features/consent.js';
 import { initAdhkar } from './features/adhkar.js';
 import { initDashboard, refreshDashboard } from './features/dashboard.js';
 import { initAyahSearch } from './features/ayah-search.js';
@@ -187,6 +188,7 @@ async function boot() {
   registerRouteAction('reminders', () => showJourney('reminders'));
   safely('trackAudio', () => trackAudio(document.getElementById('audioPlayer'), () => document.getElementById('reciterSelect').value));
   safely('trackAudio', () => trackAudio(document.getElementById('ayahPlayer'), () => 'ayah'));
+  safely('initConsent', () => initConsent());
   welcome();
   initRouter(); // shows the page in the address (direct links, refresh, back/forward)
   registerServiceWorker();

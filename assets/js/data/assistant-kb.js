@@ -499,8 +499,8 @@ export const SITE_KB = [
       'In “My account”, “Reset data” deletes your profile, wird and favourites. To delete everything (memorisation, notes, progress), clear the site’s data in your browser settings. Saving a backup first is a good idea.'], { route: 'profile' }),
   e('st-saved-where', 'settings', 'settings', ['اين تحفظ بياناتي', 'خصوصيه', 'هل ترسل بياناتي', 'privacy', 'where is my data', 'data stored'],
     ['أين تُحفظ بياناتي؟ هل تُرسل إلى أحد؟', 'Where is my data stored? Is it sent anywhere?'],
-    ['تقدمك وملاحظاتك وإعداداتك محفوظة في متصفحك على هذا الجهاز فقط (localStorage)، ولا تُرسل إلى خادم. يستعمل الموقع Google Analytics لإحصاء الزيارات العامة، كما في الإصدار الأصلي.',
-      'Your progress, notes and settings are stored only in your browser on this device (localStorage) and are not sent to a server. The site uses Google Analytics for general visit statistics, as the original did.']),
+    ['تقدمك وملاحظاتك وإعداداتك محفوظة في متصفحك على هذا الجهاز فقط (localStorage)، ولا تُرسل إلى خادم. ولا يعمل إحصاء الزيارات (Google Analytics) إلا إذا سمحت به، والتفاصيل في صفحة «الخصوصية» أسفل الموقع.',
+      'Your progress, notes and settings are stored only in your browser on this device (localStorage) and are not sent to a server. Visit statistics (Google Analytics) run only if you allow them; see “Privacy” at the bottom of the site.']),
 
   // ------------------------------------------------------------------------------------------ offline & PWA
   e('of-install', 'offline', 'site', ['تثبيت', 'تطبيق', 'ثبت الموقع', 'الشاشه الرئيسيه', 'install', 'app', 'add to home screen', 'instalar', 'installer'],

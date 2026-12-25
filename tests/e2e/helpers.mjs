@@ -111,6 +111,9 @@ export function defaultTimings(now = new Date()) {
  * options.timings() → prayer timings object.
  */
 export async function mockUpstream(context, options = {}) {
+  // The visit-statistics notice is answered (its own test passes { consent: null }).
+  const consent = options.consent === undefined ? 'no' : options.consent;
+  if (consent) await context.addInitScript((v) => { try { if (localStorage.getItem('analyticsConsent') === null) localStorage.setItem('analyticsConsent', v); } catch { /* no storage */ } }, consent);
   const calls = [];
   const json = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body), headers: { 'Access-Control-Allow-Origin': '*' } });
 

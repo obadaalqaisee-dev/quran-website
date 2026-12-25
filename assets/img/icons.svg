@@ -80,6 +80,7 @@
   <symbol id="kaaba" viewBox="0 0 24 24"><path d="M4 7.5L12 4l8 3.5v10L12 21l-8-3.5z"/><path d="M4 11l8 3.5 8-3.5M12 11v10M4 7.5l8 3.5 8-3.5"/></symbol>
   <symbol id="clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M8.5 10.5h7M8.5 14h7M8.5 17.5h4"/></symbol>
   <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.4c0 4.4-2.9 7.7-7 9.6-4.1-1.9-7-5.2-7-9.6V5.8z"/><path d="M8.8 12l2.3 2.3 4.2-4.5"/></symbol>
   <symbol id="film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
   <symbol id="sunrise" viewBox="0 0 24 24"><path d="M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5V7M9.8 5.5L12 3.3l2.2 2.2M4 10.5l1.7 1.2M20 10.5l-1.7 1.2"/></symbol>
   <symbol id="sunset" viewBox="0 0 24 24"><path d="M3 18.5h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.3v3.5M9.8 5L12 7.2 14.2 5M4 10.5l1.7 1.2M20 10.5l-1.7 1.2"/></symbol>
