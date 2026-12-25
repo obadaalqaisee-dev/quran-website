@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v6.4.0';
+const VERSION = 'v6.5.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -39,7 +39,7 @@ const SHELL_FILES = [
   'assets/img/wudu/mouth.svg', 'assets/img/wudu/nose.svg', 'assets/img/wudu/face.svg', 'assets/img/wudu/arm-right.svg', 'assets/img/wudu/arm-left.svg', 'assets/img/wudu/head.svg', 'assets/img/wudu/ears.svg',
   'assets/img/wudu/foot-right.svg', 'assets/img/wudu/foot-left.svg', 'assets/img/wudu/dhikr.svg', 'assets/js/core/icons.js', 'assets/js/core/art.js', 'assets/js/data/lesson-steps.js', 'assets/js/data/lesson-i18n.js', 'assets/js/data/journey-i18n.js', 'assets/img/star8.svg',
   'assets/js/core/prayer-places.js', 'assets/vendor/tz-lookup.js', 'assets/data/zone-countries.json', 'assets/data/zone-borders.json',
-  'assets/js/core/assistant.js', 'assets/js/features/assistant.js', 'assets/js/data/translations-assistant.js',
+  'assets/js/core/assistant.js', 'assets/js/features/assistant.js', 'assets/js/features/assistant-loader.js', 'assets/js/core/lesson-texts.js', 'assets/js/data/translations-assistant.js',
   'assets/js/core/backup.js', 'assets/js/core/challenge.js', 'assets/js/core/insights.js', 'assets/js/core/listening-log.js',
   'assets/js/core/notes.js', 'assets/js/features/backup-panel.js', 'assets/js/features/insights.js', 'assets/js/features/notes.js',
   'assets/js/core/routes.js', 'assets/js/core/router.js', 'assets/js/core/conversation.js', 'assets/js/core/journey.js', 'assets/js/core/reminders.js', 'assets/js/features/sidebar.js', 'assets/js/features/home.js', 'assets/js/features/journey.js', 'assets/js/data/assistant-kb.js', 'assets/js/data/islamic-kb.js', 'assets/js/data/journey-paths.js', 'assets/js/data/translations-platform.js',

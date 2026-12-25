@@ -366,6 +366,7 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
     const { page } = s;
     await page.click('#assistantFab');
     await page.waitForSelector('#assistantModal[open]');
+    await page.waitForSelector('#assistantSuggestions .chip-btn'); // loaded when it is first opened
     assert.match(await page.textContent('#assistantLog'), /اسألني كيف تستخدم أي ميزة/);
     assert.match(await page.textContent('#assistantLog'), /لست مفتيًا/);
     assert.equal(await page.locator('#assistantSuggestions .chip-btn').count(), 8);

@@ -12,7 +12,7 @@ import { onLanguageChange, t } from '../core/i18n.js';
 import { KEYS, getString, setString } from '../core/storage.js';
 import {
   audioElement, currentReciterSlug, onPlayerChange, onRecentChange, playWith, playerSnapshot, recentlyPlayed,
-  reciterBySlug, reciterLabel, reciterOptions, selectSurah, selectedSurah, setReciter, statusText, toggleLoop, togglePlayback,
+  reciterBySlug, reciterLabel, reciterOptions, retryPlayback, selectSurah, selectedSurah, setReciter, statusText, toggleLoop, togglePlayback,
 } from './player.js';
 import { arabicSurahName, createSurahPicker, latinSurahName } from './surah-picker.js';
 
@@ -161,7 +161,7 @@ export function initGlobalPlayer() {
   }
   el.homePlay?.addEventListener('click', togglePlayback);
   el.repeat.addEventListener('click', toggleLoop);
-  el.retry.addEventListener('click', () => selectSurah(selectedSurah()));
+  el.retry.addEventListener('click', retryPlayback);
 
   // Seek
   el.seek.addEventListener('input', () => {

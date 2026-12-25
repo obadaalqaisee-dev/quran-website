@@ -7,7 +7,7 @@ import { getLang, onLanguageChange, t } from '../core/i18n.js';
 import { onDialogOpen, openDialog, registerDialogAlias } from '../core/modal.js';
 import { toast } from '../core/toast.js';
 import { ADHKAR } from '../data/adhkar.js';
-import { dhikrMeaning } from '../data/lesson-i18n.js';
+import { dhikrMeaning, onLessonTexts } from '../core/lesson-texts.js';
 import { getToday, setWird } from './wird.js';
 
 const state = { type: 'morning', counts: [] };
@@ -89,5 +89,6 @@ export function initAdhkar() {
   onDialogOpen('adhkarModal', () => select('morning'));
   registerDialogAlias('rosaryModal', openTasbeeh);
   onLanguageChange(render);
+  onLessonTexts(render);
   select('morning');
 }

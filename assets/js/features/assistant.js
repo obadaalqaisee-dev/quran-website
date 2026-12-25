@@ -18,7 +18,7 @@ import { asksForRuling, buildKnowledge, excerpt, matchHelp, needsHelpNow, search
 import { buildIndex, respond } from '../core/conversation.js';
 import { h } from '../core/dom.js';
 import { getLang, onLanguageChange, t } from '../core/i18n.js';
-import { closeDialog, onDialogOpen, openDialog } from '../core/modal.js';
+import { closeDialog } from '../core/modal.js';
 import { surahName } from '../core/quran.js';
 import { ACADEMY_LESSONS } from '../data/academy.js';
 import { ADHKAR } from '../data/adhkar.js';
@@ -304,12 +304,8 @@ export function answer(question) {
   showReply(parts);
 }
 
-/** Ask a question from elsewhere in the site (e.g. a Quran Journey step): open the assistant and answer it. */
-export function askAssistant(question) {
-  openDialog('assistantModal');
-  if (!el.log.children.length) renderIntro();
-  answer(question);
-}
+/** The welcome message and suggestions, when the assistant opens. The form is in features/assistant-loader.js. */
+export function showIntro() { if (!el.log.querySelector('.asst-msg')) renderIntro(); }
 
 function renderIntro() {
   context = null;
@@ -331,14 +327,5 @@ export function initAssistant(handlers) {
     suggestions: document.getElementById('assistantSuggestions'),
     suggestWrap: document.querySelector('#assistantModal .asst-suggest'),
   });
-  if (!el.log) return;
-  el.form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = el.input.value;
-    el.input.value = '';
-    answer(q);
-    el.input.focus();
-  });
-  onDialogOpen('assistantModal', () => { if (!el.log.children.length) renderIntro(); });
   onLanguageChange(renderIntro);
 }

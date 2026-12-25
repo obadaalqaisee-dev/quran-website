@@ -260,6 +260,7 @@ export function playAyah(index, { audio = true } = {}) {
   const span = document.getElementById(`ayah-${index}`);
   if (!ayah || !span) return;
   state.active = index;
+  el.audioError.hidden = true;
   showPage(pageOf(state.surah, ayah.numberInSurah)); // the page turns with the recitation
   for (const s of el.text.querySelectorAll('.active-ayah')) s.classList.remove('active-ayah');
   span.classList.add('active-ayah');
@@ -268,7 +269,7 @@ export function playAyah(index, { audio = true } = {}) {
     pauseSurah();
     el.ayahAudio.src = AYAH_AUDIO(ayah.id);
     el.ayahAudio.loop = el.loopCheck.checked && !state.range;
-    el.ayahAudio.play().catch(() => {});
+    playAudio();
   }
 
   span.after(el.details); // show tafsir and translation right under the ayah (original behaviour)
@@ -279,6 +280,22 @@ export function playAyah(index, { audio = true } = {}) {
   loadDetails();
   renderPosition(index);
   scrollIntoViewSmart(span, 'center');
+}
+
+/** Play the ayah's sound; when it cannot be loaded, say so under the ayah with a button to try again. */
+function playAudio() {
+  el.audioError.hidden = true;
+  el.ayahAudio.play().catch((err) => { if (err?.name === 'NotSupportedError') audioFailed(); }); // other reasons: paused, or replaced by the next ayah
+}
+function audioFailed() {
+  if (state.active === null || !el.ayahAudio.getAttribute('src')) return;
+  el.audioError.hidden = false;
+}
+function retryAudio() {
+  const from = el.ayahAudio.currentTime || 0;
+  el.ayahAudio.load();
+  if (from) el.ayahAudio.addEventListener('loadedmetadata', () => { el.ayahAudio.currentTime = from; }, { once: true });
+  playAudio();
 }
 
 function resetBookmarkButton() {
@@ -347,15 +364,24 @@ function observeAyahs() {
   const timers = new Map();
   state.observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      const id = Number(entry.target.dataset.id);
+      const span = entry.target.closest('.ayah-span');
+      const id = Number(span.dataset.id);
+      // An ayah taller than the screen can never be 60% visible: it counts when its end (the ayah number) is on screen.
+      if (entry.target === span && entry.isIntersecting && entry.intersectionRatio < 0.6) {
+        const view = entry.rootBounds?.height ?? window.innerHeight;
+        if (entry.boundingClientRect.height * 0.6 > view) { state.observer?.unobserve(span); state.observer?.observe(span.querySelector('.ayah-number')); }
+        else { clearTimeout(timers.get(id)); timers.delete(id); }
+        continue;
+      }
       if (entry.isIntersecting) {
+        clearTimeout(timers.get(id));
         // Count an ayah once it has stayed (mostly) visible for a second, not while scrolling past.
         timers.set(id, setTimeout(() => { state.pending.add(id); scheduleFlush(); state.observer?.unobserve(entry.target); }, 1000));
       } else {
         clearTimeout(timers.get(id));
       }
     }
-  }, { threshold: 0.6 });
+  }, { threshold: [0, 0.6] });
   for (const span of el.text.querySelectorAll('.ayah-span')) state.observer.observe(span);
 }
 
@@ -425,6 +451,7 @@ export function initReader({ onBookmark }) {
     translation: document.getElementById('translationText'),
     bookmark: document.getElementById('saveBookmarkBtn'),
     ayahAudio: document.getElementById('ayahPlayer'),
+    audioError: document.getElementById('ayahAudioError'),
     loopCheck: document.getElementById('ayahLoopCheck'),
     autoNext: document.getElementById('ayahAutoNext'),
     theme: document.getElementById('readingTheme'),
@@ -464,6 +491,9 @@ export function initReader({ onBookmark }) {
   el.loopCheck.addEventListener('change', () => { el.ayahAudio.loop = el.loopCheck.checked && !state.range; });
   el.ayahAudio.addEventListener('play', pauseSurah);
   el.ayahAudio.addEventListener('ended', onAyahEnded);
+  el.ayahAudio.addEventListener('error', audioFailed);
+  el.ayahAudio.addEventListener('playing', () => { el.audioError.hidden = true; });
+  document.getElementById('ayahAudioRetry').addEventListener('click', retryAudio);
   el.bookmark.addEventListener('click', saveBookmark);
 
   const saved = Number(getJSON(KEYS.fontScale, NaN));

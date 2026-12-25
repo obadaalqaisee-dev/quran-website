@@ -70,6 +70,7 @@ export function initTour() {
   for (const one of media) one.addEventListener('play', () => { for (const other of media) if (other !== one && [one, other].some((m) => m === el.video || m === el.home)) other.pause(); });
   onRouteChange((r) => {
     if (r.page !== 'tour') el.video.pause();
+    else if (!el.video.poster) el.video.poster = el.video.dataset.poster; // fetched only when the page is opened
     if (r.page !== 'home') el.home.pause();
   });
   onLanguageChange(() => { renderChapters(); if (!chosen) showSubtitles(defaultSubtitles()); });

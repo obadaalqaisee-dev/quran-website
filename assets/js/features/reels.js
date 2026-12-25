@@ -28,6 +28,8 @@ let muted = false; // the visitor's choice, kept while moving between clips
 let forcedMute = false; // the browser refused to start with sound: the next tap turns it on
 let connected = null; // promise of the first connection
 let observer = null;
+let posters = null; // the clips' pictures, fetched as they come near
+let strip = null; // the same for the home page's strip
 let commentsItem = null;
 let objectUrls = [];
 
@@ -116,7 +118,7 @@ function buildVideo(item, frame) {
   const title = titleOf(item);
   const video = h('video', { class: 'reel-video', playsInline: true, loop: true, preload: 'none', muted: muted || forcedMute, attrs: { 'aria-label': title, playsinline: true } });
   if (item.poster) {
-    video.poster = item.poster;
+    video.dataset.poster = item.poster; // fetched when the slide comes near (render)
     frame.append(h('img', { class: 'reel-backdrop', src: item.poster, alt: '', loading: 'lazy', decoding: 'async' }));
   }
   const status = h('p', { class: 'reel-status', attrs: { role: 'status' } });
@@ -212,6 +214,7 @@ function endSlide(count) {
 /** Rebuild the slides; `keep` is the id of the clip that stays on screen. */
 function render({ keep = current?.dataset.id } = {}) {
   observer?.disconnect();
+  posters?.disconnect();
   pauseAll();
   objectUrls.forEach((url) => URL.revokeObjectURL(url));
   objectUrls = [];
@@ -226,7 +229,15 @@ function render({ keep = current?.dataset.id } = {}) {
       else $('video', entry.target)?.pause();
     }
   }, { root: el.feed, threshold: 0.6 });
+  posters = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.poster = target.dataset.poster;
+      posters.unobserve(target);
+    }
+  }, { root: el.feed, rootMargin: '120% 0px' });
   for (const slide of $$('.reel', el.feed)) observer.observe(slide);
+  for (const video of $$('video[data-poster]', el.feed)) posters.observe(video);
 }
 
 function refresh(item) {
@@ -432,9 +443,20 @@ async function loadReview() {
 
 // ------------------------------------------------------------------ home strip, filters, start
 function renderHome() {
+  strip?.disconnect();
   el.home?.replaceChildren(...REELS.map((r) => h('li', {}, h('a', { class: 'home-reel', href: `#/reels/${r.id}` },
-    h('img', { src: r.poster, alt: '', loading: 'lazy', decoding: 'async', width: 180, height: 240 }),
+    h('img', { dataset: { src: r.poster }, alt: '', loading: 'lazy', decoding: 'async', width: 180, height: 240 }),
     h('span', { class: 'home-reel-title', text: r.title[getLang()] })))));
+  if (!el.home) return;
+  // Only the pictures in view (and the next ones) are fetched; «lazy» alone also fetches the far end of the strip.
+  strip = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.src = target.dataset.src;
+      strip.unobserve(target);
+    }
+  }, { root: el.home, rootMargin: '0px 320px' });
+  for (const img of $$('img', el.home)) strip.observe(img);
 }
 
 function renderFilters() {

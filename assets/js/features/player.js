@@ -15,6 +15,8 @@ import { RECITERS } from '../data/reciters.js';
 
 const LOCAL_FATIHA = 'Quran.mp3'; // Al-Fatihah, Abu Bakr Al-Shatri (shipped with the original site)
 
+const FAILED = ['player_failed', 'player_interrupted'];
+
 const el = {};
 const state = { surah: 0, loaded: false, loop: false, status: null, attempt: 0, urls: [], token: 0, queue: [], sleepTimer: 0, sleepEnd: 0, sleepAtEnd: false };
 
@@ -51,7 +53,7 @@ export function playerSnapshot() {
     surah: selectedSurah(), loaded: state.loaded, playing: isPlaying(), loop: state.loop,
     reciter: currentReciterSlug(), status: state.status?.key ?? null,
     loading: ['player_loading', 'player_fallback'].includes(state.status?.key),
-    failed: state.status?.key === 'player_failed',
+    failed: FAILED.includes(state.status?.key),
   };
 }
 export const statusText = () => (el.subtitle ? el.subtitle.textContent : '');
@@ -74,8 +76,16 @@ export function selectSurah(number, { play = true } = {}) {
   setStatus('gp_ready');
 }
 
+/** After an interruption: continue the same recitation where it stopped; after any other failure: start again. */
+export function retryPlayback() {
+  const from = state.interruptedAt;
+  playSurah(selectedSurah(), { scroll: false });
+  if (from > 1) el.audio.addEventListener('loadedmetadata', () => { el.audio.currentTime = from; }, { once: true });
+}
+
 /** Play / pause the selected surah (loads it first when it is only cued). */
 export function togglePlayback() {
+  if (FAILED.includes(state.status?.key)) { retryPlayback(); return; }
   if (!state.loaded) { playSurah(selectedSurah(), { scroll: false }); return; }
   if (el.audio.paused || el.audio.ended) el.audio.play().catch(() => setStatus('player_tap_play'));
   else el.audio.pause();
@@ -96,7 +106,7 @@ function renderStatus() {
   const vars = { ...state.status.vars };
   if (state.status.key === 'player_now') vars.reciter = reciterLabel(currentReciter());
   el.subtitle.textContent = t(state.status.key, vars);
-  el.retry.hidden = state.status.key !== 'player_failed';
+  el.retry.hidden = !FAILED.includes(state.status.key);
   const playable = /^https:\/\//.test(el.audio.currentSrc || el.audio.src) && state.status.key === 'player_now';
   el.download.hidden = !playable;
   if (playable) el.download.href = el.audio.currentSrc || el.audio.src;
@@ -124,7 +134,7 @@ function renderTitles() {
 }
 
 function updateMediaSession() {
-  if (!('mediaSession' in navigator) || !state.surah) return;
+  if (!('mediaSession' in navigator) || !state.surah || !state.loaded) return; // nothing plays yet: its pictures are not fetched
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: surahName(state.surah),
@@ -178,6 +188,7 @@ export async function playSurah(number, { scroll = true } = {}) {
   state.loaded = true;
   rememberRecent(n);
   state.attempt = 0;
+  state.interruptedAt = 0;
   document.getElementById('ayahPlayer')?.pause();
   renderTitles();
   setStatus('player_loading');
@@ -309,7 +320,7 @@ export function initPlayer() {
     queueList: document.getElementById('queueList'),
     queueEmpty: document.getElementById('queueEmpty'),
   });
-  el.retry.addEventListener('click', () => playSurah(selectedSurah(), { scroll: false }));
+  el.retry.addEventListener('click', retryPlayback);
   el.sleep.addEventListener('change', () => setSleep(el.sleep.value));
   document.getElementById('queueAdd').addEventListener('click', () => { enqueue(Number(el.queueSelect.value)); el.queueSelect.value = ''; });
   populateQueueSelect();
@@ -332,6 +343,13 @@ export function initPlayer() {
   document.getElementById('miniNext').addEventListener('click', nextSurah);
   el.miniPlay.addEventListener('click', togglePlayback);
 
+  // The connection drops while a surah plays. Errors while a link is being tried are handled by tryPlay().
+  el.audio.addEventListener('error', () => {
+    if (!state.loaded || !['player_now', 'player_local_fatiha', 'player_tap_play'].includes(state.status?.key)) return;
+    state.interruptedAt = el.audio.currentTime || 0;
+    setStatus('player_interrupted');
+    renderMiniState();
+  });
   el.audio.addEventListener('ended', () => {
     if (state.loop) return;
     if (state.sleepAtEnd) { cancelSleep(); setStatus('player_sleep_done'); return; } // sleep timer: "end of this surah"
