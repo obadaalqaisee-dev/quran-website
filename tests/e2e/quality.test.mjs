@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 
 import { REPO, chromium, autoReveal, collectErrors, mockUpstream, startPagesServer } from './helpers.mjs';
@@ -187,12 +187,20 @@ describe('static security and SEO checks', () => {
     assert.doesNotMatch(html, /javascript:/i);
   });
 
-  test('every JS module is preloaded and precached by the service worker', () => {
+  test('the modules of the first screen are preloaded, no others; every module is precached by the service worker', () => {
     const walk = (dir) => readdirSync(join(REPO, dir), { withFileTypes: true })
       .flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
     const modules = walk('assets/js').filter((f) => f.endsWith('.js') && !f.endsWith('analytics.js')).sort();
     const preloaded = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map((m) => m[1]).sort();
-    assert.deepEqual(preloaded, modules);
+    const needed = new Set();
+    const visit = (file) => {
+      if (needed.has(file)) return;
+      needed.add(file);
+      for (const [, path] of readFileSync(join(REPO, file), 'utf8').matchAll(/^(?:import|export)\b[^;]*?from '([^']+)'/gm)) visit(join(dirname(file), path));
+    };
+    visit('assets/js/main.js');
+    assert.deepEqual(preloaded, [...needed].sort());
+    for (const lazy of ['assets/js/data/assistant-kb.js', 'assets/js/data/lesson-i18n.js']) assert.ok(!needed.has(lazy), `${lazy} waits until it is needed`);
     const sw = readFileSync(join(REPO, 'sw.js'), 'utf8');
     for (const f of [...modules, 'assets/js/analytics.js', 'assets/css/main.css', 'index.html']) assert.ok(sw.includes(`'${f}'`), `sw.js precaches ${f}`);
   });

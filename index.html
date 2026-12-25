@@ -71,19 +71,17 @@
 })();
   </script>
   <!-- Fetch the whole module graph in parallel instead of import by import. -->
-  <link rel="modulepreload" href="assets/js/about.js">
   <link rel="modulepreload" href="assets/js/core/api.js">
   <link rel="modulepreload" href="assets/js/core/arabic.js">
   <link rel="modulepreload" href="assets/js/core/art.js">
-  <link rel="modulepreload" href="assets/js/core/assistant.js">
   <link rel="modulepreload" href="assets/js/core/backup.js">
   <link rel="modulepreload" href="assets/js/core/challenge.js">
-  <link rel="modulepreload" href="assets/js/core/conversation.js">
   <link rel="modulepreload" href="assets/js/core/dom.js">
   <link rel="modulepreload" href="assets/js/core/i18n.js">
   <link rel="modulepreload" href="assets/js/core/icons.js">
   <link rel="modulepreload" href="assets/js/core/insights.js">
   <link rel="modulepreload" href="assets/js/core/journey.js">
+  <link rel="modulepreload" href="assets/js/core/lesson-texts.js">
   <link rel="modulepreload" href="assets/js/core/listening-log.js">
   <link rel="modulepreload" href="assets/js/core/memorization-store.js">
   <link rel="modulepreload" href="assets/js/core/mic.js">
@@ -104,20 +102,12 @@
   <link rel="modulepreload" href="assets/js/core/speech.js">
   <link rel="modulepreload" href="assets/js/core/storage.js">
   <link rel="modulepreload" href="assets/js/core/toast.js">
-  <link rel="modulepreload" href="assets/js/data/about-media.js">
   <link rel="modulepreload" href="assets/js/data/academy.js">
   <link rel="modulepreload" href="assets/js/data/adhkar.js">
-  <link rel="modulepreload" href="assets/js/data/assistant-kb-es.js">
-  <link rel="modulepreload" href="assets/js/data/assistant-kb-fr.js">
-  <link rel="modulepreload" href="assets/js/data/assistant-kb-i18n.js">
-  <link rel="modulepreload" href="assets/js/data/assistant-kb.js">
-  <link rel="modulepreload" href="assets/js/data/islamic-kb.js">
   <link rel="modulepreload" href="assets/js/data/journey-i18n.js">
   <link rel="modulepreload" href="assets/js/data/journey-paths.js">
-  <link rel="modulepreload" href="assets/js/data/lesson-i18n.js">
   <link rel="modulepreload" href="assets/js/data/lesson-steps.js">
   <link rel="modulepreload" href="assets/js/data/prayer-lessons.js">
-  <link rel="modulepreload" href="assets/js/data/prayer-quiz-i18n.js">
   <link rel="modulepreload" href="assets/js/data/quran-index.js">
   <link rel="modulepreload" href="assets/js/data/reciters.js">
   <link rel="modulepreload" href="assets/js/data/reels.js">
@@ -133,7 +123,7 @@
   <link rel="modulepreload" href="assets/js/data/translations-reels.js">
   <link rel="modulepreload" href="assets/js/data/translations.js">
   <link rel="modulepreload" href="assets/js/features/adhkar.js">
-  <link rel="modulepreload" href="assets/js/features/assistant.js">
+  <link rel="modulepreload" href="assets/js/features/assistant-loader.js">
   <link rel="modulepreload" href="assets/js/features/ayah-card.js">
   <link rel="modulepreload" href="assets/js/features/ayah-search.js">
   <link rel="modulepreload" href="assets/js/features/backup-panel.js">
@@ -474,7 +464,7 @@
         <p class="page-sub" data-i18n="tour_sub">جولة كاملة في الموقع بالصوت الإنجليزي، مع ترجمة عربية وإسبانية.</p>
       </header>
       <div class="container">
-        <video id="tourVideo" class="tour-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/video/tour/poster.webp" data-i18n-aria-label="tour_title" aria-label="شرح الموقع بالفيديو">
+        <video id="tourVideo" class="tour-video" controls playsinline preload="none" width="1920" height="1080" data-poster="assets/video/tour/poster.webp" data-i18n-aria-label="tour_title" aria-label="شرح الموقع بالفيديو">
           <source src="assets/video/tour/tour.mp4" type="video/mp4">
           <track kind="subtitles" src="assets/video/tour/ar.vtt" srclang="ar" label="العربية">
           <track kind="subtitles" src="assets/video/tour/es.vtt" srclang="es" label="Español">
@@ -651,6 +641,7 @@
 
           <aside id="ayahDetailsBox" class="ayah-details" hidden aria-live="polite">
             <h4 id="detailsAyahNumber" dir="auto">الآية</h4>
+            <p id="ayahAudioError" class="error-state" role="alert" hidden><span data-i18n="reader_audio_failed">تعذّر تشغيل صوت الآية. تحقق من اتصالك.</span> <button class="btn btn-soft btn-small" type="button" id="ayahAudioRetry" data-i18n="btn_retry">إعادة المحاولة</button></p>
             <div class="tafsir-section" id="tafsirWrapper" lang="ar" dir="rtl">
               <strong data-i18n="tafsir_label" dir="auto">التفسير الميسر:</strong>
               <p id="tafsirText">جاري جلب التفسير...</p>

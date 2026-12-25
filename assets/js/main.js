@@ -2,6 +2,7 @@
 // so the Content Security Policy can forbid inline scripts.
 
 import { initialLanguage, onLanguageChange, setLanguage } from './core/i18n.js';
+import { loadLessonTexts } from './core/lesson-texts.js';
 import { initIcons } from './core/icons.js';
 import { initDialogs, openDialog } from './core/modal.js';
 import { initAdhkar } from './features/adhkar.js';
@@ -20,7 +21,7 @@ import { initTheme } from './features/theme.js';
 import { initLearn } from './features/learn.js';
 import { initMemorization, notifyMemoChange, onMemoChange } from './features/memorization.js';
 import { initVoiceLab, practiceAyah, startRevision } from './features/voice-lab.js';
-import { initAssistant } from './features/assistant.js';
+import { askAssistant, initAssistant } from './features/assistant-loader.js';
 import { initBackupPanel } from './features/backup-panel.js';
 import { initInsights } from './features/insights.js';
 import { initNotes } from './features/notes.js';
@@ -42,7 +43,6 @@ import { initReels, showReels } from './features/reels.js';
 import { initTour } from './features/tour.js';
 import { initTutor, showTutor } from './features/tutor.js';
 import { initJourney, refreshJourney, showJourney } from './features/journey.js';
-import { askAssistant } from './features/assistant.js';
 import { openTasbeeh } from './features/adhkar.js';
 import { openLesson } from './features/learn.js';
 import { getJSON, KEYS } from './core/storage.js';
@@ -78,9 +78,9 @@ function hideBrokenHero() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { /* offline support is optional */ });
-  });
+  const register = () => { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { /* offline support is optional */ }); };
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register);
 }
 
 /**
@@ -91,7 +91,8 @@ function safely(name, start) {
   try { start(); } catch (err) { console.error(`[${name}] could not start`, err); }
 }
 
-function boot() {
+async function boot() {
+  await loadLessonTexts(initialLanguage()); // nothing to load in Arabic
   setLanguage(initialLanguage(), { persist: false });
   safely('initIcons', () => initIcons());
   initDialogs();

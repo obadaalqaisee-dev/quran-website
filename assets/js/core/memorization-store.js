@@ -2,8 +2,8 @@
 // storage key ("memorizationData"); no existing key is read or changed.
 //
 // Revision schedule: a surah that has been fully recited (or that the user marks as already memorised)
-// is due for revision after 1, 3, 7, 14, 30, then every 60 days; each successful revision moves it to
-// the next interval, a revision with mistakes moves it back one step. This is a simple, transparent
+// is due for revision after 1, 3, 7, 14, 30, then every 60 days; a successful revision that was due moves it to
+// the next interval, one with mistakes moves it back one step (once a day). Extra practice before the date never postpones it. This is a simple, transparent
 // spaced-repetition rule, not a claim about how memory works for every person.
 
 import { localDateKey } from './dom.js';
@@ -87,10 +87,16 @@ export function recordCompletion(memo, surah, { clean = true, today = localDateK
   const s = surahEntry(memo, surah);
   const wasScheduled = s.completed || s.memorized;
   s.completed = true;
+  const due = !wasScheduled || !s.nextReview || s.nextReview <= today;
+  const step = Math.min(INTERVALS.length - 1, Math.max(0, s.step ?? 0));
   if (!wasScheduled) s.step = 0;
-  else s.step = clean ? Math.min(INTERVALS.length - 1, (s.step ?? -1) + 1) : Math.max(0, (s.step ?? 0) - 1);
+  else if (!clean) s.step = !due && s.lastReview === today ? step : Math.max(0, step - 1);
+  else if (due) s.step = Math.min(INTERVALS.length - 1, (s.step ?? -1) + 1);
+  const next = addDays(today, INTERVALS[Math.max(0, s.step)]);
+  // Practice before the date keeps the date; mistakes may only bring it closer.
+  if (due) s.nextReview = next;
+  else if (!clean && next < s.nextReview) s.nextReview = next;
   s.lastReview = today;
-  s.nextReview = addDays(today, INTERVALS[Math.max(0, s.step)]);
   memo.sessions.push({ date: today, surah: Number(surah), mode, clean, score });
   memo.sessions = memo.sessions.slice(-MAX_SESSIONS);
   return memo;

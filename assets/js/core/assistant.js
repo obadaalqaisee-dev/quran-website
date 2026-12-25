@@ -173,17 +173,23 @@ export function buildKnowledge({ lessons = [], adhkar = {}, adhkarTitles = {}, s
   return passages;
 }
 
+/** «التأمين» is saying «آمين» in the lessons, but insurance in most questions («التأمين على الحياة»). */
+const HOMONYMS = { [stem('التامين')]: /(فاتحه|امين|صلاه|امام|ماموم|جهر|قراءه)/ };
+const otherMeaning = (term, question) => HOMONYMS[term] && !HOMONYMS[term].test(normalizeArabic(question).replace(/التامين/g, ''));
+
 /**
  * Rank passages for a question. Score = matched terms (title matches count double for lessons), and at
- * least half of the question's terms (minimum one) must match, so a single common word is not enough.
+ * least half of the question's terms (minimum one) must match, so a single common word is not enough. A word with another
+ * common meaning (HOMONYMS) counts only next to a word that shows which one is meant.
  */
 export function searchKnowledge(passages, question, limit = 5) {
   const q = terms(question);
   if (!q.length) return [];
   const need = Math.max(1, Math.ceil(q.length / 2));
+  const sourceOf = (p) => p.lessonId || p.category || p.id;
   const out = [];
   for (const p of passages) {
-    const hits = q.filter((t) => p.words.has(t));
+    const hits = q.filter((t) => p.words.has(t) && !otherMeaning(t, question));
     if (hits.length < need) continue;
     const titleWords = p.title ? indexText(typeof p.title === 'object' ? Object.values(p.title).join(' ') : p.title) : null;
     const titleHits = titleWords ? q.filter((t) => titleWords.has(t)).length : 0;
@@ -192,7 +198,7 @@ export function searchKnowledge(passages, question, limit = 5) {
   // Keep at most two passages per lesson (or adhkar category), so different sources are shown.
   const perSource = new Map();
   return out.sort((a, b) => b.score - a.score).filter((r) => {
-    const key = r.passage.lessonId || r.passage.category || r.passage.id;
+    const key = sourceOf(r.passage);
     const n = perSource.get(key) || 0;
     perSource.set(key, n + 1);
     return n < 2;

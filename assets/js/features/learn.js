@@ -8,6 +8,7 @@ import { getSurah } from '../core/api.js';
 import { artImage, setArt } from '../core/art.js';
 import { stripBasmala } from '../core/arabic.js';
 import { $, delegateActions, h, localDateKey } from '../core/dom.js';
+import { lessonText, lessonTranslation, onLessonTexts, quizTranslation } from '../core/lesson-texts.js';
 import { applyTranslations, getLang, isArabic, onLanguageChange, t } from '../core/i18n.js';
 import { closeDialog, onDialogOpen, openDialog } from '../core/modal.js';
 import { surahName } from '../core/quran.js';
@@ -16,8 +17,6 @@ import { toast } from '../core/toast.js';
 import { ACADEMY_LESSONS, COURSES, findLesson } from '../data/academy.js';
 import { RAKAH_SEQUENCE } from '../data/lesson-steps.js';
 import { LESSONS, LESSON_SOURCE_NOTE, POSTURES, WUDU_STEPS, allQuestions, dorarSearch } from '../data/prayer-lessons.js';
-import { lessonText, lessonTranslation } from '../data/lesson-i18n.js';
-import { QUIZ_I18N } from '../data/prayer-quiz-i18n.js';
 import { SCHOLARS, VERIFY_TOOLS } from '../data/scholar-resources.js';
 import { translations } from '../data/translations.js';
 
@@ -187,7 +186,7 @@ function renderBlock(block) {
 // ----------------------------------------------------------------------------- quiz
 /** A quiz question in the interface language (the answer index is shared); Arabic when no translation exists. */
 export function localQuestion(item, key) {
-  const tr = !isArabic() && QUIZ_I18N[key]?.[getLang()];
+  const tr = !isArabic() && quizTranslation(key);
   return tr ? { ...item, q: tr[0], options: tr[1], explain: tr[2], lang: null } : { ...item, lang: isArabic() ? null : 'ar' };
 }
 
@@ -391,11 +390,13 @@ export function initLearn(handlers) {
     changed();
   });
   onDialogOpen('courseModal', () => {});
-  onLanguageChange(() => {
+  const redraw = () => {
     renderTutorials();
     renderAll();
     if (current && $('#lessonModal').open) openLesson(current);
-  });
+  };
+  onLanguageChange(redraw);
+  onLessonTexts(redraw);
   renderAll();
 }
 
