@@ -11,7 +11,7 @@ const files = (name) => ({ video: `assets/video/reels/${name}.mp4`, poster: `ass
 export const REELS = Object.freeze([
   // Made for the site: scripts/render_quran_reels.mjs and scripts/render_narrated_reels.mjs.
   {
-    id: 'reel-think-well', cat: 'reminder', ...files('think-well'), seconds: 87, quran: [12, 87, 87],
+    id: 'reel-think-well', cat: 'reminder', ...files('think-well'), seconds: 89, quran: [12, 87, 87],
     title: { ar: 'حسن الظن بالله', en: 'Thinking well of Allah', es: 'Pensar bien de Allah', fr: 'Avoir une bonne opinion d’Allah' },
     desc: {
       ar: '«أنا عند ظن عبدي بي»: رجاء وتوبة وعمل. التلاوة: أبو بكر الشاطري. بالإنجليزية مع ترجمة عربية.',
@@ -21,7 +21,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-musa', cat: 'lesson', ...files('musa'), seconds: 189, quran: [28, 4, 13],
+    id: 'reel-musa', cat: 'lesson', ...files('musa'), seconds: 191, quran: [28, 4, 13],
     title: { ar: 'قصة موسى عليه السلام', en: 'The story of Moses', es: 'La historia de Moisés', fr: 'L’histoire de Moïse' },
     desc: {
       ar: 'من ولادته إلى انفلاق البحر، كما في القرآن الكريم. التلاوة: أبو بكر الشاطري. بالإنجليزية مع ترجمة عربية.',
@@ -31,7 +31,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-muhammad', cat: 'lesson', ...files('muhammad'), seconds: 137, quran: [21, 107, 107],
+    id: 'reel-muhammad', cat: 'lesson', ...files('muhammad'), seconds: 139, quran: [21, 107, 107],
     title: { ar: 'سيرة النبي محمد ﷺ', en: 'The story of Prophet Muhammad ﷺ', es: 'La vida del Profeta Muhammad ﷺ', fr: 'La vie du Prophète Muhammad ﷺ' },
     desc: {
       ar: 'من مولده إلى وفاته ﷺ، من القرآن وصحيح البخاري. التلاوة: سعود الشريم. بالإنجليزية مع ترجمة عربية.',
@@ -41,7 +41,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-hearts-rest', cat: 'recitation', ...files('hearts-rest'), seconds: 19, quran: [13, 28, 28],
+    id: 'reel-hearts-rest', cat: 'recitation', ...files('hearts-rest'), seconds: 21, quran: [13, 28, 28],
     title: { ar: 'طمأنينة القلوب', en: 'Hearts at rest', es: 'Corazones en calma', fr: 'Des cœurs apaisés' },
     desc: {
       ar: 'آية من سورة الرعد بصوت الشيخ أبو بكر الشاطري، على مشهد بحر هادئ.',
@@ -51,7 +51,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-look-at-the-sky', cat: 'reminder', ...files('look-at-the-sky'), seconds: 54, quran: [3, 190, 191],
+    id: 'reel-look-at-the-sky', cat: 'reminder', ...files('look-at-the-sky'), seconds: 55, quran: [3, 190, 191],
     title: { ar: 'انظر إلى السماء', en: 'Look at the sky', es: 'Mira el cielo', fr: 'Regarde le ciel' },
     desc: {
       ar: 'دعوة إلى التفكّر في خلق السماوات والليل والنهار. بالإنجليزية مع ترجمة عربية.',
@@ -61,7 +61,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-pray-1', cat: 'lesson', ...files('pray-1'), seconds: 63,
+    id: 'reel-pray-1', cat: 'lesson', ...files('pray-1'), seconds: 64,
     title: { ar: 'تعلّم الصلاة ١: من القيام إلى الركوع', en: 'Learn to pray 1: standing and bowing', es: 'Aprende a rezar 1: de pie e inclinación', fr: 'Apprendre à prier 1 : debout et inclinaison' },
     desc: {
       ar: 'من استقبال القبلة إلى الرفع من الركوع، خطوة خطوة مع الرسوم. بالإنجليزية مع ترجمة عربية.',
@@ -71,7 +71,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-mercy', cat: 'recitation', ...files('mercy'), seconds: 27, quran: [39, 53, 53],
+    id: 'reel-mercy', cat: 'recitation', ...files('mercy'), seconds: 28, quran: [39, 53, 53],
     title: { ar: 'لا تقنطوا من رحمة الله', en: 'Do not despair of Allah’s mercy', es: 'No desesperes de la misericordia de Allah', fr: 'Ne désespère pas de la miséricorde d’Allah' },
     desc: {
       ar: 'آية من سورة الزمر بصوت الشيخ أبو بكر الشاطري.',
@@ -81,7 +81,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-pray-2', cat: 'lesson', ...files('pray-2'), seconds: 70,
+    id: 'reel-pray-2', cat: 'lesson', ...files('pray-2'), seconds: 72,
     title: { ar: 'تعلّم الصلاة ٢: من السجود إلى التسليم', en: 'Learn to pray 2: prostration to tasleem', es: 'Aprende a rezar 2: de la postración al taslim', fr: 'Apprendre à prier 2 : de la prosternation au taslim' },
     desc: {
       ar: 'السجود والجلوس والتشهد والتسليم وعدد الركعات. بالإنجليزية مع ترجمة عربية.',
@@ -91,7 +91,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-within-yourself', cat: 'reminder', ...files('within-yourself'), seconds: 59, quran: [51, 20, 21],
+    id: 'reel-within-yourself', cat: 'reminder', ...files('within-yourself'), seconds: 60, quran: [51, 20, 21],
     title: { ar: 'وفي نفسك آية', en: 'A sign within yourself', es: 'Una señal en ti mismo', fr: 'Un signe en toi-même' },
     desc: {
       ar: 'قلبك ونَفَسك وسمعك وبصرك: من أين جئنا؟ بالإنجليزية مع ترجمة عربية.',
@@ -101,7 +101,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-ease', cat: 'recitation', ...files('ease'), seconds: 23, quran: [94, 5, 8],
+    id: 'reel-ease', cat: 'recitation', ...files('ease'), seconds: 24, quran: [94, 5, 8],
     title: { ar: 'إن مع العسر يسرا', en: 'With hardship comes ease', es: 'Con la dificultad viene la facilidad', fr: 'Avec la difficulté vient la facilité' },
     desc: {
       ar: 'أواخر سورة الشرح بصوت الشيخ مشاري العفاسي، والليل ينقلب فجرًا.',
@@ -111,7 +111,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-wudu', cat: 'lesson', ...files('wudu'), seconds: 73,
+    id: 'reel-wudu', cat: 'lesson', ...files('wudu'), seconds: 74,
     title: { ar: 'تعلّم الوضوء', en: 'Learn wudu', es: 'Aprende el wudu', fr: 'Apprendre les ablutions' },
     desc: {
       ar: 'خطوات الوضوء بالترتيب مع الرسوم. بالإنجليزية مع ترجمة عربية.',
@@ -121,7 +121,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-near', cat: 'recitation', ...files('near'), seconds: 29, quran: [2, 186, 186],
+    id: 'reel-near', cat: 'recitation', ...files('near'), seconds: 31, quran: [2, 186, 186],
     title: { ar: 'فإني قريب', en: 'I am near', es: 'Estoy cerca', fr: 'Je suis proche' },
     desc: {
       ar: 'آية الدعاء من سورة البقرة بصوت الشيخ مشاري العفاسي.',
@@ -131,7 +131,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-what-is-islam', cat: 'lesson', ...files('what-is-islam'), seconds: 64, quran: [112, 1, 4],
+    id: 'reel-what-is-islam', cat: 'lesson', ...files('what-is-islam'), seconds: 66, quran: [112, 1, 4],
     title: { ar: 'ما الإسلام؟', en: 'What is Islam?', es: '¿Qué es el islam?', fr: 'Qu’est-ce que l’islam ?' },
     desc: {
       ar: 'تعريف هادئ بالإسلام وبالله الواحد. بالإنجليزية مع ترجمة عربية.',
@@ -143,7 +143,7 @@ export const REELS = Object.freeze([
   // Supplied by the owner.
   {
     // The owner's own video of the courtyard, with a part of the nasheed «تبصرة» by محمد المقيط (its line «فردوس الرحمن ظلال»).
-    id: 'reel-al-aqsa', cat: 'reminder', ...files('al-aqsa'), seconds: 51, quran: [17, 1, 1],
+    id: 'reel-al-aqsa', cat: 'reminder', ...files('al-aqsa'), seconds: 53, quran: [17, 1, 1],
     title: { ar: 'المسجد الأقصى: فردوس الرحمن ظلال', en: 'Al-Aqsa Mosque, with the nasheed “Firdaws”', es: 'La mezquita de Al-Aqsa, con el nasheed «Firdaws»', fr: 'La mosquée Al-Aqsa, avec le nasheed « Firdaws »' },
     desc: {
       ar: 'ساحات المسجد الأقصى المبارك والمسجد القبلي، مع نشيد «تبصرة» لمحمد المقيط.',
@@ -153,7 +153,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-firdaws', cat: 'recitation', ...files('firdaws'), wide: true, seconds: 21, quran: [23, 9, 11],
+    id: 'reel-firdaws', cat: 'recitation', ...files('firdaws'), wide: true, seconds: 23, quran: [23, 9, 11],
     title: { ar: 'ورثة الفردوس', en: 'The heirs of al-Firdaws', es: 'Los herederos del Firdaus', fr: 'Les héritiers du Firdaws' },
     desc: {
       ar: 'تلاوة من سورة المؤمنون عن المحافظين على صلواتهم وجزائهم.',
@@ -163,7 +163,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-no-regret', cat: 'reminder', ...files('no-regret'), wide: true, seconds: 19,
+    id: 'reel-no-regret', cat: 'reminder', ...files('no-regret'), wide: true, seconds: 20,
     title: { ar: 'لا تندم على ما فات', en: 'Do not regret what has passed', es: 'No te lamentes por lo pasado', fr: 'Ne regrette pas ce qui est passé' },
     desc: {
       ar: 'تذكير بتسليم الأمر لله: كم من شيء كره الإنسان وقوعه فصارت العاقبة خيرًا له.',
@@ -173,7 +173,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-sharia', cat: 'recitation', ...files('sharia'), seconds: 22, quran: [45, 18, 18],
+    id: 'reel-sharia', cat: 'recitation', ...files('sharia'), seconds: 23, quran: [45, 18, 18],
     title: { ar: 'اتباع الشريعة', en: 'Following the Shariah', es: 'Seguir la Sharía', fr: 'Suivre la Charia' },
     desc: {
       ar: 'آية من سورة الجاثية، على مشهد من أمام كلية الشريعة.',
@@ -183,7 +183,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-knowledge', cat: 'reminder', ...files('knowledge'), wide: true, seconds: 20,
+    id: 'reel-knowledge', cat: 'reminder', ...files('knowledge'), wide: true, seconds: 22,
     title: { ar: 'لا تتكلم في علم لا تحسنه', en: 'Do not speak without knowledge', es: 'No hables sin conocimiento', fr: 'Ne parle pas sans science' },
     desc: {
       ar: 'تحذير من الكلام في دين الله بغير علم.',
@@ -193,7 +193,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-recitation', cat: 'recitation', ...files('recitation'), seconds: 94,
+    id: 'reel-recitation', cat: 'recitation', ...files('recitation'), seconds: 96,
     title: { ar: 'تلاوة خاشعة', en: 'A humble recitation', es: 'Una recitación con recogimiento', fr: 'Une récitation empreinte de recueillement' },
     desc: {
       ar: 'دقيقة ونصف من القرآن الكريم. أنصت بقلبك.',
@@ -203,7 +203,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-role-models', cat: 'reminder', ...files('role-models'), wide: true, seconds: 22,
+    id: 'reel-role-models', cat: 'reminder', ...files('role-models'), wide: true, seconds: 24,
     title: { ar: 'هنا مرّوا', en: 'Here they passed', es: 'Por aquí pasaron', fr: 'Ils sont passés par ici' },
     desc: {
       ar: 'الصحابة رضي الله عنهم: كانوا قدوةً للناس وقادةً أطهارًا.',
@@ -213,7 +213,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-tawheed-lesson', cat: 'lesson', ...files('tawheed-lesson'), seconds: 52,
+    id: 'reel-tawheed-lesson', cat: 'lesson', ...files('tawheed-lesson'), seconds: 54,
     title: { ar: 'أهمية التوحيد والعقيدة', en: 'The importance of Tawhid and creed', es: 'La importancia del Tawhid y el credo', fr: 'L’importance du Tawhid et de la croyance' },
     desc: {
       ar: 'من الدروس العلمية من رحاب المسجد النبوي: لماذا يركّز أهل العلم على التوحيد.',
@@ -223,7 +223,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-tawbah', cat: 'recitation', ...files('tawbah'), seconds: 107, quran: [9, 29, 31],
+    id: 'reel-tawbah', cat: 'recitation', ...files('tawbah'), seconds: 109, quran: [9, 29, 31],
     title: { ar: 'من سورة التوبة', en: 'From Surah at-Tawbah', es: 'De la sura at-Tawba', fr: 'De la sourate at-Tawba' },
     desc: {
       ar: 'تلاوة من صلاة جماعة، مع ترجمة فرنسية على الشاشة. اقرأ التفسير في المصحف لفهم الآيات في سياقها.',
@@ -233,7 +233,7 @@ export const REELS = Object.freeze([
     },
   },
   {
-    id: 'reel-jihad-conditions', cat: 'lesson', ...files('jihad-conditions'), seconds: 163,
+    id: 'reel-jihad-conditions', cat: 'lesson', ...files('jihad-conditions'), seconds: 165,
     title: { ar: 'شروط الجهاد عند العلماء', en: 'The conditions of jihad, by scholars', es: 'Las condiciones del yihad, según los sabios', fr: 'Les conditions du jihad, selon les savants' },
     desc: {
       ar: 'كلام الشيخ صالح الفوزان والشيخ صالح السحيمي والشيخ سليمان الرحيلي: أمره موكول إلى وليّ الأمر وله شروط، ولا يجوز للأفراد أن يعقدوا له الرايات. إعداد: سبيل الإيمان.',
@@ -242,10 +242,251 @@ export const REELS = Object.freeze([
       fr: 'Les cheikhs Salih al-Fawzan, Salih as-Suhaymi et Sulayman ar-Ruhayli : il relève du gouvernant et a des conditions, et les individus ne peuvent en lever l’étendard. Réalisé par Sabil al-Iman. En arabe.',
     },
   },
+  // Supplied by the owner on 2026-12-28.
+  {
+    id: 'reel-fussilat', cat: 'recitation', ...files('fussilat'), seconds: 22, quran: [41, 9, 10],
+    title: { ar: 'من سورة فصلت', en: 'From Surah Fussilat', es: 'De la sura Fussilat', fr: 'De la sourate Fussilat' },
+    desc: {
+      ar: 'تلاوة من سورة فصلت عن خلق الأرض وتوحيد رب العالمين.',
+      en: 'A recitation from Surah Fussilat on the creation of the earth and the oneness of its Lord.',
+      es: 'Recitación de la sura Fussilat sobre la creación de la tierra y la unicidad de su Señor.',
+      fr: 'Récitation de la sourate Fussilat sur la création de la terre et l’unicité de son Seigneur.',
+    },
+  },
+  {
+    id: 'reel-shuara', cat: 'recitation', ...files('shuara'), wide: true, seconds: 51, quran: [26, 76, 80],
+    title: { ar: 'الذي خلقني فهو يهدين', en: 'He created me, and He guides me', es: 'Él me creó y me guía', fr: 'Il m’a créé, et Il me guide' },
+    desc: {
+      ar: 'من دعوة إبراهيم عليه السلام في سورة الشعراء، على مشاهد من الغروب والمطر والقمر.',
+      en: 'From the words of Abraham, peace be upon him, in Surah ash-Shu‘ara, over scenes of dusk, rain and the moon.',
+      es: 'De las palabras de Abraham, la paz sea con él, en la sura ash-Shu‘ara, con escenas del ocaso, la lluvia y la luna.',
+      fr: 'Des paroles d’Abraham, paix sur lui, dans la sourate ash-Shu‘ara, sur des images de crépuscule, de pluie et de lune.',
+    },
+  },
+  {
+    id: 'reel-ahzab', cat: 'recitation', ...files('ahzab'), wide: true, seconds: 29, quran: [33, 69, 71],
+    title: { ar: 'وقولوا قولًا سديدًا', en: 'Speak words that are right', es: 'Hablad con rectitud', fr: 'Dites des paroles justes' },
+    desc: {
+      ar: 'خواتيم سورة الأحزاب: تقوى الله والقول السديد، والآيات مكتوبة على الشاشة.',
+      en: 'The end of Surah al-Ahzab, on fearing Allah and speaking rightly, with the ayahs on screen in Arabic.',
+      es: 'El final de la sura al-Ahzab, sobre temer a Allah y hablar con rectitud, con las aleyas en árabe en pantalla.',
+      fr: 'La fin de la sourate al-Ahzab, sur la crainte d’Allah et la parole juste, avec les versets en arabe à l’écran.',
+    },
+  },
+  {
+    id: 'reel-rectify', cat: 'reminder', ...files('rectify'), seconds: 19,
+    title: { ar: 'اللهم أصلح لي ديني', en: 'O Allah, set right my religion', es: 'Oh Allah, rectifica mi religión', fr: 'Ô Allah, améliore ma religion' },
+    desc: {
+      ar: 'دعاء نبوي جامع (صحيح مسلم 2720)، مع ترجمة إنجليزية على الشاشة.',
+      en: 'A comprehensive prophetic supplication (Sahih Muslim 2720), with an English translation on screen.',
+      es: 'Una súplica profética completa (Sahih Muslim 2720), con traducción inglesa en pantalla.',
+      fr: 'Une invocation prophétique complète (Sahih Muslim 2720), avec traduction anglaise à l’écran.',
+    },
+  },
+  {
+    id: 'reel-adhkar-shield', cat: 'reminder', ...files('adhkar-shield'), seconds: 44, quran: [2, 285, 286],
+    title: { ar: 'حافظ على أذكار الصباح والمساء', en: 'Keep the morning and evening adhkar', es: 'Mantén los adhkar de la mañana y la tarde', fr: 'Préserve les adhkar du matin et du soir' },
+    desc: {
+      ar: 'تذكير بفضل الأذكار، وبحديث الآيتين من آخر سورة البقرة.',
+      en: 'A reminder of the virtue of the adhkar, and of the hadith on the last two ayahs of Surah al-Baqarah. In Arabic.',
+      es: 'Un recordatorio del mérito de los adhkar y del hadiz sobre las dos últimas aleyas de la sura al-Baqara. En árabe.',
+      fr: 'Un rappel du mérite des adhkar et du hadith sur les deux derniers versets de la sourate al-Baqara. En arabe.',
+    },
+  },
+  {
+    id: 'reel-hope-and-repent', cat: 'reminder', ...files('hope-and-repent'), seconds: 33,
+    title: { ar: 'الله غفور رحيم لمن تاب', en: 'Allah forgives those who repent', es: 'Allah perdona a quien se arrepiente', fr: 'Allah pardonne à qui se repent' },
+    desc: {
+      ar: 'الرجاء يكون مع التوبة والأخذ بأسباب الرحمة، لا مع الإصرار على الذنب.',
+      en: 'Hope goes with repentance and seeking the means of mercy, not with persisting in sin. In Arabic, with English subtitles.',
+      es: 'La esperanza va con el arrepentimiento y con buscar la misericordia, no con persistir en el pecado. En árabe, con subtítulos en inglés.',
+      fr: 'L’espoir va avec le repentir et la recherche de la miséricorde, non avec l’obstination dans le péché. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-save-yourselves', cat: 'reminder', ...files('save-yourselves'), wide: true, seconds: 58, quran: [66, 6, 6],
+    title: { ar: 'قوا أنفسكم', en: 'Protect yourselves', es: 'Protegeos', fr: 'Préservez-vous' },
+    desc: {
+      ar: 'موعظة مؤثرة للشباب في ترك المعاصي ووقاية النفس من النار.',
+      en: 'A moving admonition to young people to leave sins and protect themselves from the Fire. In Arabic, with English subtitles.',
+      es: 'Una exhortación conmovedora a los jóvenes a dejar los pecados y protegerse del Fuego. En árabe, con subtítulos en inglés.',
+      fr: 'Une exhortation émouvante aux jeunes à délaisser les péchés et à se préserver du Feu. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-la-ilaha', cat: 'lesson', ...files('la-ilaha'), seconds: 279,
+    title: { ar: 'ما معنى لا إله إلا الله؟', en: 'What does “la ilaha illa Allah” mean?', es: '¿Qué significa «la ilaha illa Allah»?', fr: 'Que signifie « la ilaha illa Allah » ?' },
+    desc: {
+      ar: 'الشيخ عبد السلام الشويعر يشرح كلمة التوحيد: نفي وإثبات، ولا معبود بحق إلا الله.',
+      en: 'Shaykh Abd as-Salam ash-Shuway‘ir explains the word of Tawhid: a negation and an affirmation. In Arabic.',
+      es: 'El sheij Abd as-Salam ash-Shuway‘ir explica la palabra del Tawhid: una negación y una afirmación. En árabe.',
+      fr: 'Le cheikh Abd as-Salam ash-Shuway‘ir explique la parole du Tawhid : une négation et une affirmation. En arabe.',
+    },
+  },
+  {
+    id: 'reel-christmas', cat: 'lesson', ...files('christmas'), wide: true, seconds: 29,
+    title: { ar: 'التهنئة بعيد الميلاد', en: 'Greetings for Christmas', es: 'Felicitar la Navidad', fr: 'Les vœux de Noël' },
+    desc: {
+      ar: 'كلمة في ترك التهنئة بعيد الميلاد، لأن معناه عند أصحابه ينافي التوحيد.',
+      en: 'A talk on why Muslims do not offer Christmas greetings: its meaning contradicts Tawhid. In Arabic, with English subtitles.',
+      es: 'Una charla sobre por qué los musulmanes no felicitan la Navidad: su significado contradice el Tawhid. En árabe, con subtítulos en inglés.',
+      fr: 'Pourquoi les musulmans ne présentent pas de vœux de Noël : son sens contredit le Tawhid. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-question-poem', cat: 'reminder', ...files('question-poem'), seconds: 64,
+    title: { ar: 'أبيات «لنا سؤال»', en: 'The poem “We have a question”', es: 'El poema «Tenemos una pregunta»', fr: 'Le poème « Nous avons une question »' },
+    desc: {
+      ar: 'قصيدة في نفي ألوهية المسيح عليه السلام. إلقاء: عمر عبد العزيز.',
+      en: 'An Arabic poem arguing that Jesus, peace be upon him, is not God. Read by Omar Abdulaziz.',
+      es: 'Un poema árabe que argumenta que Jesús, la paz sea con él, no es Dios. Recitado por Omar Abdulaziz.',
+      fr: 'Un poème arabe qui soutient que Jésus, paix sur lui, n’est pas Dieu. Dit par Omar Abdulaziz.',
+    },
+  },
+  {
+    id: 'reel-people-and-money', cat: 'reminder', ...files('people-and-money'), seconds: 79,
+    title: { ar: 'رأيت الناس قد مالوا', en: 'I saw people lean towards wealth', es: 'Vi a la gente inclinarse hacia el dinero', fr: 'J’ai vu les gens pencher vers l’argent' },
+    desc: {
+      ar: 'أبيات في ميل الناس إلى صاحب المال، مع رسوم متحركة بسيطة.',
+      en: 'Arabic verses on how people lean towards whoever has money, with simple drawings.',
+      es: 'Versos árabes sobre cómo la gente se inclina hacia quien tiene dinero, con dibujos sencillos.',
+      fr: 'Des vers arabes sur la façon dont les gens penchent vers celui qui a de l’argent, avec des dessins simples.',
+    },
+  },
+  {
+    id: 'reel-ibn-al-wardi', cat: 'reminder', ...files('ibn-al-wardi'), wide: true, seconds: 70,
+    title: { ar: 'من لامية ابن الوردي', en: 'From the Lamiyyah of Ibn al-Wardi', es: 'De la Lamiyya de Ibn al-Wardi', fr: 'De la Lamiyya d’Ibn al-Wardi' },
+    desc: {
+      ar: 'أبيات في الزهد في الدنيا والتوكل، وأن قيمة المرء بعمله لا بأصله.',
+      en: 'Arabic verses on not clinging to this world, on trust in Allah, and on worth by deeds rather than lineage.',
+      es: 'Versos árabes sobre no aferrarse a este mundo, confiar en Allah y valer por las obras, no por el linaje.',
+      fr: 'Des vers arabes sur le détachement de ce monde, la confiance en Allah et la valeur par les actes, non par la lignée.',
+    },
+  },
+  {
+    id: 'reel-umar-letter', cat: 'reminder', ...files('umar-letter'), seconds: 122, quran: [40, 3, 3],
+    title: { ar: 'رسالة عمر إلى التاجر', en: 'Umar’s letter to the merchant', es: 'La carta de Umar al comerciante', fr: 'La lettre de Umar au marchand' },
+    desc: {
+      ar: 'كيف نصح عمر رضي الله عنه صاحبًا وقع في المعاصي بآية من سورة غافر، فتاب.',
+      en: 'How Umar, may Allah be pleased with him, advised a friend who had fallen into sin with an ayah of Surah Ghafir. In Arabic.',
+      es: 'Cómo Umar, que Allah esté complacido con él, aconsejó a un amigo caído en el pecado con una aleya de la sura Ghafir. En árabe.',
+      fr: 'Comment Umar, qu’Allah l’agrée, conseilla un ami tombé dans le péché avec un verset de la sourate Ghafir. En arabe.',
+    },
+  },
+  {
+    id: 'reel-umar-islam', cat: 'lesson', ...files('umar-islam'), seconds: 701,
+    title: { ar: 'قصة إسلام عمر بن الخطاب', en: 'How Umar ibn al-Khattab embraced Islam', es: 'Cómo Umar ibn al-Jattab abrazó el islam', fr: 'Comment Umar ibn al-Khattab embrassa l’islam' },
+    desc: {
+      ar: 'قصة إسلام الفاروق رضي الله عنه كما يرويها أهل السير، بالعامية المصرية.',
+      en: 'The story of how Umar, may Allah be pleased with him, became Muslim, as told in the books of sirah. In Egyptian Arabic.',
+      es: 'La historia de cómo Umar, que Allah esté complacido con él, se hizo musulmán, según los libros de la sira. En árabe egipcio.',
+      fr: 'L’histoire de la conversion de Umar, qu’Allah l’agrée, selon les livres de la sira. En arabe égyptien.',
+    },
+  },
+  {
+    id: 'reel-madinah', cat: 'lesson', ...files('madinah'), wide: true, seconds: 463,
+    title: { ar: 'كيف دخل الإسلام المدينة؟', en: 'How did Islam reach Madinah?', es: '¿Cómo llegó el islam a Medina?', fr: 'Comment l’islam est-il arrivé à Médine ?' },
+    desc: {
+      ar: 'لقاء النبي ﷺ بشباب الخزرج في منى، وما فتح الله به بعده. درس بالعامية المصرية.',
+      en: 'The Prophet’s ﷺ meeting with young men of Khazraj at Mina, and what followed. A lesson in Egyptian Arabic.',
+      es: 'El encuentro del Profeta ﷺ con jóvenes de Jazray en Mina y lo que siguió. Una lección en árabe egipcio.',
+      fr: 'La rencontre du Prophète ﷺ avec des jeunes de Khazraj à Mina, et ce qui suivit. Une leçon en arabe égyptien.',
+    },
+  },
+  {
+    id: 'reel-abu-jahl', cat: 'lesson', ...files('abu-jahl'), seconds: 112,
+    title: { ar: 'حق الغريب عند أبي جهل', en: 'The stranger’s due from Abu Jahl', es: 'El derecho del forastero ante Abu Yahl', fr: 'Le dû de l’étranger chez Abu Jahl' },
+    desc: {
+      ar: 'من قصص السيرة: نصرة النبي ﷺ لرجل ظلمه أبو جهل في ثمن بعيره. بالعامية المصرية.',
+      en: 'From the sirah: the Prophet ﷺ helps a man whom Abu Jahl had cheated of the price of his camel. In Egyptian Arabic.',
+      es: 'De la sira: el Profeta ﷺ ayuda a un hombre a quien Abu Yahl no pagó su camello. En árabe egipcio.',
+      fr: 'De la sira : le Prophète ﷺ aide un homme à qui Abu Jahl n’avait pas payé son chameau. En arabe égyptien.',
+    },
+  },
+  {
+    id: 'reel-history-seth', cat: 'lesson', ...files('history-seth'), wide: true, seconds: 193,
+    title: { ar: 'منظومة التاريخ: من شيث إلى لمك', en: 'History in verse: from Seth to Lamech', es: 'Historia en verso: de Set a Lamec', fr: 'L’histoire en vers : de Seth à Lamech' },
+    desc: {
+      ar: 'أبيات تاريخية مع شرح مختصر على الشاشة. تفاصيلها من روايات المؤرخين، وليست كلها ثابتة.',
+      en: 'Arabic historical verses with short notes on screen. Their details come from historians’ reports, not all of them established.',
+      es: 'Versos históricos árabes con notas breves en pantalla. Los detalles proceden de relatos de historiadores, no todos confirmados.',
+      fr: 'Des vers historiques arabes avec de brèves notes à l’écran. Les détails viennent de récits d’historiens, pas tous établis.',
+    },
+  },
+  {
+    id: 'reel-history-noah', cat: 'lesson', ...files('history-noah'), wide: true, seconds: 240,
+    title: { ar: 'منظومة التاريخ: نوح وهود وصالح', en: 'History in verse: Noah, Hud and Salih', es: 'Historia en verso: Noé, Hud y Salih', fr: 'L’histoire en vers : Noé, Hud et Salih' },
+    desc: {
+      ar: 'أبيات عن نوح وهود وصالح عليهم السلام مع شرح مختصر. بعض تفاصيلها من روايات المؤرخين، وليست كلها ثابتة.',
+      en: 'Arabic verses on Noah, Hud and Salih, peace be upon them, with short notes. Some details come from historians’ reports, not all of them established.',
+      es: 'Versos árabes sobre Noé, Hud y Salih, la paz sea con ellos, con notas breves. Algunos detalles proceden de historiadores, no todos confirmados.',
+      fr: 'Des vers arabes sur Noé, Hud et Salih, paix sur eux, avec de brèves notes. Certains détails viennent d’historiens, pas tous établis.',
+    },
+  },
+  {
+    id: 'reel-backbiting', cat: 'reminder', ...files('backbiting'), wide: true, seconds: 58,
+    title: { ar: 'الغيبة تهدي حسناتك', en: 'Backbiting gives your good deeds away', es: 'La maledicencia regala tus buenas obras', fr: 'La médisance donne tes bonnes actions' },
+    desc: {
+      ar: 'مشهد تمثيلي: هل تعطي مالك لأكثر شخص تكرهه؟ فكيف بحسناتك!',
+      en: 'A short sketch: would you give your money to the person you dislike most? Then why your good deeds? In Arabic, with English subtitles.',
+      es: 'Una escena breve: ¿darías tu dinero a quien más detestas? ¿Y tus buenas obras? En árabe, con subtítulos en inglés.',
+      fr: 'Une courte scène : donnerais-tu ton argent à celui que tu détestes le plus ? Et tes bonnes actions ? En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-second-chance', cat: 'reminder', ...files('second-chance'), wide: true, seconds: 18,
+    title: { ar: 'العاصي إذا تاب', en: 'When a sinner repents', es: 'Cuando el pecador se arrepiente', fr: 'Quand le pécheur se repent' },
+    desc: {
+      ar: 'مشهد تمثيلي قصير: من تاب يُعان ويُعطى فرصة، ولا يُقال له منافق.',
+      en: 'A short sketch: whoever repents deserves another chance, not to be called a hypocrite. In Arabic, with English subtitles.',
+      es: 'Una escena breve: quien se arrepiente merece otra oportunidad, no que lo llamen hipócrita. En árabe, con subtítulos en inglés.',
+      fr: 'Une courte scène : qui se repent mérite une autre chance, non d’être traité d’hypocrite. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-seek-forgiveness', cat: 'reminder', ...files('seek-forgiveness'), wide: true, seconds: 33,
+    title: { ar: 'استغفر ولو لم ترَ ذنبك', en: 'Seek forgiveness, even if you see no sin', es: 'Pide perdón aunque no veas tu falta', fr: 'Demande pardon, même sans voir ta faute' },
+    desc: {
+      ar: 'مشهد تمثيلي: لا معصوم بيننا، والغفلة عن الذنب مصيبة أخرى.',
+      en: 'A short sketch: none of us is free of sin, and not noticing it is another problem. In Arabic, with English subtitles.',
+      es: 'Una escena breve: nadie está libre de pecado, y no darse cuenta es otro problema. En árabe, con subtítulos en inglés.',
+      fr: 'Une courte scène : nul n’est exempt de péché, et ne pas le voir est un autre problème. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-forbid-wrong', cat: 'reminder', ...files('forbid-wrong'), seconds: 47,
+    title: { ar: 'انصح ولو كنت مقصّرًا', en: 'Advise others, even if you fall short', es: 'Aconseja aunque tengas faltas', fr: 'Conseille, même si tu as des manquements' },
+    desc: {
+      ar: 'مشهد تمثيلي: لو لم ينهَ عن المنكر إلا من لا يخطئ لانتشر الباطل.',
+      en: 'A short sketch: if only the faultless spoke against wrong, it would spread. In Egyptian Arabic.',
+      es: 'Una escena breve: si solo los intachables se opusieran al mal, este se extendería. En árabe egipcio.',
+      fr: 'Une courte scène : si seuls les irréprochables s’opposaient au mal, il se répandrait. En arabe égyptien.',
+    },
+  },
+  {
+    id: 'reel-bidah-evidence', cat: 'reminder', ...files('bidah-evidence'), wide: true, seconds: 36,
+    title: { ar: 'ما الدليل على أنه بدعة؟', en: 'What is the proof that it is an innovation?', es: '¿Cuál es la prueba de que es una innovación?', fr: 'Quelle est la preuve que c’est une innovation ?' },
+    desc: {
+      ar: 'مشهد تمثيلي: العبادة هي التي تحتاج إلى دليل، وعدم الدليل عليها هو الدليل.',
+      en: 'A short sketch: it is the act of worship that needs evidence, and its absence is the proof. In Arabic, with English subtitles.',
+      es: 'Una escena breve: es el acto de adoración el que necesita prueba, y su ausencia es la prueba. En árabe, con subtítulos en inglés.',
+      fr: 'Une courte scène : c’est l’acte d’adoration qui exige une preuve, et son absence en est une. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-bracelet', cat: 'reminder', ...files('bracelet'), seconds: 57,
+    title: { ar: 'أساور النساء للرجال؟', en: 'Women’s bracelets on men?', es: '¿Pulseras de mujer en los hombres?', fr: 'Des bracelets de femme pour les hommes ?' },
+    desc: {
+      ar: 'مشهد تمثيلي طريف في ترك التشبه بالنساء في الزينة.',
+      en: 'A light sketch on men not imitating women in their adornment. In Arabic, with English subtitles.',
+      es: 'Una escena ligera sobre que los hombres no imiten a las mujeres en sus adornos. En árabe, con subtítulos en inglés.',
+      fr: 'Une scène légère : que les hommes n’imitent pas les femmes dans leur parure. En arabe, sous-titré en anglais.',
+    },
+  },
 ]);
 
 /** The clips in a random order. A clip of FOLLOWS stays right after the one it continues. */
-const FOLLOWS = { 'reel-pray-2': 'reel-pray-1' };
+const FOLLOWS = { 'reel-pray-2': 'reel-pray-1', 'reel-history-noah': 'reel-history-seth' };
 export function shuffledReels(random = Math.random) {
   const order = REELS.filter((r) => !FOLLOWS[r.id]);
   for (let i = order.length - 1; i > 0; i -= 1) {
