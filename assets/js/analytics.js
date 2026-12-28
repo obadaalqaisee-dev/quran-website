@@ -1,5 +1,6 @@
-// Google Analytics (same measurement ID as the original site). Nothing is requested from Google, and no cookie is set,
-// until the visitor agrees (features/consent.js stores the answer and announces a change).
+// Google Analytics (same measurement ID as the original site). It runs from the first visit,
+// as the owner decided, unless the visitor turned it off on the privacy page (features/consent.js stores the choice and
+// announces a change) or the browser sends the Global Privacy Control signal.
 (function () {
   var ID = 'G-PMNKGK1Y97';
   var KEY = 'analyticsConsent';
@@ -33,8 +34,8 @@
     });
   }
 
-  var answer = null;
-  try { answer = localStorage.getItem(KEY); } catch (e) { /* no storage: no analytics */ }
-  if (answer === 'yes') start();
+  var answer = 'no'; // without storage a refusal could not be remembered: no analytics
+  try { answer = localStorage.getItem(KEY); } catch (e) { /* no storage */ }
+  if (answer === 'yes' || (answer !== 'no' && !navigator.globalPrivacyControl)) start();
   document.addEventListener('analyticsconsent', function (e) { if (e.detail === 'yes') start(); else stop(); });
 })();
