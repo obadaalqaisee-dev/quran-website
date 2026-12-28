@@ -35,7 +35,7 @@ Three reports from different devices send an approved item back to this list.
 1. Put `name.mp4` (H.264/AAC, `-movflags +faststart`) and a poster `name.webp` in `assets/video/reels/`.
 2. Add an entry to `assets/js/data/reels.js` (four languages) and its id to `SITE_REELS` in `backend/app/services/community.py`.
 
-Titles say only what the video shows. Ayahs are referenced, never typed. A reciter is named only when known for certain.
+Titles and descriptions say what the clip is about, its surah, reciter or source, never what the picture looks like (no “over a calm sea”). Ayahs are referenced, never typed. A reciter is named only when known for certain.
 
 ## Clips made for the site
 
