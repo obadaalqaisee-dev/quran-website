@@ -35,7 +35,7 @@ Three reports from different devices send an approved item back to this list.
 1. Put `name.mp4` (H.264/AAC, `-movflags +faststart`) and a poster `name.webp` in `assets/video/reels/`.
 2. Add an entry to `assets/js/data/reels.js` (four languages) and its id to `SITE_REELS` in `backend/app/services/community.py`.
 
-Titles say only what the video shows. Ayahs are referenced, never typed. A reciter is named only when known for certain.
+Titles and descriptions say what the clip is about, its surah, reciter or source, never what the picture looks like (no “over a calm sea”). Ayahs are referenced, never typed. A reciter is named only when known for certain.
 
 ## Clips made for the site
 
@@ -56,7 +56,8 @@ The landscapes are drawn by `scripts/reel_studio.mjs`; no third-party pictures o
 `al-aqsa` is the owner's own video of the courtyard (played twice) with 48 seconds of the nasheed «تبصرة» by محمد المقيط (2016), from 1:09.7. The recording
 was the copy at <https://archive.org/details/qalb_js_hotmail_20160305_0511>, which states no licence: the owner chose to use it on their own responsibility.
 
-Every clip and the tour end with a black screen carrying the developer's name: `node scripts/end_card.mjs <file>`.
+Every clip and the tour end with the same animated black screen (a point of light draws an eight-pointed star, then the developer's
+name is written letter by letter): `node scripts/end_card.mjs <file>`. It replaces the earlier still screen when a file has one.
 
 The tour is recorded from the site: `scripts/tour/script.mjs` holds the words, `scripts/tour/record.mjs` what the screen shows. The voice is
 synthetic (Kokoro); the ayahs are the recitations of Mishary Alafasy and Abu Bakr al-Shatri from mp3quran. The recitation practice
@@ -67,5 +68,9 @@ in it is simulated: no person was recorded.
 * The narrated clips follow the site's lessons but have not been reviewed by a scholar or a teacher.
 
 * No community server has been deployed; it is tested locally only.
+* The 24 clips added on 2026-12-28 were supplied by the owner, most of them made by others and saved from social media. Their right to be
+  republished, and the statements in them, were not checked. Titles and descriptions come from the text on screen and a machine transcription.
+  `history-seth` and `abu-jahl` stand for prophets with faceless or light figures, and `umar-islam` and `umar-letter` for companions; the rule
+  above (never drawn) covers only the clips made for the site.
 * The other nine clips were supplied by the owner; the right to republish them was not checked. `reel-recitation` does not name its
   surah or reciter because the video does not.
