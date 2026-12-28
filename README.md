@@ -30,7 +30,7 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
   clips with ayahs open them in the Mushaf. Without a backend everything a visitor adds stays on their device; with the
   community enabled it is shared after the owner's review ([docs/community.md](docs/community.md));
 - **a landscape at the head of each page**, new illustrations of the prayer and wudu, and one icon set, all drawn for the site (`scripts/scenes.mjs`, `scripts/illustrations.mjs`);
-- a **privacy page** (`#/privacy`): visit statistics run only with the visitor's consent;
+- a **privacy page** (`#/privacy`): visit statistics are on by default and can be turned off there;
 - **«بصيرة» insights** on the dashboard: the next step with its reason, a 12-week activity map and streaks, a khatma
   planner, listening statistics, the suggested revision order, ayahs and words that need strengthening, and recitation accuracy;
 - **ayah notes and collections** (reflection, memorisation, review, Quranic supplications, or your own), a daily

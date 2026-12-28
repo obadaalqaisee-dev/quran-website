@@ -1790,12 +1790,6 @@ summary:has(> .emo), .btn:has(> .emo) { gap: 8px; }
 .privacy-card { padding: 20px 22px; }
 .privacy-card h3 { color: var(--primary-strong); margin-bottom: 6px; }
 .privacy-state { font-weight: 700; margin-block: 10px; }
-.consent { position: fixed; z-index: 4000; inset-inline: 12px; bottom: 12px; margin-inline: auto; max-width: 720px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 18px; border-radius: var(--radius); background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: .95rem; }
-.consent[hidden] { display: none; }
-.consent p { flex: 1 1 300px; margin: 0; }
-.consent-actions { display: flex; gap: 8px; }
-.consent-actions .btn { min-width: 96px; }
-body.has-mini-player .consent { bottom: calc(var(--player-height, 84px) + 10px); }
 .footer-link { color: inherit; }
 
 /* Landscapes at the head of the pages (scripts/scenes.mjs). A hidden page does not fetch its picture. */

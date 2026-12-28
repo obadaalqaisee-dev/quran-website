@@ -1334,7 +1334,7 @@
       </div>
     </section>
 
-    <!-- ================= Page: privacy (features/consent.js; linked from the footer, the settings and the notice) ================= -->
+    <!-- ================= Page: privacy (features/consent.js; linked from the footer and the settings) ================= -->
     <section class="page" id="page-privacy" data-page="privacy" data-i18n-aria-label="pv_title" aria-label="الخصوصية" hidden>
       <header class="page-header container">
         <h2 class="page-title"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#shield"/></svg> <span data-i18n="pv_title">الخصوصية</span></h2>
@@ -1343,9 +1343,9 @@
       <div class="container privacy-grid">
         <section class="card privacy-card">
           <h3 data-i18n="pv_h_stats">إحصاء الزيارات</h3>
-          <p data-i18n="pv_stats">إذا سمحت بذلك، يسجل Google Analytics الصفحات المفتوحة ونوع الجهاز والمنطقة التقريبية، ويضع ملفات تعريف (cookies) باسم ‎_ga‎. إن لم تسمح فلا يُحمَّل شيء منه، ويمكنك تغيير رأيك هنا في أي وقت.</p>
+          <p data-i18n="pv_stats">يعمل إحصاء الزيارات تلقائيًا: يسجل Google Analytics الصفحات المفتوحة ونوع الجهاز والمنطقة التقريبية، ويضع ملفات تعريف (cookies) باسم ‎_ga‎، ولا يُستعمل للإعلانات. يمكنك إيقافه هنا في أي وقت، فيتوقف وتُحذف ملفاته. وإذا كان متصفحك يرسل إشارة «التحكم العالمي بالخصوصية» فهو متوقف أصلًا.</p>
           <p id="privacyState" class="privacy-state" role="status">إحصاء الزيارات متوقف.</p>
-          <p><button class="btn btn-soft btn-small" type="button" id="privacyYes" data-i18n="pv_turn_on">اسمح بالإحصاء</button>
+          <p><button class="btn btn-soft btn-small" type="button" id="privacyYes" data-i18n="pv_turn_on">شغّل الإحصاء</button>
             <button class="btn btn-soft btn-small" type="button" id="privacyNo" data-i18n="pv_turn_off" hidden>أوقف الإحصاء</button></p>
         </section>
         <section class="card privacy-card">
@@ -1388,15 +1388,6 @@
   </footer>
     </div>
   </div>
-
-  <!-- Asked once, before any visit statistics (features/consent.js) -->
-  <section id="consentBanner" class="consent" data-i18n-aria-label="pv_region" aria-label="إحصاء الزيارات" hidden>
-    <p><span data-i18n="pv_banner">هل تسمح بإحصاء الزيارات عبر Google Analytics؟ يساعدنا على تحسين الموقع، والموقع يعمل كاملًا دونه.</span> <a href="#/privacy" data-i18n="pv_more">التفاصيل</a></p>
-    <div class="consent-actions">
-      <button class="btn btn-soft btn-small" type="button" id="consentNo" data-i18n="pv_no">لا أسمح</button>
-      <button class="btn btn-soft btn-small" type="button" id="consentYes" data-i18n="pv_yes">أسمح</button>
-    </div>
-  </section>
 
   <!-- ================= Global Quran player (always visible; features/global-player.js) =================
        The original mini player's controls (miniPrev, miniPlay, miniNext, miniTitle, miniReciter, miniProgress) are kept

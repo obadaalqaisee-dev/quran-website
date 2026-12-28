@@ -111,7 +111,7 @@ export function defaultTimings(now = new Date()) {
  * options.timings() → prayer timings object.
  */
 export async function mockUpstream(context, options = {}) {
-  // The visit-statistics notice is answered (its own test passes { consent: null }).
+  // Visit statistics are off (their own test passes { consent: null }).
   const consent = options.consent === undefined ? 'no' : options.consent;
   if (consent) await context.addInitScript((v) => { try { if (localStorage.getItem('analyticsConsent') === null) localStorage.setItem('analyticsConsent', v); } catch { /* no storage */ } }, consent);
   const calls = [];
