@@ -468,6 +468,7 @@ describe('sidebar and icon system', () => {
       assert.ok(entries.some((e) => e.route === route), `${route} still in the sidebar`);
     }
     for (const target of ['ayahSearchModal', 'islamicSearchModal', 'contactModal', 'donateModal', 'loginModal']) assert.ok(entries.some((e) => e.route === target), target);
+    await page.click('.side-group[data-group="learn"] .side-group-btn');
     await page.click('.side-link[data-route="academy/tutor"]');
     await page.waitForSelector('#tutorPanel:not([hidden])');
     assert.equal(await page.getAttribute('.side-link[data-route="academy/tutor"]', 'aria-current'), 'page');
@@ -477,6 +478,7 @@ describe('sidebar and icon system', () => {
     await page.waitForSelector('#page-prayer:not([hidden]) .hijri-card');
     // Header: SVG icons, the theme icon follows the theme.
     assert.equal(await page.locator('.site-header .header-bar svg.ico').count() >= 4, true);
+    await page.click('#toolsButton');
     await page.click('#themeToggle');
     assert.equal(await page.getAttribute('#themeToggle .theme-icon', 'data-icon'), 'sun');
     await close(s);

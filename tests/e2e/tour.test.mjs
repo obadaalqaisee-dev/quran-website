@@ -36,11 +36,12 @@ describe('video tour', () => {
     await page.waitForSelector('#page-tour:not([hidden]) #tourVideo');
     assert.deepEqual(await showing(page), ['ar']);
     await page.waitForFunction(() => [...document.getElementById('tourVideo').textTracks].find((t) => t.language === 'ar').cues?.length > 30);
-    await page.selectOption('#langSelect', 'es');
+    const language = async (l) => { await page.click('#toolsButton'); await page.selectOption('#langSelect', l); await page.keyboard.press('Escape'); };
+    await language('es');
     assert.deepEqual(await showing(page), ['es']);
     assert.equal(await page.textContent('.tour-chapter >> nth=0 >> span'), TOUR_CHAPTERS[0].es);
     await page.click('[data-sub="en"]');
-    await page.selectOption('#langSelect', 'ar');
+    await language('ar');
     assert.deepEqual(await showing(page), ['en'], 'the visitor’s choice is kept');
     assert.equal(await page.getAttribute('[data-sub="en"]', 'aria-pressed'), 'true');
     await page.click('[data-sub=""]');

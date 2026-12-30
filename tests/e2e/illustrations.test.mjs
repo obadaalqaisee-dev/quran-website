@@ -60,6 +60,7 @@ describe('illustrated steps', () => {
     const s = await open('learn-prayer');
     const src = () => s.page.locator('#postureTutorial .stepper-figure img').getAttribute('src');
     assert.equal(await src(), 'assets/img/prayer/qiyam.svg');
+    await s.page.click('#toolsButton');
     await s.page.click('#themeToggle');
     assert.equal(await src(), 'assets/img/prayer/qiyam.svg#dark');
     await s.page.locator('#postureTutorial .stepper-figure img').scrollIntoViewIfNeeded();

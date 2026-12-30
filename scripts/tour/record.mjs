@@ -49,7 +49,7 @@ const SHOW = {
   }, async run(t) {
     await t.line(0, 0.8); await t.look('.home-prayer'); await t.wait(1.8); await t.look('.home-quran');
     await t.line(1); await t.look('#homePlay'); await t.wait(1.6); await t.look('#homeDailyTitle', 0.3);
-    await t.line(2); await t.scroll(0); await t.point('.side-link[data-route="quran"]'); await t.wait(1); await t.point('.side-link[data-route="reels"], .side-link[data-route="audio"]');
+    await t.line(2); await t.scroll(0); await t.point('.side-link[data-route="quran"]'); await t.wait(1); await t.point('.side-link[data-route="reels"], .side-link[data-route="audio"]'); await t.click('#toolsButton'); await t.wait(1.3); await t.key('Escape');
     await t.line(3, -0.2); for (const r of ['prayer', 'islam', 'academy', 'learn-prayer']) { await t.go(r); await t.wait(0.75); }
   } },
   read: { open: 'quran', async run(t) {
@@ -88,8 +88,9 @@ const SHOW = {
   } },
   times: { open: 'prayer', async run(t) {
     await t.line(0, 0.2); await t.look('.prayer-place', 0.35); await t.click('#prayerPlaceChange'); await t.type('#prayerCitySearch', 'Makkah'); await t.click('#prayerCityResults button >> nth=0', { stay: true }); await t.click('#prayerPlaceForm button[type="submit"]', { stay: true }); await t.look('#prayerLocation', 0.35);
-    await t.line(1, 0.2); await t.go('settings'); await t.wait(0.3); await t.look('#setPrayerMethod', 0.4); await t.wait(1.4);
-    await t.line(2, -0.5); await t.go('prayer'); await t.look('#hijriSection', 0.08); await t.wait(0.5); await t.point('#hcEvents');
+    await t.line(1, 0.1); await t.look('#prayerNow', 0.14); await t.point('#prayerNowLeft'); await t.wait(1.5); await t.point('#prayerNight'); await t.wait(0.5); await t.click('#prayerMonth > summary'); await t.look('#prayerMonth', 0.1);
+    await t.line(2, 0.1); await t.go('settings'); await t.wait(0.2); await t.look('#alertPrayers', 0.4); await t.click('[data-alert-prayer="Dhuhr"]', { stay: true }); await t.wait(1.2); await t.go('prayer'); await t.look('.prayer-alarm', 0.35); await t.point('[data-prayer-calendar]');
+    await t.line(3, -0.3); await t.look('#hijriSection', 0.08); await t.wait(0.5); await t.point('#hcEvents');
   } },
   adhkar: { open: 'adhkar', async run(t) {
     await t.line(0, 1); await t.click('#tab_evening'); await t.wait(0.5); await t.click('#tab_morning'); await t.look('#adhkarModal .tabs', 0.15);
@@ -110,13 +111,13 @@ const SHOW = {
     await t.line(0, 0.8); await t.type('#assistantInput', 'What is Islam?'); await t.key('Enter'); await t.wait(1.2); await t.point('#assistantLog .asst-msg--bot >> nth=-1');
   } },
   anywhere: { open: 'quran', async run(t) {
-    await t.line(0, 0.4); for (const l of ['ar', 'es', 'fr', 'en']) { await t.choose('#langSelect', l); } await t.click('#themeToggle');
+    await t.line(0, 0.1); await t.click('#toolsButton'); for (const l of ['ar', 'es', 'fr', 'en']) { await t.choose('#langSelect', l); } await t.click('#themeToggle');
     await t.line(1, -0.35); await t.phones(); 
   } },
 };
 
 // ------------------------------------------------------------------------------------------------- the recorder
-const CURSOR = `<svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.3z" fill="#fff" stroke="#10244f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const CURSOR = `<svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.3z" fill="#fff" stroke="#48111f" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 function helpers(page, chapter) {
   const sleep = (s) => page.waitForTimeout(Math.max(0, s * 1000 * SLOW));
   const t = {
@@ -165,14 +166,14 @@ const EXTRA = `
 #tour-cursor{position:fixed;left:-4px;top:-2px;z-index:99999;pointer-events:none;transform:translate(900px,420px);transition:transform .42s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 3px 5px #0006)}
 #tour-cursor.tap::after{content:"";position:absolute;left:-14px;top:-14px;width:36px;height:36px;border-radius:50%;border:3px solid #d9b566;animation:tour-tap .5s ease-out both}
 @keyframes tour-tap{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
-#tour-label{position:fixed;left:50%;top:84px;z-index:99998;transform:translateX(-50%);padding:9px 26px;border-radius:99px;background:#0d2149f2;border:1px solid #d9b566;color:#fff;font:700 19px Cairo,sans-serif;pointer-events:none;animation:tour-label 3.2s ease both;box-shadow:0 10px 30px #0005}
+#tour-label{position:fixed;left:50%;top:84px;z-index:99998;transform:translateX(-50%);padding:9px 26px;border-radius:99px;background:#420e1cf2;border:1px solid #d9b566;color:#fff;font:700 19px Cairo,sans-serif;pointer-events:none;animation:tour-label 3.2s ease both;box-shadow:0 10px 30px #0005}
 @keyframes tour-label{0%{opacity:0;translate:0 -14px}12%,80%{opacity:1;translate:0 0}100%{opacity:0}}
-#tour-phones{position:fixed;inset:0;z-index:99997;display:flex;justify-content:center;align-items:center;gap:54px;background:linear-gradient(160deg,#10275a,#081632);opacity:0;pointer-events:none;transition:opacity .5s}
-#tour-phones.on{opacity:1}#tour-phones div{width:304px;height:620px;border-radius:42px;border:9px solid #05070d;box-shadow:0 0 0 2px #d9b56699,0 30px 60px #0008;overflow:hidden;translate:0 60px;transition:translate .8s cubic-bezier(.2,.8,.3,1)}
+#tour-phones{position:fixed;inset:0;z-index:99997;display:flex;justify-content:center;align-items:center;gap:54px;background:linear-gradient(160deg,#521222,#2d0913);opacity:0;pointer-events:none;transition:opacity .5s}
+#tour-phones.on{opacity:1}#tour-phones div{width:304px;height:620px;border-radius:42px;border:9px solid #0c0507;box-shadow:0 0 0 2px #d9b56699,0 30px 60px #0008;overflow:hidden;translate:0 60px;transition:translate .8s cubic-bezier(.2,.8,.3,1)}
 #tour-phones.on div{translate:0 0}#tour-phones div:nth-child(2){transition-delay:.12s}#tour-phones div:nth-child(3){transition-delay:.24s}
 #tour-phones iframe{width:390px;height:820px;border:0;transform:scale(.7334);transform-origin:0 0}`;
 const STAGE = (html) => `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/css/main.css"><style>
-body{margin:0;height:100vh;overflow:hidden;background:#081632}.sky{position:absolute;inset:0;background:url(assets/img/backdrop.svg) center bottom/cover;animation:z 14s linear both}@keyframes z{to{transform:scale(1.07)}}
+body{margin:0;height:100vh;overflow:hidden;background:#2d0913}.sky{position:absolute;inset:0;background:url(assets/img/backdrop.svg) center bottom/cover;animation:z 14s linear both}@keyframes z{to{transform:scale(1.07)}}
 .tour-card{position:absolute;inset:0;display:grid;align-content:start;justify-items:center;padding-top:96px;color:#fff;text-align:center;text-shadow:0 3px 18px #0009}
 .tour-card h1{font:700 76px/1.2 Amiri,serif}.tour-card b{color:#e5c274}.tour-card p{font:400 50px/1.5 Amiri,serif;color:#f0d79d;margin-top:4px}.tour-card i{width:300px;height:2px;margin:16px 0 20px;background:linear-gradient(90deg,#0000,#d9b566,#0000)}.tour-card small{font:600 24px Cairo,sans-serif}
 .tour-card>*{animation:u .9s ease both}.tour-card p{animation-delay:.25s}.tour-card i{animation-delay:.45s}.tour-card small{animation-delay:.65s}@keyframes u{from{opacity:0;transform:translateY(18px)}}</style></head><body><div class="sky"></div>${html}</body></html>`;
@@ -276,7 +277,7 @@ function assemble() {
   }
   writeFileSync(join(REPO, 'assets/js/data/tour.js'), `// Chapters of the video tour (seconds from the start), in the four interface languages. Written by scripts/tour/record.mjs.\nexport const TOUR_CHAPTERS = Object.freeze([\n${CHAPTERS.map((c) => `  { at: ${+c.at.toFixed(2)}, ${Object.entries(c.title).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ')} },`).join('\n')}\n]);\n`);
   const inputs = CHAPTERS.flatMap((c) => ['-i', join(WORK, `${c.id}.mp4`)]);
-  const fades = CHAPTERS.map((c, i) => `[${i}:v]fade=in:d=0.2:color=0x0d2149,fade=out:st=${(c.length - 0.2).toFixed(3)}:d=0.2:color=0x0d2149[v${i}]`).join(';');
+  const fades = CHAPTERS.map((c, i) => `[${i}:v]fade=in:d=0.2:color=0x420e1c,fade=out:st=${(c.length - 0.2).toFixed(3)}:d=0.2:color=0x420e1c[v${i}]`).join(';');
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...inputs, '-i', join(arg('voice'), 'tour.wav'), '-filter_complex',
     `${fades};${CHAPTERS.map((_, i) => `[v${i}]`).join('')}concat=n=${CHAPTERS.length}:v=1[v];[${CHAPTERS.length}:a]loudnorm=I=-16:TP=-1.5,aresample=44100,aformat=channel_layouts=stereo[a]`,
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', join(OUT, 'tour.mp4')], { stdio: 'inherit' });

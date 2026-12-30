@@ -4,8 +4,8 @@
   <defs>
     <style>symbol{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}</style>
   </defs>
-  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7.4 5.9c0-1.6 1.7-2.6 3.100-1.8l9 6.100c1.300.9 1.300 2.700 0 3.600l-9 6.100c-1.400.8-3.100-.2-3.100-1.800z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="5.600" y="4.500" width="4.800" height="15" rx="2.200" fill="currentColor" stroke="none"/><rect x="13.600" y="4.500" width="4.800" height="15" rx="2.200" fill="currentColor" stroke="none"/></symbol>
   <symbol id="prev" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6v12l-9-6z" fill="currentColor"/></symbol>
   <symbol id="next" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6v12l9-6z" fill="currentColor"/></symbol>
   <symbol id="repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11v-1.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></symbol>
@@ -94,4 +94,6 @@
   <symbol id="flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6"/></symbol>
   <symbol id="trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 10.5v5.5M13.8 10.5v5.5"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v6M9.5 11l2.5 2.5 2.5-2.5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="3.200"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="3.200"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5.500" cy="12" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="18.500" cy="12" r="1.900"/></g></symbol>
 </svg>

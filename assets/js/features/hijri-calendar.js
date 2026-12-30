@@ -7,6 +7,7 @@
 //
 // Stored (new keys): hijriPrefs { calendar, adjust }, hijriReminders { ids: [..], last: 'YYYY-MM-DD' }.
 
+import { notify } from '../core/notify.js';
 import { h, localDateKey } from '../core/dom.js';
 import { locale, onLanguageChange, t } from '../core/i18n.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
@@ -139,7 +140,7 @@ function checkReminders() {
   for (const d of due) {
     const body = t(d.when === 'today' ? 'hc_rem_today' : 'hc_rem_tomorrow', { event: t(`hc_ev_${d.id}`) });
     toast(body);
-    try { if ('Notification' in window && Notification.permission === 'granted') new Notification(t('hc_title'), { body, icon: 'assets/icons/icon-192.png', tag: `hijri-${d.id}` }); } catch { /* ignore */ }
+    notify(t('hc_title'), { body, tag: `hijri-${d.id}`, url: '#/prayer' });
   }
 }
 

@@ -1,6 +1,6 @@
 """English narration for scripts/render_narrated_reels.mjs, spoken offline by Kokoro (Apache-2.0).
 
-    pip install sherpa-onnx numpy
+    pip install 'sherpa-onnx<2' numpy      (version 2 does not speak with this voice)
     python3 scripts/narrate_reels.py <model dir> <lines.json> <out dir> [<recitations dir>]
 
 <model dir> is the unpacked kokoro-en-v0_19 of https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models.

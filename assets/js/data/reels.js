@@ -483,6 +483,207 @@ export const REELS = Object.freeze([
       fr: 'Que les hommes n’imitent pas les femmes dans leur parure. En arabe, sous-titré en anglais.',
     },
   },
+  // Supplied by the owner on 2026-12-30; they end with the woven screen (scripts/end_card_weave.mjs).
+  {
+    id: 'reel-merry-christmas', cat: 'reminder', ...files('merry-christmas'), seconds: 72,
+    title: { ar: 'ميري كريسماس؟ موقف وعقيدة', en: '“Merry Christmas?” A matter of creed', es: '¿«Feliz Navidad»? Una cuestión de credo', fr: '« Joyeux Noël » ? Une question de foi' },
+    desc: {
+      ar: 'حوار تمثيلي قصير في التمسك بالعقيدة وترك مشاركة غير المسلمين في أعيادهم الدينية.',
+      en: 'A short acted dialogue on holding to one’s creed and not joining the religious festivals of others. In Arabic.',
+      es: 'Un breve diálogo actuado sobre mantener el credo y no participar en las fiestas religiosas de otros. En árabe.',
+      fr: 'Un court dialogue joué : garder sa foi et ne pas prendre part aux fêtes religieuses des autres. En arabe.',
+    },
+  },
+  {
+    id: 'reel-pray-in-shoes', cat: 'lesson', ...files('pray-in-shoes'), seconds: 37,
+    title: { ar: 'هل تجوز الصلاة بالنعال؟', en: 'May one pray in shoes?', es: '¿Se puede rezar con zapatos?', fr: 'Peut-on prier avec ses chaussures ?' },
+    desc: {
+      ar: 'حوار تمثيلي: الإنكار بلا علم، وصلاة النبي ﷺ بنعليه.',
+      en: 'An acted dialogue: objecting without knowledge, and the Prophet ﷺ praying in his sandals. In Arabic.',
+      es: 'Un diálogo actuado: reprochar sin saber, y el Profeta ﷺ que rezó con sus sandalias. En árabe.',
+      fr: 'Un dialogue joué : reprocher sans savoir, et le Prophète ﷺ qui a prié en sandales. En arabe.',
+    },
+  },
+  {
+    id: 'reel-zamzam', cat: 'reminder', ...files('zamzam'), seconds: 33,
+    title: { ar: 'ماء زمزم لما شُرب له', en: 'Zamzam water is for what it is drunk for', es: 'El agua de Zamzam es para lo que se bebe', fr: 'L’eau de Zamzam est pour ce pour quoi on la boit' },
+    desc: {
+      ar: 'حوار تمثيلي قصير: اشرب ماء زمزم وادعُ الله.',
+      en: 'A short acted dialogue: drink Zamzam water and call upon Allah. In Arabic.',
+      es: 'Un breve diálogo actuado: bebe agua de Zamzam y suplica a Allah. En árabe.',
+      fr: 'Un court dialogue joué : bois l’eau de Zamzam et invoque Allah. En arabe.',
+    },
+  },
+  {
+    id: 'reel-women-recitation', cat: 'lesson', ...files('women-recitation'), seconds: 59,
+    title: { ar: 'استماع الرجل لتلاوة المرأة', en: 'A man listening to a woman’s recitation', es: 'Un hombre que escucha la recitación de una mujer', fr: 'Un homme qui écoute la récitation d’une femme' },
+    desc: {
+      ar: 'حوار تمثيلي في المسألة، ثم ترويج لتطبيق «صاد» لتعليم القرآن.',
+      en: 'An acted dialogue on the question, followed by a promotion of the Quran-teaching app “Saad”. In Arabic.',
+      es: 'Un diálogo actuado sobre la cuestión, seguido de una promoción de la aplicación «Saad» para aprender el Corán. En árabe.',
+      fr: 'Un dialogue joué sur la question, suivi d’une promotion de l’application « Saad » d’apprentissage du Coran. En arabe.',
+    },
+  },
+  {
+    id: 'reel-say-sorry', cat: 'reminder', ...files('say-sorry'), seconds: 32,
+    title: { ar: 'الاعتذار ليس ضعفًا', en: 'Saying sorry is not weakness', es: 'Pedir perdón no es debilidad', fr: 'S’excuser n’est pas une faiblesse' },
+    desc: {
+      ar: 'مشهد قصير: الضعف أن تخطئ وتكابر، لا أن تعتذر.',
+      en: 'A short scene: weakness is being wrong and too proud to admit it, not apologising. In Arabic, with English subtitles.',
+      es: 'Una escena breve: la debilidad es equivocarse y no admitirlo, no disculparse. En árabe, con subtítulos en inglés.',
+      fr: 'Une courte scène : la faiblesse, c’est se tromper par orgueil, non s’excuser. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-utbah', cat: 'lesson', ...files('utbah'), seconds: 119,
+    title: { ar: 'توبة عتبة الغلام', en: 'The repentance of Utbah al-Ghulam', es: 'El arrepentimiento de Utbah al-Ghulam', fr: 'Le repentir d’Utbah al-Ghulam' },
+    desc: {
+      ar: 'قصة مرسومة من أخبار السلف: دخل مجلس الحسن البصري فتاب.',
+      en: 'An illustrated story of the early Muslims: he entered the circle of al-Hasan al-Basri and repented. In Arabic, with English subtitles.',
+      es: 'Una historia ilustrada de los primeros musulmanes: entró en el círculo de al-Hasan al-Basri y se arrepintió. En árabe, con subtítulos en inglés.',
+      fr: 'Une histoire illustrée des premiers musulmans : il entra dans le cercle d’al-Hasan al-Basri et se repentit. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-patched-cloak', cat: 'reminder', ...files('patched-cloak'), seconds: 73,
+    title: { ar: 'خبايا الصالحين عند الموت', en: 'What the righteous kept for their last day', es: 'Lo que los piadosos guardaban para su último día', fr: 'Ce que les pieux gardaient pour leur dernier jour' },
+    desc: {
+      ar: 'قصة مرسومة: ثوب قيام الليل، وجبة الصدقة، وتراب الغزوات.',
+      en: 'An illustrated story: the robe of night prayer, the cloak of charity and the dust of battles. In Arabic, with English subtitles.',
+      es: 'Una historia ilustrada: la túnica del rezo nocturno, el manto de la caridad y el polvo de las batallas. En árabe, con subtítulos en inglés.',
+      fr: 'Une histoire illustrée : l’habit de la prière nocturne, le manteau de l’aumône et la poussière des batailles. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-least-salawat', cat: 'lesson', ...files('least-salawat'), seconds: 371, quran: [33, 56, 56],
+    title: { ar: 'أقل ما تكون به الصلاة على النبي ﷺ', en: 'The least wording of blessings on the Prophet ﷺ', es: 'La fórmula mínima de bendición al Profeta ﷺ', fr: 'La formule minimale de prière sur le Prophète ﷺ' },
+    desc: {
+      ar: 'شرح أ.د. عبد السلام الشويعر لأقوال الفقهاء في الصيغة المجزئة.',
+      en: 'Prof. Abdus-Salam al-Shuway’ir explains the jurists’ views on the sufficient wording. In Arabic, with German subtitles.',
+      es: 'El Prof. Abdus-Salam al-Shuway’ir explica las opiniones de los juristas sobre la fórmula suficiente. En árabe, con subtítulos en alemán.',
+      fr: 'Le Pr Abdus-Salam al-Shuway’ir explique les avis des juristes sur la formule suffisante. En arabe, sous-titré en allemand.',
+    },
+  },
+  {
+    id: 'reel-after-adhan', cat: 'lesson', ...files('after-adhan'), seconds: 31,
+    title: { ar: 'ماذا يقال بعد الأذان؟', en: 'What is said after the adhan?', es: '¿Qué se dice tras el adhan?', fr: 'Que dit-on après l’adhan ?' },
+    desc: {
+      ar: 'الصلاة على النبي ﷺ، ثم دعاء الوسيلة، ثم الدعاء بين الأذان والإقامة.',
+      en: 'Blessings on the Prophet ﷺ, the supplication of al-Wasilah, then supplication before the iqamah. In Arabic, with English subtitles.',
+      es: 'Bendiciones al Profeta ﷺ, la súplica de al-Wasila y la súplica antes de la iqama. En árabe, con subtítulos en inglés.',
+      fr: 'La prière sur le Prophète ﷺ, l’invocation d’al-Wasila, puis l’invocation avant l’iqama. En arabe, sous-titré en anglais.',
+    },
+  },
+  {
+    id: 'reel-salaf-ramadan', cat: 'reminder', ...files('salaf-ramadan'), seconds: 35,
+    title: { ar: 'أحوال السلف في استقبال رمضان', en: 'How the early Muslims welcomed Ramadan', es: 'Cómo recibían Ramadán los primeros musulmanes', fr: 'Comment les premiers musulmans accueillaient Ramadan' },
+    desc: {
+      ar: 'مطلع كلمة لأ.د. عبد السلام الشويعر بمناسبة قرب رمضان.',
+      en: 'The opening of a talk by Prof. Abdus-Salam al-Shuway’ir as Ramadan draws near. In Arabic.',
+      es: 'El comienzo de una charla del Prof. Abdus-Salam al-Shuway’ir ante la llegada de Ramadán. En árabe.',
+      fr: 'Le début d’une causerie du Pr Abdus-Salam al-Shuway’ir à l’approche de Ramadan. En arabe.',
+    },
+  },
+  {
+    id: 'reel-rich-or-poor', cat: 'lesson', ...files('rich-or-poor'), seconds: 226,
+    title: { ar: 'الغني الشاكر أم الفقير الصابر؟', en: 'The grateful rich or the patient poor?', es: '¿El rico agradecido o el pobre paciente?', fr: 'Le riche reconnaissant ou le pauvre patient ?' },
+    desc: {
+      ar: 'الشيخ عبد الرزاق البدر في المفاضلة بينهما، وتنبيه على أحاديث لا تصح.',
+      en: 'Sheikh Abdur-Razzaq al-Badr on which is better, with a warning about unsound hadiths. In Arabic.',
+      es: 'El sheij Abdur-Razzaq al-Badr sobre cuál es mejor, con una advertencia sobre hadices no auténticos. En árabe.',
+      fr: 'Le cheikh Abdur-Razzaq al-Badr sur le meilleur des deux, avec une mise en garde contre des hadiths non authentiques. En arabe.',
+    },
+  },
+  {
+    id: 'reel-not-emotions', cat: 'reminder', ...files('not-emotions'), seconds: 21,
+    title: { ar: 'ديننا ليس مبنيًا على العواطف', en: 'Our religion is not built on emotions', es: 'Nuestra religión no se basa en emociones', fr: 'Notre religion n’est pas bâtie sur les émotions' },
+    desc: {
+      ar: 'الشيخ سليمان الرحيلي: ديننا مبني على قال الله وقال رسوله ﷺ.',
+      en: 'Sheikh Sulayman al-Ruhayli: it is built on what Allah and His Messenger ﷺ said. In Arabic.',
+      es: 'El sheij Sulayman al-Ruhayli: se basa en lo que dijeron Allah y Su Mensajero ﷺ. En árabe.',
+      fr: 'Le cheikh Sulayman al-Ruhayli : elle est bâtie sur la parole d’Allah et de Son Messager ﷺ. En arabe.',
+    },
+  },
+  {
+    id: 'reel-say-tawakkul', cat: 'lesson', ...files('say-tawakkul'), wide: true, seconds: 22,
+    title: { ar: 'توكلت على الله وحده', en: 'I rely upon Allah alone', es: 'Me encomiendo solo a Allah', fr: 'Je m’en remets à Allah seul' },
+    desc: {
+      ar: 'تصحيح عبارة «توكلت على الله ثم عليك»: التوكل عبادة لا تُصرف إلا لله.',
+      en: 'Correcting “I rely upon Allah, then upon you”: reliance is worship, for Allah alone. In Arabic.',
+      es: 'Corrige «me encomiendo a Allah y luego a ti»: encomendarse es adoración, solo para Allah. En árabe.',
+      fr: 'Corrige « je m’en remets à Allah, puis à toi » : s’en remettre est une adoration, pour Allah seul. En arabe.',
+    },
+  },
+  {
+    id: 'reel-sunrise-prayer', cat: 'lesson', ...files('sunrise-prayer'), seconds: 165,
+    title: { ar: 'أجر الجلوس حتى الشروق', en: 'The reward of sitting until sunrise', es: 'La recompensa de quedarse hasta el amanecer', fr: 'La récompense de rester jusqu’au lever du soleil' },
+    desc: {
+      ar: 'شرح أجر الحجة والعمرة، والفرق بين أصل الأجر ومضاعفته، ومن حبسه العذر.',
+      en: 'On the reward of a hajj and umrah, a reward and its multiplication, and those held back by an excuse. In Arabic.',
+      es: 'Sobre la recompensa de un hajj y una umra, la recompensa y su multiplicación, y quien tiene excusa. En árabe.',
+      fr: 'Sur la récompense d’un hajj et d’une omra, la récompense et sa multiplication, et ceux qu’une excuse retient. En arabe.',
+    },
+  },
+  {
+    id: 'reel-now-questioned', cat: 'reminder', ...files('now-questioned'), seconds: 70,
+    title: { ar: 'إنه الآن يُسأل', en: 'He is being questioned now', es: 'Ahora mismo está siendo interrogado', fr: 'Il est interrogé en ce moment' },
+    desc: {
+      ar: 'تذكير بأول ليلة في القبر: اعمل ما دمت في فسحة.',
+      en: 'A reminder of the first night in the grave: act while you still have time. In Arabic.',
+      es: 'Un recordatorio de la primera noche en la tumba: actúa mientras tengas tiempo. En árabe.',
+      fr: 'Un rappel de la première nuit dans la tombe : agis tant que tu en as le temps. En arabe.',
+    },
+  },
+  {
+    id: 'reel-procrastination', cat: 'reminder', ...files('procrastination'), seconds: 96,
+    title: { ar: 'احذر «سوف»', en: 'Beware of “later”', es: 'Cuidado con el «luego»', fr: 'Gare au « plus tard »' },
+    desc: {
+      ar: 'أضر ما على المؤمن التسويف: من الصباح إلى المساء، ومن المساء إلى الصباح.',
+      en: 'Nothing harms a believer like putting off: from morning to evening, and from evening to morning. In Arabic.',
+      es: 'Nada daña más al creyente que aplazar: de la mañana a la tarde y de la tarde a la mañana. En árabe.',
+      fr: 'Rien ne nuit plus au croyant que de remettre : du matin au soir, et du soir au matin. En arabe.',
+    },
+  },
+  {
+    id: 'reel-haram-income', cat: 'reminder', ...files('haram-income'), seconds: 33,
+    title: { ar: 'المال الحرام وبركة البيت', en: 'Unlawful income and the blessing of a home', es: 'El dinero ilícito y la bendición del hogar', fr: 'L’argent illicite et la bénédiction du foyer' },
+    desc: {
+      ar: 'من أسباب قلة البركة وكثرة المشاكل في البيوت: التساهل في أكل الحرام.',
+      en: 'Among the causes of lost blessing and discord at home: taking unlawful income lightly. In Arabic.',
+      es: 'Entre las causas de la falta de bendición y la discordia en casa: tomar a la ligera lo ilícito. En árabe.',
+      fr: 'Parmi les causes du manque de bénédiction et des disputes au foyer : prendre l’illicite à la légère. En arabe.',
+    },
+  },
+  {
+    id: 'reel-sleep-and-food', cat: 'reminder', ...files('sleep-and-food'), wide: true, seconds: 59,
+    title: { ar: 'كثرة النوم والطعام', en: 'Too much sleep and food', es: 'Demasiado sueño y comida', fr: 'Trop de sommeil et de nourriture' },
+    desc: {
+      ar: 'النوم الكثير يجرّ نومًا أكثر، والشبع يثقل البدن ويقسي القلب.',
+      en: 'Much sleep brings more sleep, and a full stomach weighs down the body and hardens the heart. In Arabic.',
+      es: 'Mucho sueño trae más sueño, y la saciedad pesa en el cuerpo y endurece el corazón. En árabe.',
+      fr: 'Beaucoup dormir appelle à dormir plus, et la satiété alourdit le corps et endurcit le cœur. En arabe.',
+    },
+  },
+  {
+    id: 'reel-never-said-no', cat: 'lesson', ...files('never-said-no'), seconds: 170,
+    title: { ar: 'ما ردّ النبي ﷺ سائلًا', en: 'The Prophet ﷺ never turned away one who asked', es: 'El Profeta ﷺ nunca rechazó a quien pedía', fr: 'Le Prophète ﷺ ne repoussait pas qui demandait' },
+    desc: {
+      ar: 'قصة الغريب الذي أخذ أبو جهل ماله، وكيف ردّ له النبي ﷺ حقه.',
+      en: 'The stranger whose money Abu Jahl had taken, and how the Prophet ﷺ got it back for him. In Arabic.',
+      es: 'El forastero a quien Abu Yahl quitó su dinero, y cómo el Profeta ﷺ se lo recuperó. En árabe.',
+      fr: 'L’étranger dont Abu Jahl avait pris l’argent, et comment le Prophète ﷺ le lui fit rendre. En arabe.',
+    },
+  },
+  {
+    id: 'reel-abu-talib', cat: 'lesson', ...files('abu-talib'), seconds: 242,
+    title: { ar: 'النبي ﷺ بعد وفاة أبي طالب', en: 'The Prophet ﷺ after the death of Abu Talib', es: 'El Profeta ﷺ tras la muerte de Abu Talib', fr: 'Le Prophète ﷺ après la mort d’Abu Talib' },
+    desc: {
+      ar: 'من السيرة: كيف حمى أبو طالب ابن أخيه، وكيف اشتد الأذى بعد موته.',
+      en: 'From the Prophet’s life: how Abu Talib protected his nephew, and how the harm grew after his death. In Arabic.',
+      es: 'De la vida del Profeta: cómo Abu Talib protegió a su sobrino y cómo creció el daño tras su muerte. En árabe.',
+      fr: 'De la vie du Prophète : comment Abu Talib protégea son neveu, et comment les torts s’aggravèrent après sa mort. En arabe.',
+    },
+  },
 ]);
 
 /** The clips in a random order. A clip of FOLLOWS stays right after the one it continues. */

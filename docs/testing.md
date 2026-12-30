@@ -3,6 +3,9 @@
 > Latest run (2026-12-24, video tour added and Qibla finder removed): 136 pytest, 162 unit, 193 end-to-end passed (1 live test skipped). Details and changed tests:
 > [transformation_2026-12-24.md](transformation_2026-12-24.md).
 
+> 2026-12-30 (burgundy design, tools menu, prayer page, notifications, 20 reels, new tour): 153 pytest, 174 unit; every end-to-end suite passed
+> except `live` (needs a deployment). New: `tests/unit/prayer-alerts.test.mjs`, `tests/e2e/tools.test.mjs`.
+
 ## Strategy
 
 | Layer | Tool | What it proves |

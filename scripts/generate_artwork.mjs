@@ -59,18 +59,18 @@ function iconSvg({ maskable = false } = {}) {
   const r = maskable ? 0 : 112;
   const k = (1 - inset * 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
-  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2b5f96"/><stop offset="1" stop-color="#12335a"/></radialGradient>
+  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#892c4a"/><stop offset="1" stop-color="#521427"/></radialGradient>
   <pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse">${patternTile('#d8bd7a', 0.16)}</pattern></defs>
   <rect width="${s}" height="${s}" rx="${r}" fill="url(#g)"/>
   <rect width="${s}" height="${s}" rx="${r}" fill="url(#p)"/>
   <g transform="translate(${s / 2} ${s / 2}) scale(${k}) translate(${-s / 2} ${-s / 2})">
     <polygon points="${star(256, 256, 176)}" fill="none" stroke="#d8bd7a" stroke-width="10"/>
     <!-- an open book (mushaf) on a stand -->
-    <path d="M256,206 C214,180 160,176 118,186 V330 C160,320 214,324 256,350 Z" fill="#fbf7ec"/>
+    <path d="M256,206 C214,180 160,176 118,186 V330 C160,320 214,324 256,350 Z" fill="#fffaf0"/>
     <path d="M256,206 C298,180 352,176 394,186 V330 C352,320 298,324 256,350 Z" fill="#f3ead3"/>
     <path d="M256,206 V350" stroke="#b8923f" stroke-width="6"/>
-    <path d="M140,214 C180,206 220,212 244,226 M140,240 C180,232 220,238 244,252 M140,266 C180,258 220,264 244,278 M140,292 C180,284 220,290 244,304" stroke="#1c4f82" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <path d="M268,226 C292,212 332,206 372,214 M268,252 C292,238 332,232 372,240 M268,278 C292,264 332,258 372,266 M268,304 C292,290 332,284 372,292" stroke="#1c4f82" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M140,214 C180,206 220,212 244,226 M140,240 C180,232 220,238 244,252 M140,266 C180,258 220,264 244,278 M140,292 C180,284 220,290 244,304" stroke="#761e3b" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M268,226 C292,212 332,206 372,214 M268,252 C292,238 332,232 372,240 M268,278 C292,264 332,258 372,266 M268,304 C292,290 332,284 372,292" stroke="#761e3b" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7"/>
     <path d="M196,372 L256,336 L316,372" stroke="#d8bd7a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   </g>
 </svg>`;
@@ -94,10 +94,12 @@ await png(iconSvg(), 512, 'assets/icons/icon-512.png');
 await png(iconSvg({ maskable: true }), 512, 'assets/icons/maskable-512.png');
 await png(iconSvg({ maskable: true }), 180, 'assets/icons/apple-touch-icon.png');
 await png(iconSvg(), 32, 'assets/icons/favicon-32.png');
+// The small sign of a notification on Android: only its shape is used, so it is white on nothing.
+await png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><polygon points="${star(256, 256, 236)}" fill="none" stroke="#fff" stroke-width="30"/><path d="M244 200C206 178 166 174 130 182V322C166 314 206 318 244 340ZM268 200C306 178 346 174 382 182V322C346 314 306 318 268 340Z" fill="#fff"/></svg>`, 96, 'assets/icons/badge-96.png');
 // The picture shown when a link to the site is shared (1200×630).
 await page.setViewportSize({ width: 1200, height: 630 });
 const amiri = readFileSync(join(ROOT, 'assets/fonts/amiri-arabic-700-normal.woff2')).toString('base64');
-await page.setContent(`<!doctype html><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${amiri})}body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:A;text-align:center;color:#fff}svg{position:absolute;inset:0;width:100%;height:100%}div{position:absolute;inset:0;background:linear-gradient(#06122a99,#06122a11 70%)}h1{position:absolute;top:44px;width:100%;margin:0;font-size:112px;line-height:1.5;text-shadow:0 4px 30px #000a}p{position:absolute;top:212px;width:100%;margin:0;font-size:44px;color:#e6c98a;text-shadow:0 2px 14px #000c}</style>${backdrop()}<div></div><h1 dir="rtl">القرآن الكريم</h1><p dir="rtl">كتاب الله هدى ورحمة</p>`);
+await page.setContent(`<!doctype html><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${amiri})}body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:A;text-align:center;color:#fff}svg{position:absolute;inset:0;width:100%;height:100%}div{position:absolute;inset:0;background:linear-gradient(#26070f99,#26070f11 70%)}h1{position:absolute;top:44px;width:100%;margin:0;font-size:112px;line-height:1.5;text-shadow:0 4px 30px #000a}p{position:absolute;top:212px;width:100%;margin:0;font-size:44px;color:#e6c98a;text-shadow:0 2px 14px #000c}</style>${backdrop()}<div></div><h1 dir="rtl">القرآن الكريم</h1><p dir="rtl">كتاب الله هدى ورحمة</p>`);
 await page.evaluate(() => document.fonts.ready);
 out('assets/img/share.png', await page.screenshot());
 await browser.close();

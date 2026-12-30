@@ -7,7 +7,7 @@
  * - Audio and video are never intercepted (range requests must go straight to the media servers).
  * - Prayer times and audio look-ups are never cached here (they are time/location dependent).
  */
-const VERSION = 'v7.3.2';
+const VERSION = 'v8.0.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'quran-data-v1';
 const DATA_LIMIT = 300;
@@ -48,6 +48,7 @@ const SHELL_FILES = [
   'assets/js/features/surah-picker.js', 'assets/js/features/global-player.js', 'assets/js/data/translations-redesign.js', 'assets/img/icons.svg',
   'assets/js/core/prayer-calc.js', 'assets/js/features/hijri-calendar.js', 'assets/js/features/ayah-card.js', 'assets/js/features/tajweed.js', 'assets/js/features/tutor.js', 'assets/js/features/tour.js', 'assets/js/data/tour.js',
   'assets/video/tour/poster.webp', 'assets/video/tour/poster-home.webp', 'assets/video/tour/ar.vtt', 'assets/video/tour/es.vtt', 'assets/video/tour/en.vtt',
+  'assets/js/core/notify.js', 'assets/js/core/prayer-alerts.js', 'assets/js/data/translations-tools.js', 'assets/js/features/prayer-extras.js', 'assets/js/features/tools-menu.js', 'assets/icons/badge-96.png',
   'assets/js/core/reels-store.js', 'assets/js/data/reels.js', 'assets/js/data/translations-reels.js', 'assets/js/features/reels.js',
 ];
 
@@ -106,12 +107,15 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// Focus the site when a prayer notification is clicked.
+// A click on a notification (or on one of its buttons) opens the page it is about, in the open tab when there is one.
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  const wanted = event.action || event.notification.data?.url || '#/';
+  const url = /^#\/[\w/-]*$/.test(wanted) ? wanted : '#/';
   event.waitUntil((async () => {
-    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    if (all.length) return all[0].focus();
-    return self.clients.openWindow('./');
+    const [client] = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (!client) return self.clients.openWindow(`./${url}`);
+    client.postMessage({ type: 'open', url });
+    return client.focus();
   })());
 });

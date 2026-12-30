@@ -56,8 +56,11 @@ The landscapes are drawn by `scripts/reel_studio.mjs`; no third-party pictures o
 `al-aqsa` is the owner's own video of the courtyard (played twice) with 48 seconds of the nasheed «تبصرة» by محمد المقيط (2016), from 1:09.7. The recording
 was the copy at <https://archive.org/details/qalb_js_hotmail_20160305_0511>, which states no licence: the owner chose to use it on their own responsibility.
 
-Every clip and the tour end with the same animated black screen (a point of light draws an eight-pointed star, then the developer's
+The clips added up to 2026-12-28 end with the same animated black screen (a point of light draws an eight-pointed star, then the developer's
 name is written letter by letter): `node scripts/end_card.mjs <file>`. It replaces the earlier still screen when a file has one.
+
+The 20 clips added on 2026-12-30 and the tour end with another one, «dev by oba#da»: `node scripts/end_card.mjs --design weave <file>` (drawn by
+`scripts/end_card_weave.mjs`). It is quiet at the owner's request: a faint lattice, an arch drawn in one line, and a # woven from four threads; no flashes, sparks or sound.
 
 The tour is recorded from the site: `scripts/tour/script.mjs` holds the words, `scripts/tour/record.mjs` what the screen shows. The voice is
 synthetic (Kokoro); the ayahs are the recitations of Mishary Alafasy and Abu Bakr al-Shatri from mp3quran. The recitation practice
@@ -72,5 +75,8 @@ in it is simulated: no person was recorded.
   republished, and the statements in them, were not checked. Titles and descriptions come from the text on screen and a machine transcription.
   `history-seth` and `abu-jahl` stand for prophets with faceless or light figures, and `umar-islam` and `umar-letter` for companions; the rule
   above (never drawn) covers only the clips made for the site.
+* The 20 clips added on 2026-12-30 were supplied by the owner in the same way, and the same applies to them. Speakers are named only where the video names them.
+  `women-recitation` ends with a promotion of the app «Saad» and `never-said-no` shows a sponsor's logo, although the page says it has no advertisements:
+  the description of the first says so.
 * The other nine clips were supplied by the owner; the right to republish them was not checked. `reel-recitation` does not name its
   surah or reciter because the video does not.

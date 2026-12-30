@@ -15,6 +15,7 @@
 // falls after midnight; tomorrow's Fajr is tomorrow's own time. Verification: docs/prayer_times_verification.md.
 
 import { getPrayerTimes } from '../core/api.js';
+import { icon } from '../core/icons.js';
 import { debounce, h, localDateKey, pad2 } from '../core/dom.js';
 import { getLang, isArabic, locale, onLanguageChange, t } from '../core/i18n.js';
 import { COUNTRY_METHOD, DEFAULT_ZONE, calculationFor, choosablePlaces, deviceTimeZone, placeById, regionForZone, wallClock } from '../core/prayer-regions.js';
@@ -23,12 +24,16 @@ import { cleanPlace, describePosition, largestCityIn, searchCities } from '../co
 import { getSettings, onSettingsChange } from '../core/settings.js';
 import { KEYS, getJSON, setJSON } from '../core/storage.js';
 import { toast } from '../core/toast.js';
+import { chime, notify } from '../core/notify.js';
+import { claimAlert, loadAlerts } from '../core/prayer-alerts.js';
 
+const ICONS = { Fajr: 'crescent', Dhuhr: 'sun', Asr: 'cloud-sun', Maghrib: 'sunset', Isha: 'moon' };
+const prayerIcon = (name) => h('span', { class: 'prayer-ico' }, icon(name));
 const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 const notifyBeforeMin = () => getSettings().notifyBefore; // default 10, as the original
 
 const state = {
-  data: null, source: null, dateKey: null, timer: null, failed: false, notified: new Set(),
+  data: null, source: null, dateKey: null, timer: null, failed: false,
   zone: null, // IANA time zone of the place the times are for (null → the device's)
   region: null, // { country, city_ar, city_en } of that place, when known
   calc: null, // { method, school } used for the times shown
@@ -87,12 +92,12 @@ function renderGrid() {
   if (!state.data) return;
   const next = upcomingPrayer();
   const cards = PRAYERS.map((key) => h('div', {
-    class: `prayer-card${next?.key === key ? ' next' : ''}`,
+    class: `prayer-card${next?.key === key ? ' next' : state.days[1].instants[key] <= Date.now() ? ' is-past' : ''}`,
     attrs: next?.key === key ? { 'aria-current': 'time' } : {},
-  }, h('h3', { text: prayerLabel(key) }), h('p', { dir: 'ltr', text: formatTime(state.data.timings[key]) })));
+  }, prayerIcon(ICONS[key]), h('h3', { text: prayerLabel(key) }), h('p', { dir: 'ltr', text: formatTime(state.data.timings[key]) })));
   // Sunrise: the end of Fajr's time (not a prayer: no notification, never the "next prayer").
   if (state.data.timings.Sunrise) {
-    cards.splice(1, 0, h('div', { class: 'sunrise-card' },
+    cards.splice(1, 0, h('div', { class: 'sunrise-card' }, prayerIcon('sunrise'),
       h('h3', { text: t('pr_sunrise') }), h('p', { dir: 'ltr', text: formatTime(state.data.timings.Sunrise) }),
       h('span', { class: 'small', text: t('pr_sunrise_note') })));
   }
@@ -202,16 +207,13 @@ function tick() {
 const notificationsEnabled = () => getJSON(KEYS.notify, false) === true
   && 'Notification' in window && Notification.permission === 'granted';
 
-async function showNotification(body) {
-  const title = t('notify_title');
-  // One tag per notification text, so a "before" and a "now" notification do not replace each other, and a
-  // repeated one (e.g. after a reload) replaces its earlier copy instead of stacking.
-  const options = { body, icon: 'assets/icons/icon-192.png', badge: 'assets/icons/favicon-32.png', lang: locale(), tag: `prayer-${body.length}-${body.slice(0, 24)}` };
-  try {
-    const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) { await reg.showNotification(title, options); return; }
-  } catch { /* fall back to the page API */ }
-  try { new Notification(title, options); } catch { /* ignore */ }
+/** One tag per prayer: "it is time" replaces the reminder of the same prayer instead of standing beside it. */
+function announce(prayer, day, body, { now = false } = {}) {
+  if (loadAlerts().sound) chime();
+  return notify(t('notify_title'), {
+    body, tag: `prayer-${day}-${prayer}`, url: '#/prayer', urgent: now,
+    actions: [{ url: '#/prayer', title: t('px_open') }, ...(now ? [{ url: '#/adhkar', title: t('px_adhkar') }] : [])],
+  });
 }
 
 // Browsers throttle timers in background tabs (to about once a minute), so notifications must not
@@ -226,16 +228,12 @@ function maybeNotify(next, secondsLeft) {
   const now = Date.now();
   if (previous && previous.time.getTime() !== next.time.getTime() && previous.time <= now
       && now - previous.time < 5 * 60 * 1000) {
-    const key = `${localDateKey(previous.time)}:${previous.key}:now`;
-    if (!state.notified.has(key)) {
-      state.notified.add(key);
-      showNotification(t('notify_now', { prayer: prayerLabel(previous.key) }));
-    }
+    const day = localDateKey(previous.time);
+    if (claimAlert(previous.key, day, 'now')) announce(previous.key, day, t('notify_now', { prayer: prayerLabel(previous.key) }), { now: true });
   }
-  const before = `${localDateKey(next.time)}:${next.key}:before`;
-  if (secondsLeft > 0 && secondsLeft <= notifyBeforeMin() * 60 && !state.notified.has(before)) {
-    state.notified.add(before);
-    showNotification(t('notify_before', { min: Math.ceil(secondsLeft / 60), prayer: prayerLabel(next.key) }));
+  const day = localDateKey(next.time);
+  if (secondsLeft > 0 && secondsLeft <= notifyBeforeMin() * 60 && claimAlert(next.key, day, 'before')) {
+    announce(next.key, day, t('notify_before', { min: Math.ceil(secondsLeft / 60), prayer: prayerLabel(next.key) }));
   }
 }
 
@@ -254,7 +252,7 @@ export async function requestPrayerNotifications(button) {
   }
   const permission = await Notification.requestPermission();
   setJSON(KEYS.notify, permission === 'granted');
-  toast(permission === 'granted' ? t('toast_notify_granted') : t('toast_notify_denied'));
+  toast(permission === 'granted' ? t('px_granted') : t('px_denied'), { duration: 6000 });
   renderNotifyButton(button);
 }
 
@@ -272,7 +270,7 @@ function saveLocation(value) { setJSON(KEYS.prayerLocation, value); }
 
 const cityName = (p) => (getLang() === 'ar' ? p.city_ar : p.city_en);
 const withCountry = (name, country) => (country ? `${name}${isArabic() ? '، ' : ', '}${countryName(country)}` : name);
-function placeLabel() {
+export function placeLabel() {
   if (state.source === 'coords' && state.coords) return t('pr_place_coords', { lat: state.coords.latitude.toFixed(2), lng: state.coords.longitude.toFixed(2) });
   if (state.source === 'geo') return state.region?.city_en ? `${t('pr_place_geo')} (${withCountry(cityName(state.region), state.region.country)})` : t('pr_place_geo');
   if (state.region) return withCountry(cityName(state.region), state.region.country);
@@ -576,6 +574,20 @@ export const prayerCalculation = () => state.calc;
 /** Today's timings and Hijri date as loaded for the prayer page ({ timings, hijri }), or null while loading. */
 export const prayerData = () => state.data;
 export const prayerFailed = () => !state.data && !!state.failed;
+export const placeZone = () => state.zone;
+/** Any day of the place the times are for: 0 is today there. { date, timings, instants } */
+export function placeDay(shift) {
+  if (shift >= -1 && shift <= 1) return { date: noonOf(shift), ...state.days[shift + 1] };
+  const s = getSettings();
+  const date = noonOf(shift);
+  return { date, ...calculate({ coords: state.coords, zone: state.zone }, state.calc, civil(date), { highLatitudeRule: s.highLatitude, adjustments: s.prayerAdjust }) };
+}
+function noonOf(shift) {
+  const d = placeNow();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + shift);
+  return d;
+}
 export const reloadPrayers = () => load();
 export const PRAYER_KEYS = PRAYERS;
 
