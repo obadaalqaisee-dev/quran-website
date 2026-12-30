@@ -301,9 +301,15 @@ export function autoReveal(page) {
   if (process.env.E2E_FAST) page.setDefaultTimeout(8000);
   const reveal = async (selector) => {
     if (typeof selector !== 'string') return;
+    // Folded controls open through the site's own buttons, which work once the page has started.
+    if (await page.evaluate((sel) => { try { return !!document.querySelector(sel)?.closest('#toolsMenu, .side-list, #gpTools'); } catch { return false; } }, selector).catch(() => false)) await page.waitForFunction(() => document.documentElement.classList.contains('js-ready')).catch(() => {});
     await page.evaluate((sel) => {
       let el = null;
       try { el = document.querySelector(sel); } catch { return; }
+      const group = el?.closest('.side-list[hidden]')?.closest('.side-group'); // a folded group of the sidebar
+      if (group && el.matches('.side-link')) group.querySelector('.side-group-btn').click();
+      if (el?.closest('#toolsMenu[hidden]')) document.getElementById('toolsButton').click(); // the header's shared menu
+      if (el?.closest('#gpTools') && getComputedStyle(document.getElementById('gpTools')).display === 'none') document.getElementById('gpMore').click();
       const target = el?.closest('.page');
       if (target && target.hidden) { // replace (not push) the history entry, so the tests' back/forward steps are unchanged
         history.replaceState(history.state, '', `#/${target.dataset.page === 'home' ? '' : target.dataset.page}`);

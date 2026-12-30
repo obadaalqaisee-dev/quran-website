@@ -23,6 +23,8 @@ async function open({ viewport = { width: 1366, height: 900 }, hash = '', storag
   return { context, page, errors };
 }
 const close = async ({ context, errors }) => { await context.close(); assert.deepEqual(errors, [], 'no JavaScript errors'); };
+/** Open every folded group of the sidebar. */
+const unfold = (page) => page.evaluate(() => document.querySelectorAll('.side-group-btn[aria-expanded="false"]').forEach((b) => b.click()));
 const plain = (text) => String(text).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
 const visiblePage = (page) => page.evaluate(() => [...document.querySelectorAll('.page')].filter((p) => !p.hidden).map((p) => p.dataset.page).join(','));
 const activeLink = (page) => page.evaluate(() => document.querySelector('.side-link[aria-current="page"]')?.dataset.route ?? null);
@@ -33,6 +35,8 @@ describe('navigation', () => {
     const { page } = s;
     assert.equal(await visiblePage(page), 'home');
     assert.equal(await activeLink(page), 'home');
+    assert.ok(!(await page.isVisible('.side-link[data-route="academy"]')), 'the secondary groups start folded');
+    await unfold(page);
     for (const route of ['quran', 'tafsir', 'audio', 'memorize', 'learn-prayer', 'academy', 'islam', 'adhkar', 'prayer', 'progress', 'notes', 'profile', 'settings', 'journey', 'assistant', 'favorites']) {
       await page.click(`.side-link[data-route="${route}"]`);
       assert.equal(await visiblePage(page), route, route);
@@ -119,6 +123,7 @@ describe('navigation', () => {
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.documentElement.classList.contains('sidebar-open'));
     await page.click('#sidebarToggle');
+    await unfold(page);
     await page.click('.side-link[data-route="adhkar"]');
     assert.equal(await visiblePage(page), 'adhkar');
     assert.ok(!(await page.evaluate(() => document.documentElement.classList.contains('sidebar-open'))));
@@ -176,6 +181,7 @@ describe('Quran Journey', () => {
     const s = await open({ hash: '#/journey/prayer', storage: { learningProgress: JSON.stringify({ lessons: { wudu: '2026-11-20' } }) } });
     const { page } = s;
     assert.equal(await page.locator('.jr-step .jr-step-num.is-done').count(), 1, 'wudu lesson already finished');
+    await unfold(page);
     await page.click('.side-link[data-route="journey/reminders"]');
     await page.check('#rem-quran');
     await page.fill('#journeyReminders input[type="time"] >> nth=0', '21:30');

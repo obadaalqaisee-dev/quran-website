@@ -14,9 +14,9 @@ import { fixSurahName } from '../core/arabic.js';
 import { toast } from '../core/toast.js';
 
 export const THEMES = Object.freeze({
-  lapis: { bg: ['#102a5c', '#1f4e96'], text: '#fffdf7', accent: '#e6c98a', sub: '#dbe4f3' },
-  ivory: { bg: ['#fbf7ee', '#efe6d2'], text: '#141c2a', accent: '#7a5a1e', sub: '#4f5868' },
-  night: { bg: ['#0b1120', '#17233b'], text: '#f3eee0', accent: '#d4b46a', sub: '#a9b4c6' },
+  lapis: { bg: ['#541223', '#89223f'], text: '#fffdf7', accent: '#e6c98a', sub: '#f0e2de' },
+  ivory: { bg: ['#fbf7ee', '#efe6d2'], text: '#271419', accent: '#7a5a1e', sub: '#614b51' },
+  night: { bg: ['#1d0b10', '#36171f'], text: '#f3eee0', accent: '#d4b46a', sub: '#c3acb0' },
   sand: { bg: ['#efe2c6', '#e2cfa6'], text: '#2a2217', accent: '#6b4d17', sub: '#4d4232' },
 });
 export const SIZES = Object.freeze({ square: [1080, 1080], story: [1080, 1920], wide: [1200, 675] });

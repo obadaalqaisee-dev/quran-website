@@ -80,7 +80,7 @@ function runAction(action) {
   else if (action.run === 'plan') actions.openPlan();
   else if (action.run === 'rosary') openTasbeeh();
   else if (action.run === 'theme') document.getElementById('themeToggle')?.click();
-  else if (action.run === 'language') document.getElementById('langSelect')?.focus();
+  else if (action.run === 'language') { if (document.getElementById('toolsMenu').hidden) document.getElementById('toolsButton').click(); document.getElementById('langSelect').focus(); } // it is in the header's shared menu
 }
 
 /** Knowledge-base actions ({ route } | { dialog } | { lesson } | { href } | { run }). */

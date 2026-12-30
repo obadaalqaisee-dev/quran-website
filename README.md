@@ -20,7 +20,7 @@ A bilingual (Arabic-first, also English, Spanish and French) Quran platform:
 - a **global Quran player** on every page: choose any of the 114 surahs and a reciter without leaving the page;
 - prayer times for any place in the world, calculated on the device (checked against the JPL ephemeris and published
   timetables; works offline), with city search, coordinates or GPS, 21 calculation methods, both Asr schools, three
-  high-latitude rules, personal adjustments, a live countdown and notifications, aladhan.com as a second opinion, a **Hijri calendar** with
+  high-latitude rules, personal adjustments, a live countdown, the month's timetable, notifications you can choose per prayer, a calendar file whose alarms work with the site closed, aladhan.com as a second opinion, a **Hijri calendar** with
   Islamic occasions; **ayah sharing cards** made in the browser;
 - a **Tajweed Mushaf**: optional tajweed colours (17 rules, legend with explanations) as a layer over the verified
   Uthmani text, and an **interactive Quran tutor** (eight stages from the letters to recitation) in the academy;

@@ -13,6 +13,8 @@ import { initFavorites, refreshFavorites } from './features/favorites.js';
 import { initIslamicSearch } from './features/islamic-search.js';
 import { initPlayer, playSurah } from './features/player.js';
 import { initPrayer } from './features/prayer.js';
+import { initPrayerExtras } from './features/prayer-extras.js';
+import { initToolsMenu } from './features/tools-menu.js';
 import { initProfile, welcome } from './features/profile.js';
 import { initReader, readSurah } from './features/reader.js';
 import { initRosary } from './features/rosary.js';
@@ -79,6 +81,8 @@ function hideBrokenHero() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  // A click on a notification: the service worker names the page to open.
+  navigator.serviceWorker.addEventListener('message', (event) => { if (event.data?.type === 'open' && /^#\/[\w/-]*$/.test(event.data.url)) location.hash = event.data.url; });
   const register = () => { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { /* offline support is optional */ }); };
   if (document.readyState === 'complete') register();
   else window.addEventListener('load', register);
@@ -102,6 +106,7 @@ async function boot() {
   setRevealHandler(revealElement);
   safely('initSidebar', () => initSidebar());
   initTheme();
+  safely('initToolsMenu', () => initToolsMenu());
   initLanguageSelect();
   initTopButton();
   hideBrokenHero();
@@ -120,6 +125,7 @@ async function boot() {
   safely('initFavorites', () => initFavorites({ readSurah: openReader }));
   safely('initWird', () => initWird());
   safely('initPrayer', () => initPrayer());
+  safely('initPrayerExtras', () => initPrayerExtras());
   safely('initAdhkar', () => initAdhkar());
   safely('initRosary', () => initRosary());
   safely('initAyahSearch', () => initAyahSearch({ readSurah: openReader }));

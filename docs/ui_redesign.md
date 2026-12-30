@@ -1,5 +1,21 @@
 # UI redesign (2026-12-20, branch `claude/blissful-hamilton-rpqs97`)
 
+## 2026-12-30: burgundy palette, shared tools menu, prayer page, notifications
+
+* **Palette.** Every blue of the interface, the landscapes, the illustrations' clothes and rugs, the icons and the sharing picture became burgundy, crimson
+  or a warm rose. Water in the wudu drawings and one tajweed colour (qalqalah) stay blue: there the colour carries a meaning. The previous «Lapis» tokens:
+  `--primary #1f4e96`, `--primary-strong #14336b`, `--header-bg #102a5c`, `--bg #f5f1e8`; dark `--bg #0b1120`, `--primary #8db4f2`.
+* **Fewer icons at first sight, nothing removed.** The header keeps search and one button; it opens language, dark mode, assistant, settings, reminders,
+  favourites and the tour (`features/tools-menu.js`). The floating assistant button moved there. The sidebar's secondary groups start folded. On a phone the
+  player shows the surah and the transport buttons; reciter, repeat and the full player open from «···».
+* **Play button.** An eight-pointed star that turns slowly while a recitation plays (still with reduced motion).
+* **Prayer page** (`features/prayer-extras.js`). The next prayer with a ring from the previous one, middle and last third of the night (counted from Maghrib
+  to Fajr), an icon for each prayer, the month's timetable with printing; the calculation's details are folded below the times. The calculation did not change.
+* **Notifications** (`core/notify.js`, `core/prayer-alerts.js`). Which prayers, before and/or at the time, a soft tone, a test button; none is repeated after a
+  reload or in a second tab; a click opens the page concerned. **Limit:** without a push server the browser cannot notify when the site is closed. For that, a
+  calendar file with thirty days of times and alarms can be added to the phone's calendar.
+
+
 What was actually implemented and tested in this pass. Items not done are listed in §6 — nothing below is planned
 work presented as finished.
 

@@ -17,8 +17,8 @@
   <meta name="author" content="Oba_Alqaisee">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://obadaalqaisee-dev.github.io/quran-website/">
-  <meta name="theme-color" content="#102a5c" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#070d1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#541223" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18070c" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
   <!-- Open Graph / social -->
@@ -122,6 +122,11 @@
   <link rel="modulepreload" href="assets/js/data/translations-redesign.js">
   <link rel="modulepreload" href="assets/js/data/translations-reels.js">
   <link rel="modulepreload" href="assets/js/data/translations.js">
+  <link rel="modulepreload" href="assets/js/core/notify.js">
+  <link rel="modulepreload" href="assets/js/core/prayer-alerts.js">
+  <link rel="modulepreload" href="assets/js/data/translations-tools.js">
+  <link rel="modulepreload" href="assets/js/features/prayer-extras.js">
+  <link rel="modulepreload" href="assets/js/features/tools-menu.js">
   <link rel="modulepreload" href="assets/js/features/consent.js">
   <link rel="modulepreload" href="assets/js/data/translations-privacy.js">
   <link rel="modulepreload" href="assets/js/features/adhkar.js">
@@ -179,22 +184,28 @@
         <button class="icon-btn" type="button" data-open="islamicSearchModal" data-i18n-aria-label="dash_btn_search" aria-label="البحث الإسلامي" data-i18n-title="dash_btn_search" title="البحث الإسلامي">
           <svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#search"/></svg>
         </button>
-        <label class="lang-wrap">
-          <svg class="lang-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#globe"/></svg>
-          <span class="visually-hidden" data-i18n="lang_label">اللغة</span>
-          <select id="langSelect" class="lang-select">
-            <option value="ar" lang="ar">العربية</option>
-            <option value="en" lang="en">English</option>
-            <option value="es" lang="es">Español</option>
-            <option value="fr" lang="fr">Français</option>
-          </select>
-        </label>
-        <button id="themeToggle" class="icon-btn theme-toggle" type="button" aria-pressed="false" data-i18n-aria-label="theme_toggle" aria-label="تبديل الوضع الليلي" data-i18n-title="theme_toggle" title="تبديل الوضع الليلي">
-          <svg class="theme-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg>
-        </button>
-        <a class="icon-btn" href="#/settings" data-i18n-aria-label="settings_title" aria-label="الإعدادات" data-i18n-title="settings_title" title="الإعدادات">
-          <svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#gear"/></svg>
-        </a>
+        <!-- Everything that is not a main action, in one menu (features/tools-menu.js) -->
+        <div class="tools">
+          <button class="icon-btn" id="toolsButton" type="button" aria-expanded="false" aria-controls="toolsMenu" data-i18n-aria-label="tm_open" aria-label="أدوات الموقع" data-i18n-title="tm_open" title="أدوات الموقع"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#grid"/></svg></button>
+          <div class="tools-menu" id="toolsMenu" role="group" data-i18n-aria-label="tm_open" aria-label="أدوات الموقع" hidden>
+            <label class="lang-wrap">
+              <svg class="lang-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#globe"/></svg>
+              <span data-i18n="lang_label">اللغة</span>
+              <select id="langSelect" class="lang-select">
+                <option value="ar" lang="ar">العربية</option>
+                <option value="en" lang="en">English</option>
+                <option value="es" lang="es">Español</option>
+                <option value="fr" lang="fr">Français</option>
+              </select>
+            </label>
+            <button id="themeToggle" class="tool-tile theme-toggle" type="button" aria-pressed="false"><svg class="theme-icon ico" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg><span data-i18n="tm_dark">الوضع الليلي</span></button>
+            <button id="assistantFab" class="tool-tile" type="button" data-open="assistantModal"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg><span data-i18n="asst_open">المساعد</span></button>
+            <a class="tool-tile" href="#/settings"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#gear"/></svg><span data-i18n="settings_title">الإعدادات</span></a>
+            <a class="tool-tile" href="#/journey/reminders"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg><span data-i18n="sb_reminders">التذكيرات اليومية</span></a>
+            <a class="tool-tile" href="#/favorites"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#star"/></svg><span data-i18n="side_favorites">المفضلة</span></a>
+            <a class="tool-tile" href="#/tour"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#film"/></svg><span data-i18n="tm_tour">شرح الموقع</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -217,7 +228,7 @@
         </ul>
 
         <div class="side-group" data-group="quran">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgQuran"><span class="side-label" data-i18n="sbg_quran">القرآن الكريم</span><span class="chev" aria-hidden="true"></span></button>
+          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgQuran"><svg class="group-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#book"/></svg><span class="side-label" data-i18n="sbg_quran">القرآن الكريم</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgQuran">
             <li><a class="side-link" href="#/quran" data-route="quran"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#book"/></svg><span class="side-label" data-i18n="sb_quran">المصحف وفهرس السور</span></a></li>
             <li><a class="side-link" href="#/read" data-route="read"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#bookmark"/></svg><span class="side-label" data-i18n="sb_continue">متابعة القراءة</span></a></li>
@@ -229,8 +240,8 @@
         </div>
 
         <div class="side-group" data-group="learn">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgLearn"><span class="side-label" data-i18n="sbg_memo">الحفظ والتعلم</span><span class="chev" aria-hidden="true"></span></button>
-          <ul class="side-list" id="sgLearn">
+          <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgLearn"><svg class="group-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#cap"/></svg><span class="side-label" data-i18n="sbg_memo">الحفظ والتعلم</span><span class="chev" aria-hidden="true"></span></button>
+          <ul class="side-list" id="sgLearn" hidden>
             <li><a class="side-link" href="#/memorize" data-route="memorize"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span class="side-label" data-i18n="sb_memorize">التسميع والحفظ</span></a></li>
             <li><a class="side-link" href="#/memorize/plan" data-route="memorize/plan"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg><span class="side-label" data-i18n="sb_revision">خطتي ومراجعاتي</span></a></li>
             <li><a class="side-link" href="#/academy/tutor" data-route="academy/tutor"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#letters"/></svg><span class="side-label" data-i18n="sb_tutor">المعلّم القرآني</span></a></li>
@@ -243,8 +254,8 @@
         </div>
 
         <div class="side-group" data-group="worship">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgWorship"><span class="side-label" data-i18n="sbg_worship">العبادات اليومية</span><span class="chev" aria-hidden="true"></span></button>
-          <ul class="side-list" id="sgWorship">
+          <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgWorship"><svg class="group-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#beads"/></svg><span class="side-label" data-i18n="sbg_worship">العبادات اليومية</span><span class="chev" aria-hidden="true"></span></button>
+          <ul class="side-list" id="sgWorship" hidden>
             <li><a class="side-link" href="#/prayer" data-route="prayer"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#clock"/></svg><span class="side-label" data-i18n="sb_prayer">مواقيت الصلاة والتقويم الهجري</span></a></li>
             <li><a class="side-link" href="#/adhkar" data-route="adhkar"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#beads"/></svg><span class="side-label" data-i18n="sb_adhkar">الأذكار وحصن المسلم</span></a></li>
             <li><a class="side-link" href="#/tasbih" data-route="tasbih"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#counter"/></svg><span class="side-label" data-i18n="sb_tasbih">المسبحة الإلكترونية</span></a></li>
@@ -253,8 +264,8 @@
         </div>
 
         <div class="side-group" data-group="me">
-          <button type="button" class="side-group-btn" aria-expanded="true" aria-controls="sgMe"><span class="side-label" data-i18n="sbg_me">لوحتي الشخصية</span><span class="chev" aria-hidden="true"></span></button>
-          <ul class="side-list" id="sgMe">
+          <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgMe"><svg class="group-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#user"/></svg><span class="side-label" data-i18n="sbg_me">لوحتي الشخصية</span><span class="chev" aria-hidden="true"></span></button>
+          <ul class="side-list" id="sgMe" hidden>
             <li><a class="side-link" href="#/progress" data-route="progress"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#chart"/></svg><span class="side-label" data-i18n="sb_progress">تقدمي والورد اليومي</span></a></li>
             <li><a class="side-link" href="#/notes" data-route="notes"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#note"/></svg><span class="side-label" data-i18n="notes_tool">ملاحظاتي</span></a></li>
             <li><a class="side-link" href="#/profile" data-route="profile"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#user"/></svg><span class="side-label" data-i18n="side_profile">حسابي</span></a></li>
@@ -263,7 +274,7 @@
         </div>
 
         <div class="side-group" data-group="more">
-          <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgMore"><span class="side-label" data-i18n="sbg_more">المزيد</span><span class="chev" aria-hidden="true"></span></button>
+          <button type="button" class="side-group-btn" aria-expanded="false" aria-controls="sgMore"><svg class="group-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#grid"/></svg><span class="side-label" data-i18n="sbg_more">المزيد</span><span class="chev" aria-hidden="true"></span></button>
           <ul class="side-list" id="sgMore" hidden>
             <li><button type="button" class="side-link" data-open="contactModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span class="side-label" data-i18n="side_contact">تواصل معنا</span></button></li>
             <li><button type="button" class="side-link" data-open="donateModal"><svg class="side-ico ico" aria-hidden="true"><use href="assets/img/icons.svg#heart"/></svg><span class="side-label" data-i18n="side_donate">تبرع</span></button></li>
@@ -1083,12 +1094,30 @@
           <h2 id="prayerTitle" data-i18n="prayer_title">مواقيت الصلاة</h2>
           <p>
             <span id="prayerLocation" data-i18n="prayer_subtitle">جاري تحديد موقعك لضبط المواقيت... 📍</span><br>
-            <strong id="hijriDateDisplay" class="hijri-date"></strong><br>
-            <span id="prayerMethodInfo" class="prayer-method-info small" hidden></span><br>
-            <span id="prayerSource" class="prayer-source small" hidden></span>
+            <strong id="hijriDateDisplay" class="hijri-date"></strong>
           </p>
         </header>
         <p class="prayer-warning" id="prayerWarning" role="status" hidden></p>
+        <!-- The next prayer (features/prayer-extras.js): the ring fills from the previous prayer to the next one -->
+        <article class="prayer-now" id="prayerNow" hidden>
+          <div class="prayer-ring" id="prayerRing">
+            <p class="prayer-now-label" data-i18n="px_next">الصلاة القادمة</p>
+            <h3 class="prayer-now-name" id="prayerNowName"></h3>
+            <p class="prayer-now-left" id="prayerNowLeft" dir="ltr"></p>
+            <p class="prayer-now-time" id="prayerNowTime" dir="ltr"></p>
+          </div>
+          <div class="prayer-now-side">
+            <p id="prayerNowPrevious"></p>
+            <div class="prayer-night" id="prayerNight"></div>
+            <p class="prayer-now-actions">
+              <button class="btn btn-primary btn-small" type="button" data-notify-btn data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
+              <a class="btn btn-ghost btn-small" href="#/settings" data-i18n="home_prayer_settings">إعدادات التنبيه</a>
+            </p>
+          </div>
+        </article>
+        <div class="prayer-grid" id="prayerGrid" aria-live="polite">
+          <div class="loading" data-i18n="loading_prayers">جاري جلب مواقيت الصلاة...</div>
+        </div>
         <div class="prayer-place card">
           <p class="prayer-place-row">
             <span class="prayer-place-label"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#compass"/></svg> <strong data-i18n="pr_place_label">الموقع المعتمد للمواقيت:</strong> <span id="prayerPlaceName"></span></span>
@@ -1115,19 +1144,25 @@
             <p class="small muted" data-i18n="pr_place_privacy">يُحفظ اختيارك على جهازك فقط. تُقرَّب الإحداثيات إلى منزلتين عشريتين (نحو 1 كم) قبل طلب المواقيت، وهذا يغيّرها بثوانٍ فقط.</p>
           </form>
         </div>
-        <div class="prayer-grid" id="prayerGrid" aria-live="polite">
-          <div class="loading" data-i18n="loading_prayers">جاري جلب مواقيت الصلاة...</div>
-        </div>
+        <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
+        <details class="prayer-details prayer-month card" id="prayerMonth">
+          <summary><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg> <span data-i18n="px_month">مواقيت الشهر كاملًا</span></summary>
+          <p class="prayer-month-title" id="prayerMonthTitle"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="prayerMonthTitle"><table class="month-table" id="prayerMonthTable"></table></div>
+          <p class="prayer-tools"><button type="button" class="btn btn-soft btn-small" id="prayerPrint" data-i18n="px_print">طباعة الجدول</button></p>
+        </details>
+        <section class="card prayer-alarm">
+          <h3 class="card-title"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg> <span data-i18n="px_calendar_title">منبّه يعمل والموقع مغلق</span></h3>
+          <p class="small muted" data-i18n="px_calendar_note">ينزّل ملف تقويم فيه مواقيت الثلاثين يومًا القادمة لمكانك. افتحه بتطبيق التقويم، فينبّهك هاتفك وقت كل صلاة. إذا سافرت أو انتهت المدة فأنشئ ملفًا جديدًا.</p>
+          <button type="button" class="btn btn-soft btn-small" data-prayer-calendar data-i18n="px_calendar_btn">أضف المواقيت إلى تقويم هاتفي</button>
+        </section>
         <details class="prayer-details card">
           <summary data-i18n="pr_details">كيف حُسبت هذه المواقيت؟</summary>
+          <p id="prayerMethodInfo" class="prayer-method-info small" hidden></p>
+          <p id="prayerSource" class="prayer-source small" hidden></p>
           <div id="prayerDetails"></div>
           <p class="small muted" data-i18n="prayer_method_note_v2">تُحسب المواقيت فلكيًا على جهازك.</p>
         </details>
-        <div class="prayer-tools">
-          <button class="btn btn-soft btn-small" type="button" data-notify-btn data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
-          <a class="btn btn-ghost-soft btn-small" href="#/settings" data-i18n="home_prayer_settings">إعدادات التنبيه</a>
-        </div>
-        <p class="center"><button type="button" class="btn btn-soft btn-small" id="prayerLocateBtn" hidden data-i18n="prayer_retry_location">استخدام موقعي 📍</button></p>
       </div>
     </section>
 
@@ -1326,6 +1361,14 @@
             <label class="settings-field" for="setNotifyBefore" data-i18n="settings_notify_before">التنبيه قبل الصلاة بـ</label>
             <select id="setNotifyBefore" class="reciter-select reciter-select--compact"></select>
             <button class="btn btn-soft btn-small" type="button" id="setNotifyBtn" data-i18n="profile_notify_btn">تفعيل الإشعارات</button>
+            <label class="toggle"><input type="checkbox" id="alertBefore"> <span data-i18n="px_before">تذكير قبل الصلاة</span></label>
+            <label class="toggle"><input type="checkbox" id="alertNow"> <span data-i18n="px_now">تنبيه عند دخول الوقت</span></label>
+            <label class="toggle"><input type="checkbox" id="alertSound"> <span data-i18n="px_sound">نغمة هادئة مع التنبيه</span></label>
+            <p class="settings-field" id="alertPrayersLabel" data-i18n="px_which">الصلوات التي تريد التنبيه لها</p>
+            <div class="pill-row" id="alertPrayers" role="group" aria-labelledby="alertPrayersLabel"></div>
+            <p class="pill-row"><button class="btn btn-soft btn-small" type="button" id="alertTest" data-i18n="px_test">جرّب التنبيه الآن</button>
+              <button class="btn btn-soft btn-small" type="button" data-prayer-calendar data-i18n="px_calendar_btn">أضف المواقيت إلى تقويم هاتفي</button></p>
+            <p class="small" id="alertIos" hidden data-i18n="px_ios">على iPhone تعمل الإشعارات بعد إضافة الموقع إلى الشاشة الرئيسية: زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
             <p class="small muted" data-i18n="settings_notify_note">تصل التنبيهات ما دام الموقع مفتوحًا في المتصفح أو مثبتًا كتطبيق ونشطًا.</p>
           </fieldset>
           <p><a class="btn btn-soft btn-small" href="#/privacy" data-i18n="pv_title">الخصوصية</a></p>
@@ -1406,13 +1449,14 @@
       <button type="button" class="icon-btn gp-btn" id="miniPrev" data-i18n-aria-label="btn_prev" aria-label="السابق" data-i18n-title="btn_prev" title="السابق"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#prev"/></svg></button>
       <button type="button" class="icon-btn mini-play" id="miniPlay" data-i18n-aria-label="player_play" aria-label="تشغيل"><svg class="ico ico-play" aria-hidden="true"><use href="assets/img/icons.svg#play"/></svg><svg class="ico ico-pause" aria-hidden="true"><use href="assets/img/icons.svg#pause"/></svg><span class="gp-spinner" aria-hidden="true"></span></button>
       <button type="button" class="icon-btn gp-btn" id="miniNext" data-i18n-aria-label="btn_next" aria-label="التالي" data-i18n-title="btn_next" title="التالي"><svg class="ico flip-rtl" aria-hidden="true"><use href="assets/img/icons.svg#next"/></svg></button>
+      <button type="button" class="icon-btn gp-btn gp-more" id="gpMore" aria-expanded="false" aria-controls="gpTools" data-i18n-aria-label="tm_player" aria-label="خيارات المشغل"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#dots"/></svg></button>
     </div>
     <div class="gp-timeline">
       <span class="gp-time" id="gpCurrent" dir="ltr">0:00</span>
       <input type="range" class="gp-seek" id="gpSeek" min="0" max="1000" value="0" step="1" dir="ltr" disabled data-i18n-aria-label="gp_seek" aria-label="موضع التلاوة">
       <span class="gp-time" id="gpDuration" dir="ltr">0:00</span>
     </div>
-    <div class="gp-tools">
+    <div class="gp-tools" id="gpTools">
       <label class="gp-reciter">
         <span class="visually-hidden" data-i18n="reciter_label">القارئ</span>
         <select id="gpReciter" class="gp-select"></select>
@@ -1429,7 +1473,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <button id="assistantFab" class="assistant-fab" type="button" data-open="assistantModal" data-i18n-aria-label="asst_open_label" aria-label="افتح مساعد الموقع" data-i18n-title="asst_open_label" title="افتح مساعد الموقع"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg> <span class="assistant-fab-label" data-i18n="asst_open">المساعد</span></button>
   <button id="topButton" class="top-button" type="button" data-i18n-aria-label="back_to_top" aria-label="العودة إلى الأعلى" hidden><span aria-hidden="true">↑</span></button>
   <!-- ======================================================================
        Dialogs
@@ -1510,7 +1553,7 @@
       <div class="card-options">
         <label class="field"><span class="field-label" data-i18n="card_theme">الخلفية</span>
           <select id="cardTheme" class="reciter-select reciter-select--compact">
-            <option value="lapis" data-i18n="card_theme_lapis">لازوردي</option><option value="ivory" data-i18n="card_theme_ivory">عاجي</option>
+            <option value="lapis" data-i18n="card_theme_lapis">خمري</option><option value="ivory" data-i18n="card_theme_ivory">عاجي</option>
             <option value="night" data-i18n="card_theme_night">ليلي</option><option value="sand" data-i18n="card_theme_sand">رملي</option>
           </select></label>
         <label class="field"><span class="field-label" data-i18n="card_size">المقاس</span>

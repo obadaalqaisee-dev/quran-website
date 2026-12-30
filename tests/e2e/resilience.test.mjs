@@ -80,6 +80,7 @@ test('the home page does not fetch what only other pages need', async () => {
   await page.evaluate(() => { window.location.hash = '#/assistant'; });
   await page.waitForSelector('#assistantSuggestions .chip-btn');
   assert.ok(loaded('assistant-kb').length);
+  await page.click('#toolsButton');
   await page.selectOption('#langSelect', 'en');
   await page.waitForFunction(() => performance.getEntriesByType('resource').some((r) => r.name.includes('lesson-i18n')));
   await context.close();

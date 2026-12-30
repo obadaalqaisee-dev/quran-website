@@ -51,6 +51,7 @@ test('the privacy page is linked and translated', async () => {
   const { context, page } = await open();
   await page.click('footer a[href="#/privacy"]');
   await page.waitForSelector('#page-privacy:not([hidden])');
+  await page.click('#toolsButton'); // the language is in the header's shared menu
   for (const [lang, text] of [['en', 'Privacy'], ['es', 'Privacidad'], ['fr', 'Confidentialité']]) {
     await page.selectOption('#langSelect', lang);
     assert.equal((await page.textContent('#page-privacy .page-title')).trim(), text);

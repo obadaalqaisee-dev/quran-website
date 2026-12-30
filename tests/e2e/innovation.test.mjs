@@ -361,7 +361,7 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
     await close(s);
   });
 
-  test('opens from the floating button; suggestions answer site-help questions and lead to the feature', async () => {
+  test('opens from the tools menu; suggestions answer site-help questions and lead to the feature', async () => {
     const s = await open();
     const { page } = s;
     await page.click('#assistantFab');
@@ -427,7 +427,7 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
   test('works in English, Spanish and French', async () => {
     const s = await open();
     const { page } = s;
-    const cases = [['en', 'How do I change the language?', /With the 🌐 menu at the top/], ['es', '¿Dónde están los adhkar de la tarde?', /Abre «Adhkar y Hisn al-Muslim» en el menú/], ['fr', 'Comment activer le mode sombre ?', /Appuyez sur 🌙 en haut/]];
+    const cases = [['en', 'How do I change the language?', /From the tools button at the top/], ['es', '¿Dónde están los adhkar de la tarde?', /Abre «Adhkar y Hisn al-Muslim» en el menú/], ['fr', 'Comment activer le mode sombre ?', /Ouvrez le bouton des outils en haut/]];
     for (const [lang, q, expected] of cases) {
       await page.selectOption('#langSelect', lang);
       await page.click('.sidebar .side-link[data-route="assistant"]');
@@ -454,15 +454,13 @@ describe('site assistant («💬 مساعد الموقع»)', () => {
     });
   }
 
-  test('phone: the floating button is compact, does not overlap the back-to-top button, and the dialog fits', async () => {
+  test('phone: no floating button covers the page, its entry in the tools menu is large enough, and the dialog fits', async () => {
     const s = await open({ viewport: { width: 360, height: 740 } });
     const { page } = s;
-    const fab = await page.locator('#assistantFab').boundingBox();
-    assert.ok(fab.width >= 40 && fab.height >= 40 && fab.width <= 60, `fab ${fab.width}×${fab.height}`);
-    await page.evaluate(() => window.scrollTo(0, 2000));
-    await page.waitForSelector('#topButton:not([hidden])');
-    const top = await page.locator('#topButton').boundingBox();
-    assert.ok(fab.x + fab.width <= top.x || top.x + top.width <= fab.x, 'no overlap');
+    assert.equal(await page.evaluate(() => document.getElementById('toolsMenu').hidden), true);
+    await page.click('#toolsButton');
+    const tile = await page.locator('#assistantFab').boundingBox();
+    assert.ok(tile.width >= 44 && tile.height >= 44, `tile ${tile.width}×${tile.height}`);
     await page.click('#assistantFab');
     await ask(page, 'ما هي شروط الصلاة؟');
     const overflow = await page.evaluate(() => { const d = document.getElementById('assistantModal'); return d.scrollWidth - d.clientWidth; });

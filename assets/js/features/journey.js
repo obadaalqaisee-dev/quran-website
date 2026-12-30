@@ -5,6 +5,7 @@
 // or listening) are detected from that activity's own data, so nothing is duplicated.
 // Everything is rendered with h() (textContent); no remote text is involved.
 
+import { notify } from '../core/notify.js';
 import { h, localDateKey } from '../core/dom.js';
 import { getLang, onLanguageChange, t } from '../core/i18n.js';
 import {
@@ -350,17 +351,9 @@ export function showJourney(param) {
 }
 
 // ------------------------------------------------------------------ reminders scheduling
-async function notify(body) {
+async function remind(body) {
   const title = t('jr_rem_title_notify');
-  const granted = 'Notification' in window && Notification.permission === 'granted';
-  if (granted) {
-    const options = { body, icon: 'assets/icons/icon-192.png', badge: 'assets/icons/favicon-32.png', tag: 'journey-reminder' };
-    try {
-      const reg = await navigator.serviceWorker?.getRegistration();
-      if (reg) { await reg.showNotification(title, options); return; }
-      new Notification(title, options); return;
-    } catch { /* fall back to the in-page notice */ }
-  }
+  if (await notify(title, { body, tag: 'journey-reminder', url: '#/journey' })) return;
   if (!document.hidden) toast(`${title}: ${body}`, { duration: 6000 });
 }
 
@@ -369,7 +362,7 @@ function checkReminders() {
   const due = dueReminders(data);
   if (!due.length) return;
   saveReminders(markShown(data, due, today()));
-  notify(due.map((id) => t(`jr_rem_msg_${id}`)).join(' · '));
+  remind(due.map((id) => t(`jr_rem_msg_${id}`)).join(' · '));
 }
 
 export function initJourney(handlers) {
