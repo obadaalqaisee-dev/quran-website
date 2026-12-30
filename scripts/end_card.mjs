@@ -1,8 +1,9 @@
 // Adds the closing screen to the site's videos: black, a point of light draws an eight-pointed star, the star
 // opens, and the developer's name is written letter by letter.
 //
-//   node scripts/end_card.mjs <video.mp4>...
+//   node scripts/end_card.mjs [--design weave] [--crf 28] <video.mp4>...     (a higher crf makes a smaller file)
 //
+// `--design weave` adds the other screen, «dev by oba#da» (scripts/end_card_weave.mjs), used by the clips of 2026-12-30.
 // The video is encoded again once; a file that already has this screen (marked in its metadata) is left alone, and
 // the earlier still screen (`end-card:1`) is cut off and replaced.
 // scripts/render_*_reels.mjs make videos without it: run this on what they write, then update `seconds` in
@@ -12,11 +13,14 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { WEAVE, weave } from './end_card_weave.mjs';
 import { BASE_CSS, openPage } from './reel_studio.mjs';
 
-export const NAME = 'dev_OBA_AL_qaisee';
-export const SECONDS = 4.2;
-const MARK = 'end-card:2';
+const args = process.argv.slice(2);
+const design = args[0] === '--design' ? args.splice(0, 2)[1] : 'star';
+const crf = args[0] === '--crf' ? args.splice(0, 2)[1] : null;
+if (!['star', 'weave'].includes(design)) throw new Error(`unknown design: ${design}`);
+const { name: NAME, seconds: SECONDS, mark: MARK } = design === 'weave' ? WEAVE : { name: 'dev_OBA_AL_qaisee', seconds: 4.2, mark: 'end-card:2' };
 const STILL = { mark: 'end-card:1', seconds: 2.6 };
 
 const probe = (file, entries, stream) => execFileSync('ffprobe', ['-v', 'error', ...(stream ? ['-select_streams', stream] : []), '-show_entries', entries, '-of', 'default=nw=1:nk=1', file], { encoding: 'utf8' }).trim();
@@ -100,8 +104,8 @@ async function frames(w, h, rate) {
   mkdirSync(folder);
   await page.setViewportSize({ width: w, height: h });
   await page.setContent(`<!doctype html><style>${BASE_CSS}body{margin:0;background:#000}canvas{display:block}</style><canvas width="${w}" height="${h}"></canvas>`);
-  await page.evaluate(() => document.fonts.load('600 40px U', 'dev'));
-  await page.evaluate(setUp, { name: NAME, seconds: SECONDS });
+  await page.evaluate(() => Promise.all(['600 40px U', '900 40px U'].map((f) => document.fonts.load(f, 'dev'))));
+  await page.evaluate(design === 'weave' ? weave : setUp, { name: NAME, seconds: SECONDS });
   const [n, d] = rate.split('/').map(Number);
   for (let i = 0; i < Math.round((SECONDS * n) / d); i += 1) {
     await page.evaluate((t) => window.draw(t), (i * d) / n);
@@ -110,12 +114,13 @@ async function frames(w, h, rate) {
   return folder;
 }
 
-for (const file of process.argv.slice(2)) {
+for (const file of args) {
   const comment = probe(file, 'format_tags=comment');
-  if (comment.includes(MARK)) { console.log(file, 'already has it'); continue; }
+  if (comment.includes('end-card:') && !comment.includes(STILL.mark)) { console.log(file, 'already has it'); continue; }
   const [w, h, rate] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'csv=p=0:s=x', file], { encoding: 'utf8' }).trim().split('x');
   const card = await frames(Number(w), Number(h), rate);
   const bits = Math.round(Number(probe(file, 'stream=bit_rate', 'v:0')) * 1.05); // never heavier than the original
+  const most = design === 'weave' ? Math.max(bits, 1.2e6) : bits; // the lines of this screen need more than the smallest clips have
   const sound = probe(file, 'stream=codec_type').includes('audio');
   const soundBits = sound ? Math.round(Math.min(128e3, Math.max(48e3, Number(probe(file, 'stream=bit_rate', 'a:0'))))) : 48e3;
   const long = Number(probe(file, 'stream=duration', 'v:0')) - (comment.includes(STILL.mark) ? STILL.seconds : 0);
@@ -123,7 +128,7 @@ for (const file of process.argv.slice(2)) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-t', String(long), '-i', file, '-framerate', rate, '-i', join(card, '%04d.png'),
     '-f', 'lavfi', '-t', String(long + SECONDS), '-i', 'anullsrc=r=44100:cl=stereo',
     '-filter_complex', `[0:v]setsar=1,fps=${rate},format=yuv420p,fade=out:st=${(long - 0.35).toFixed(2)}:d=0.35[a];[1:v]setsar=1,format=yuv420p[b];[a][b]concat=n=2:v=1[v];${sound ? '[0:a]aresample=44100,aformat=channel_layouts=stereo[s];[s][2:a]amix=inputs=2:duration=longest:normalize=0[o]' : '[2:a]anull[o]'}`,
-    '-map', '[v]', '-map', '[o]', '-t', String(long + SECONDS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', String(bits), '-bufsize', String(bits * 2), '-c:a', 'aac', '-b:a', String(soundBits), '-metadata', `comment=${MARK}`, '-movflags', '+faststart+use_metadata_tags', temp]);
+    '-map', '[v]', '-map', '[o]', '-t', String(long + SECONDS), '-c:v', 'libx264', '-preset', 'medium', '-crf', crf ?? (most > bits && bits < 6e5 ? '25' : '22'), '-maxrate', String(most), '-bufsize', String(most * 2), '-c:a', 'aac', '-b:a', String(soundBits), '-metadata', `comment=${MARK}`, '-movflags', '+faststart+use_metadata_tags', temp]);
   copyFileSync(temp, file);
   console.log(file, probe(file, 'format=duration'));
 }
